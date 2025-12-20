@@ -1,0 +1,192 @@
+@use '../../ui/styles/variables/palette' as *;
+
+.main-header {
+  min-height: 65px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.header-container {
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (min-width: 768px) {
+    padding: 0 2rem;
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  @media (min-width: 1024px) {
+    gap: 3rem;
+  }
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  .logo-box {
+    width: 32px;
+    height: 32px;
+    background: #171717;
+  }
+
+  .brand-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: #171717;
+    display: none;
+
+    @media (min-width: 640px) {
+      display: block;
+    }
+  }
+}
+
+.main-nav {
+  display: none;
+  height: 65px;
+  gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+
+  @media (min-width: 1024px) {
+    gap: 2rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 0.875rem;
+    color: #525252;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #171717;
+    }
+
+    &.active {
+      color: #171717;
+      border-bottom: 2px solid #171717;
+    }
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  @media (min-width: 640px) {
+    gap: 1.5rem;
+  }
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #525252;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #f9f9f9;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    background: #eeeeee;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .user-info {
+    display: none;
+    flex-direction: column;
+
+    @media (min-width: 1024px) {
+      display: flex;
+    }
+
+    .user-name {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: #171717;
+      line-height: 1.25rem;
+      white-space: nowrap;
+    }
+
+    .user-role {
+      font-size: 0.75rem;
+      color: #737373;
+      line-height: 1rem;
+    }
+  }
+
+  .profile-arrow {
+    font-size: 0.625rem;
+    color: #737373;
+    margin-left: 0.25rem;
+    display: none;
+
+    @media (min-width: 640px) {
+      display: block;
+    }
+  }
+}
+
+.mobile-menu-btn {
+  display: flex;
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+::ng-deep {
+  .p-badge {
+    min-width: 8px;
+    height: 8px;
+    padding: 0;
+    background: #171717;
+  }
+}
