@@ -1,33 +1,57 @@
 <header class="main-header">
-  <div class="header-container">
-    
-    <div class="header-left">
-      <div class="logo-group" routerLink="/">
-        <div class="logo-box"></div> <span class="brand-name">EventHub</span>
-      </div>
+    <div class="header-container">
+        <div class="header-left">
+            <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
 
-      <nav class="main-nav">
-        <a routerLink="/home" routerLinkActive="active" class="nav-item">Home</a>
-        <a routerLink="/browse" routerLinkActive="active" class="nav-item">Browse Events</a>
-      </nav>
-    </div>
+            <div class="logo-group" routerLink="/">
+                <div class="logo-box"></div>
+                <span class="brand-name">EventHub</span>
+            </div>
 
-    <div class="header-right">
-      <button class="icon-btn">
-        <i class="pi pi-bell" pBadge value="5" severity="danger"></i>
-      </button>
-
-      <div class="user-profile" (click)="menu.toggle($event)">
-        <img [src]="" alt="Avatar" class="user-avatar" />
-        <div class="user-info">
-          <span class="user-name">{{ user().name }}</span>
-          <span class="user-role">{{ user().role }}</span>
+            <nav class="desktop-nav">
+                <a routerLink="/home" routerLinkActive="active" class="nav-item">Home</a>
+                <a routerLink="/browse" routerLinkActive="active" class="nav-item">Browse Events</a>
+            </nav>
         </div>
-        <i class="pi pi-chevron-down profile-arrow"></i>
-      </div>
-      
-      <p-menu #menu [model]="userMenuItems" [popup]="true"></p-menu>
+
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="pi pi-bell" pBadge value=" "></i>
+            </button>
+
+            <div class="user-profile">
+                <img [src]="" alt="Avatar" class="user-avatar" />
+                <div class="user-info">
+                    <span class="user-name">{{ user().name }}</span>
+                    <span class="user-role">{{ user().role }}</span>
+                </div>
+                <i class="pi pi-chevron-down profile-arrow"></i>
+            </div>
+        </div>
     </div>
 
-  </div>
+    <div class="mobile-overlay" [class.open]="isMenuOpen()">
+        <nav class="mobile-nav">
+            <a
+                routerLink="/home"
+                routerLinkActive="active"
+                (click)="closeMenu()"
+                class="mobile-nav-item"
+            >
+                <i class="pi pi-home"></i> Home
+            </a>
+            <a
+                routerLink="/browse"
+                routerLinkActive="active"
+                (click)="closeMenu()"
+                class="mobile-nav-item"
+            >
+                <i class="pi pi-search"></i> Browse Events
+            </a>
+        </nav>
+    </div>
 </header>
