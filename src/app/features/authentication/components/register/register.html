@@ -87,8 +87,9 @@
             formControlName="password"
             [toggleMask]="true"
             placeholder="Create password"
-            styleClass="auth-password"
+            class="auth-password"
             inputStyleClass="auth-input"
+            [feedback]="false"
         >
         </p-password>
         <div class="password-hint">
@@ -107,7 +108,7 @@
             [toggleMask]="true"
             [feedback]="false"
             placeholder="Confirm password"
-            styleClass="auth-password"
+            class="auth-password"
             inputStyleClass="auth-input"
         >
         </p-password>
