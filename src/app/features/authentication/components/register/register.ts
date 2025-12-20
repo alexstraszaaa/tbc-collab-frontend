@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
@@ -26,7 +26,18 @@ export class RegisterUser {
     public loading = signal(false);
     public otpSent = signal(false);
 
-    private timerValue = signal(300);
+    private readonly INITIAL_TIMER = 300;
+    public timerValue = signal(this.INITIAL_TIMER);
+    private intervalId: any = null;
+
+    public formattedTime = computed(() => {
+        const totalSeconds = this.timerValue();
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    });
+
+    public canResend = computed(() => this.timerValue() === 0);
 
     public departments: IDepartment[] = [
         { label: 'IT', value: 'IT' },
@@ -78,19 +89,41 @@ export class RegisterUser {
     }
 
     private startTimer() {
-        const interval = setInterval(() => {
-            if (this.timerValue() > 0) {
-                this.timerValue.update((v) => v - 1);
+        this.stopTimer();
+        this.timerValue.set(this.INITIAL_TIMER);
+
+        this.intervalId = setInterval(() => {
+            const current = this.timerValue();
+            if (current > 0) {
+                this.timerValue.set(current - 1);
             } else {
-                clearInterval(interval);
+                this.stopTimer();
             }
         }, 1000);
     }
 
-    get formattedTime() {
-        const minutes = Math.floor(this.timerValue() / 60);
-        const seconds = this.timerValue() % 60;
-        return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    private stopTimer() {
+        if (this.intervalId) {
+            clearInterval(this.intervalId);
+            this.intervalId = null;
+        }
+    }
+
+    ngOnDestroy() {
+        this.stopTimer();
+    }
+
+    public onOtpInput(event: Event, nextInput?: HTMLInputElement) {
+        const input = event.target as HTMLInputElement;
+        if (input.value && nextInput) {
+            nextInput.focus();
+        }
+    }
+
+    public onOtpKeyDown(event: KeyboardEvent, prevInput?: HTMLInputElement) {
+        if (event.key === 'Backspace' && !(event.target as HTMLInputElement).value && prevInput) {
+            prevInput.focus();
+        }
     }
 
     onSubmit() {

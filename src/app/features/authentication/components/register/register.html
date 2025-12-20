@@ -49,21 +49,62 @@
     </div>
 
     <div class="otp-verification-box">
-        <div class="otp-hrdr">
+        <div class="otp-header">
             <i class="pi pi-shield"></i>
             <span>Enter OTP Code</span>
         </div>
         <div class="otp-inputs">
-            <input pInputText maxlength="1" class="otp-box" />
-            <input pInputText maxlength="1" class="otp-box" />
-            <input pInputText maxlength="1" class="otp-box" />
-            <input pInputText maxlength="1" class="otp-box" />
-            <input pInputText maxlength="1" class="otp-box" />
-            <input pInputText maxlength="1" class="otp-box" />
+            <input
+                #otp1
+                pInputText
+                maxlength="1"
+                class="otp-box"
+                (input)="onOtpInput($event, otp2)"
+            />
+            <input
+                #otp2
+                pInputText
+                maxlength="1"
+                class="otp-box"
+                (input)="onOtpInput($event, otp3)"
+                (keydown)="onOtpKeyDown($event, otp1)"
+            />
+            <input
+                #otp3
+                pInputText
+                maxlength="1"
+                class="otp-box"
+                (input)="onOtpInput($event, otp4)"
+                (keydown)="onOtpKeyDown($event, otp2)"
+            />
+            <input
+                #otp4
+                pInputText
+                maxlength="1"
+                class="otp-box"
+                (input)="onOtpInput($event, otp5)"
+                (keydown)="onOtpKeyDown($event, otp3)"
+            />
+            <input
+                #otp5
+                pInputText
+                maxlength="1"
+                class="otp-box"
+                (input)="onOtpInput($event, otp6)"
+                (keydown)="onOtpKeyDown($event, otp4)"
+            />
+            <input
+                #otp6
+                pInputText
+                maxlength="1"
+                class="otp-box"
+                (input)="onOtpInput($event)"
+                (keydown)="onOtpKeyDown($event, otp5)"
+            />
         </div>
         <div class="otp-footer">
-            <span class="timer">Code expires in 05:00</span>
-            <p-button label="Resend Code" variant="text" styleClass="resend-btn"></p-button>
+            <span class="timer">Code expires in {{formattedTime()}}</span>
+            <p-button label="Resend Code" (onClick)="sendOTP!" [disabled]="!canResend()" variant="text" styleClass="resend-btn"></p-button>
         </div>
     </div>
 
