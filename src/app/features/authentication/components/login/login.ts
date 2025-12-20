@@ -6,6 +6,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { MessageModule } from 'primeng/message';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 @Component({
     selector: 'app-login',
     imports: [
@@ -16,20 +17,21 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
         InputTextModule,
         PasswordModule,
         MessageModule,
+        RouterLink,
     ],
     templateUrl: './login.html',
     styleUrl: './login.scss',
 })
 export class Login {
-    loading = signal(false);
+    public loading = signal(false);
 
-    loginForm = new FormGroup({
+    public loginForm = new FormGroup({
         email: new FormControl('', [Validators.required, Validators.email]),
         password: new FormControl('', [Validators.required, Validators.minLength(5)]),
         rememberMe: new FormControl(false),
     });
 
-    getErrorMessage(controlName: string): string | null {
+    public getErrorMessage(controlName: string): string | null {
         const control = this.loginForm.get(controlName);
 
         if (control && control.invalid && (control.dirty || control.touched)) {
@@ -45,10 +47,10 @@ export class Login {
         return null;
     }
 
-    onSubmit() {
+    public onSubmit() {
         if (this.loginForm.valid) {
             this.loading.set(true);
-            console.log( this.loginForm.getRawValue() , `________TEST`);
+            console.log(this.loginForm.getRawValue(), `________TEST`);
         }
     }
 }
