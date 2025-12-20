@@ -6,14 +6,14 @@
             <label for="firstName">First Name</label>
             <input pInputText id="firstName" formControlName="firstName" placeholder="First name" />
             @if (getErrorMessage('firstName')) {
-                <small class="error-text">{{ getErrorMessage('firstName') }}</small>
+            <small class="error-text">{{ getErrorMessage('firstName') }}</small>
             }
         </div>
         <div class="field">
             <label for="lastName">Last Name</label>
             <input pInputText id="lastName" formControlName="lastName" placeholder="Last name" />
             @if (getErrorMessage('lastName')) {
-                <small class="error-text">{{ getErrorMessage('lastName') }}</small>
+            <small class="error-text">{{ getErrorMessage('lastName') }}</small>
             }
         </div>
     </div>
@@ -22,23 +22,34 @@
         <label for="email">Email</label>
         <input pInputText id="email" formControlName="email" placeholder="Enter your email" />
         @if (getErrorMessage('email')) {
-            <small class="error-text">{{ getErrorMessage('email') }}</small>
+        <small class="error-text">{{ getErrorMessage('email') }}</small>
         }
     </div>
 
     <div class="field">
         <label for="phone">Phone Number</label>
         <div class="phone-input-group">
-            <input pInputText id="phone" formControlName="phone" placeholder="+1 (555) 000-0000" class="phone-field" />
-            <p-button label="Send OTP" (onClick)="sendOTP()" [disabled]="!registerForm.get('phone')?.valid" styleClass="otp-send-btn"></p-button>
+            <input
+                pInputText
+                id="phone"
+                formControlName="phone"
+                placeholder="+995 12 34 56 "
+                class="phone-field"
+            />
+            <p-button
+                label="Send OTP"
+                (onClick)="sendOTP()"
+                [disabled]="!registerForm.get('phone')?.valid"
+                styleClass="otp-send-btn"
+            ></p-button>
         </div>
         @if (getErrorMessage('phone')) {
-            <small class="error-text">{{ getErrorMessage('phone') }}</small>
+        <small class="error-text">{{ getErrorMessage('phone') }}</small>
         }
     </div>
 
     <div class="otp-verification-box">
-        <div class="otp-header">
+        <div class="otp-hrdr">
             <i class="pi pi-shield"></i>
             <span>Enter OTP Code</span>
         </div>
@@ -58,49 +69,50 @@
 
     <div class="field">
         <label for="department">Department</label>
-        <p-dropdown 
-            id="department" 
-            [options]="departments" 
-            formControlName="department" 
-            placeholder="Select Department"
-            styleClass="auth-dropdown">
-        </p-dropdown>
+        <select pInputText id="department" formControlName="department" class="auth-select">
+            <option value="" disabled selected>Select Department</option>
+            @for (dept of departments; track dept.value) {
+            <option [value]="dept.value">{{ dept.label }}</option>
+            }
+        </select>
         @if (getErrorMessage('department')) {
-            <small class="error-text">{{ getErrorMessage('department') }}</small>
+        <small class="error-text">{{ getErrorMessage('department') }}</small>
         }
     </div>
 
     <div class="field">
         <label for="password">Password</label>
-        <p-password 
-            id="password" 
-            formControlName="password" 
-            [toggleMask]="true" 
+        <p-password
+            id="password"
+            formControlName="password"
+            [toggleMask]="true"
             placeholder="Create password"
             styleClass="auth-password"
-            inputStyleClass="auth-input">
+            inputStyleClass="auth-input"
+        >
         </p-password>
         <div class="password-hint">
             Password must be at least 8 characters with uppercase, lowercase, and number
         </div>
         @if (getErrorMessage('password')) {
-            <small class="error-text">{{ getErrorMessage('password') }}</small>
+        <small class="error-text">{{ getErrorMessage('password') }}</small>
         }
     </div>
 
     <div class="field">
         <label for="confirmPassword">Confirm Password</label>
-        <p-password 
-            id="confirmPassword" 
-            formControlName="confirmPassword" 
-            [toggleMask]="true" 
+        <p-password
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            [toggleMask]="true"
             [feedback]="false"
             placeholder="Confirm password"
             styleClass="auth-password"
-            inputStyleClass="auth-input">
+            inputStyleClass="auth-input"
+        >
         </p-password>
         @if (getErrorMessage('confirmPassword')) {
-            <small class="error-text">{{ getErrorMessage('confirmPassword') }}</small>
+        <small class="error-text">{{ getErrorMessage('confirmPassword') }}</small>
         }
     </div>
 
@@ -109,12 +121,13 @@
         <label for="terms">I agree to the Terms of Service and Privacy Policy</label>
     </div>
 
-    <p-button 
-        type="submit" 
-        label="Create Account" 
-        [loading]="loading()" 
+    <p-button
+        type="submit"
+        label="Create Account"
+        [loading]="loading()"
         styleClass="auth-submit-btn"
-        [disabled]="registerForm.invalid">
+        [disabled]="registerForm.invalid"
+    >
     </p-button>
 </form>
 
