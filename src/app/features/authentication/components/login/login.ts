@@ -22,18 +22,16 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class Login {
     loading = signal(false);
-    error = signal<string | undefined>(undefined);
 
     loginForm = new FormGroup({
         email: new FormControl('', [Validators.required, Validators.email]),
-        password: new FormControl('', [Validators.required]),
+        password: new FormControl('', [Validators.required,Validators.minLength(5)]),
         rememberMe: new FormControl(false),
     });
 
     onSubmit() {
         if (this.loginForm.valid) {
             this.loading.set(true);
-            this.error.set(undefined);
             console.log(`________TEST`);
         }
     }
