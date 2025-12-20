@@ -1,0 +1,97 @@
+@import '../../../../shared/ui/styles/variables/palette';
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: $bg-light;
+}
+
+.login-card {
+    max-width: 448px;
+    width: 100%;
+    min-height: 388px;
+    padding: 32px;
+    background: $primary-white;
+    box-shadow: $shadow-sm, $shadow-lg;
+    border-radius: $radius-lg;
+
+    h2 {
+        font-family: $font-family-main;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-regular;
+        color: $primary-dark;
+        text-align: center;
+        margin-bottom: 32px;
+    }
+}
+
+.login-form {
+    .field {
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+            font-family: $font-family-main;
+            font-size: $font-size-sm;
+            color: $text-main;
+        }
+
+        input {
+            height: $input-height;
+            border-radius: $radius-md;
+            border-color: $border-default;
+
+            &::placeholder {
+                color: $text-placeholder;
+            }
+        }
+    }
+}
+
+::ng-deep .login-submit-btn {
+    background-color: $primary-dark !important;
+    border: none !important;
+    width: 100%;
+    &:hover {
+        background: #404040 !important;
+        border-color: #404040 !important;
+    }
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    font-family: $font-family-main;
+    font-size: $font-size-sm;
+
+    label {
+        color: $text-secondary;
+    }
+
+    .forgot-link {
+        color: $primary-dark;
+        text-decoration: none;
+        font-weight: $font-weight-regular;
+    }
+}
+
+.footer {
+    margin-top: 32px;
+    text-align: center;
+    font-family: $font-family-main;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+
+    a {
+        margin-left: 8px;
+        color: $primary-dark;
+        text-decoration: none;
+        font-weight: $font-weight-regular;
+    }
+}
