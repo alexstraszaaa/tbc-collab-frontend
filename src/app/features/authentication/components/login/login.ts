@@ -48,7 +48,7 @@ export class Login {
     onSubmit() {
         if (this.loginForm.valid) {
             this.loading.set(true);
-            console.log(`________TEST`);
+            console.log( this.loginForm.getRawValue() , `________TEST`);
         }
     }
 }
