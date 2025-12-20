@@ -1,0 +1,128 @@
+@use '../../../../shared/ui/styles/variables/palette' as *;
+
+.auth-title {
+    font-family: $font-family-main;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-regular;
+    color: $primary-dark;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+
+    .field {
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+            font-family: $font-family-main;
+            font-size: $font-size-sm;
+            color: $text-main;
+        }
+
+        .error-text {
+            color: #ef4444;
+            font-size: $font-size-xs;
+            margin-top: 0.25rem;
+            font-family: $font-family-main;
+        }
+    }
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-family: $font-family-main;
+    font-size: $font-size-sm;
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        label {
+            color: $text-secondary;
+        }
+    }
+
+    .forgot-link {
+        color: $primary-dark;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.login-submit-btn {
+    width: 100% !important;
+    display: block !important;
+    margin-top: 0.5rem;
+}
+
+::ng-deep {
+    .p-button {
+        display: flex;
+        width: 100% !important;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+        font-family: $font-family-main;
+    }
+
+    .p-inputtext {
+        width: 100%;
+        font-family: $font-family-main;
+    }
+
+    p-password {
+        display: block;
+        width: 100%;
+    }
+
+    .auth-password,
+    .auth-input {
+        width: 100%;
+    }
+
+    .p-inputtext.ng-invalid.ng-touched {
+        border-color: #ef4444 !important;
+
+        &:focus {
+            box-shadow: 0 0 0 1px #ef4444 !important;
+        }
+    }
+    .auth-password.ng-invalid.ng-touched .p-inputtext {
+        border-color: #ef4444 !important;
+
+        &:focus {
+            box-shadow: 0 0 0 1px #ef4444 !important;
+        }
+    }
+}
+
+.footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-family: $font-family-main;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+
+    a {
+        margin-left: 0.5rem;
+        color: $primary-dark;
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
