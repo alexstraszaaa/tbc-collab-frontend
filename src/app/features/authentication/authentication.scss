@@ -1,0 +1,19 @@
+@use '../../shared/ui/styles/variables/palette' as *;
+
+.auth-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: $bg-light;
+    padding: 1rem;
+}
+
+.authentication__card {
+    max-width: $container-width;
+    width: 100%;
+    padding: 2rem;
+    background: $primary-white;
+    box-shadow: $shadow-sm, $shadow-lg;
+    border-radius: $radius-lg;
+}

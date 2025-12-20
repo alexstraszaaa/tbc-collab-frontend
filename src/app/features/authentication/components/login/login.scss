@@ -1,36 +1,12 @@
 @use '../../../../shared/ui/styles/variables/palette' as *;
 
-.login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background-color: $bg-light;
-    padding: 1rem;
-}
-
-.login-card {
-    max-width: $container-width;
-    width: 100%;
-    padding: 2rem;
-    background: $primary-white;
-    box-shadow: $shadow-sm, $shadow-lg;
-    border-radius: $radius-lg;
-
-    h2 {
-        font-family: $font-family-main;
-        font-size: $font-size-xl;
-        font-weight: $font-weight-regular;
-        color: $primary-dark;
-        text-align: center;
-        margin-bottom: 2rem;
-    }
-}
-
-.auth-message {
-    display: block;
-    width: 100%;
-    margin-bottom: 1rem;
+.auth-title {
+    font-family: $font-family-main;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-regular;
+    color: $primary-dark;
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
 .login-form {
@@ -47,6 +23,13 @@
             font-family: $font-family-main;
             font-size: $font-size-sm;
             color: $text-main;
+        }
+
+        .error-text {
+            color: #ef4444;
+            font-size: $font-size-xs;
+            margin-top: 0.25rem;
+            font-family: $font-family-main;
         }
     }
 }
@@ -103,9 +86,18 @@
         display: block;
         width: 100%;
     }
-    
-    .auth-password, .auth-input {
+
+    .auth-password,
+    .auth-input {
         width: 100%;
+    }
+
+    .p-inputtext.ng-invalid.ng-touched {
+        border-color: #ef4444 !important;
+
+        &:focus {
+            box-shadow: 0 0 0 1px #ef4444 !important;
+        }
     }
 }
 

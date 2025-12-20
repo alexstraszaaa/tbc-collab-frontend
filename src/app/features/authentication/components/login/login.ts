@@ -25,9 +25,25 @@ export class Login {
 
     loginForm = new FormGroup({
         email: new FormControl('', [Validators.required, Validators.email]),
-        password: new FormControl('', [Validators.required,Validators.minLength(5)]),
+        password: new FormControl('', [Validators.required, Validators.minLength(5)]),
         rememberMe: new FormControl(false),
     });
+
+    getErrorMessage(controlName: string): string | null {
+        const control = this.loginForm.get(controlName);
+
+        if (control && control.invalid && (control.dirty || control.touched)) {
+            if (control.hasError('required')) return 'This field is required';
+            if (control.hasError('email')) return 'Invalid email format';
+            if (control.hasError('minlength')) {
+                const requiredLength = control.errors?.['minlength']?.requiredLength;
+                return `Password must be at least ${requiredLength} characters`;
+            }
+            return 'Invalid field';
+        }
+
+        return null;
+    }
 
     onSubmit() {
         if (this.loginForm.valid) {
