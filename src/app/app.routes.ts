@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AUTH_ROUTES } from './features/authentication/auth.routes';
+import { MainLayout } from './features/main-layout/main-layout';
 
 export const routes: Routes = [
     {
@@ -7,5 +8,20 @@ export const routes: Routes = [
         loadChildren: () =>
             import('./features/authentication/auth.routes').then((m) => AUTH_ROUTES),
     },
-    { path: '', redirectTo: 'auth', pathMatch: 'full' },
+    { path: '', redirectTo: 'home', pathMatch: 'full' },
+    {
+        path: '',
+        component: MainLayout,
+        children: [
+            { path: '', redirectTo: 'home', pathMatch: 'full' },
+            {
+                path: 'home',
+                loadComponent: () => import('./features/home/home').then((c) => c.Home),
+            },
+        ],
+    },
+    {
+        path: '**',
+        redirectTo: 'auth/login',
+    },
 ];

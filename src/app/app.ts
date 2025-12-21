@@ -11,5 +11,6 @@ import { SliderModule } from 'primeng/slider';
 })
 export class App {
     value!: string;
+    isLoggedIn: boolean = localStorage.getItem('currentUser') ? true : false;
     protected readonly title = signal('event-management');
 }
