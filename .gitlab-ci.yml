@@ -1,0 +1,6 @@
+test_runner:
+  stage: test
+  tags:
+    - docker
+  script:
+    - echo "Running on a shared runner with docker"
