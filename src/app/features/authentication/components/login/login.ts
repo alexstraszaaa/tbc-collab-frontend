@@ -65,7 +65,7 @@ export class Login {
             if (email === MOCK_CREDENTIALS.email && password === MOCK_CREDENTIALS.password) {
               localStorage.setItem('currentUser',JSON.stringify(this.loginForm.getRawValue()))
                 console.log('Login Success');
-                this.router.navigate(['/dashboard']);
+                this.router.navigate(['/home']);
             } else {
                 this.loading.set(false);
                 alert('Invalid email or password');

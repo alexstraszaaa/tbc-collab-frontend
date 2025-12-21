@@ -3,14 +3,9 @@
 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
     <div class="field">
         <label for="email">Email</label>
-        <input
-            pInputText
-            id="email"
-            formControlName="email"
-            placeholder="Enter your email"
-        />
+        <input pInputText id="email" formControlName="email" placeholder="Enter your email" />
         @if (getErrorMessage('email')) {
-            <small class="error-text">{{ getErrorMessage('email') }}</small>
+        <small class="error-text">{{ getErrorMessage('email') }}</small>
         }
     </div>
 
@@ -22,11 +17,11 @@
             [toggleMask]="true"
             [feedback]="false"
             placeholder="Enter password"
-            styleClass="auth-password"
+            class="auth-password"
             inputStyleClass="auth-input"
         ></p-password>
         @if (getErrorMessage('password')) {
-            <small class="error-text">{{ getErrorMessage('password') }}</small>
+        <small class="error-text">{{ getErrorMessage('password') }}</small>
         }
     </div>
 
