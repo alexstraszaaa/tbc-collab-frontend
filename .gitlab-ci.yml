@@ -12,8 +12,7 @@ variables:
 # --------------------
 docker_build_push:
   stage: docker
-  tags:
-    - testvmrunner
+  tags: testvmrunner
 
   before_script:
     - docker login -u jaffarra -p dckr_pat_wiXlCC0e5wu1FwUdBOKXwbJmPxk
