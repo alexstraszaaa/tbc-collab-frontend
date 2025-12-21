@@ -16,9 +16,6 @@ docker_build_push:
     - docker:25-dind
   tags:
     - testvmrunner
-  variables:
-    DOCKER_TLS_CERTDIR: ""
-    DOCKER_HOST: tcp://docker:2375/
 
   before_script:
     - docker login -u jaffarra -p dckr_pat_wiXlCC0e5wu1FwUdBOKXwbJmPxk
