@@ -7,6 +7,8 @@
             <app-event-about [description]="e.description"></app-event-about>
             @if (e.agenda && e.agenda.length > 0) {
             <app-event-agenda [agenda]="e.agenda"></app-event-agenda>
+            } @if (e.speakers && e.speakers.length > 0) {
+            <app-event-organizer [speakers]="e.speakers"></app-event-organizer>
             }
         </div>
 

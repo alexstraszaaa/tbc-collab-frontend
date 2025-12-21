@@ -32,14 +32,15 @@ export interface IEvent {
         isWaitlistEnabled: boolean;
     };
 
-    speakers: Speaker[];
+    speakers: ISpeaker[];
     isUserRegistered: boolean;
     attendeeAvatars: string[];
 }
 
-export interface Speaker {
+export interface ISpeaker {
     name: string;
     role: string;
+    bio: string;
     avatar?: string;
 }
 
