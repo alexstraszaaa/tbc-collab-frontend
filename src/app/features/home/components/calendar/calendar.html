@@ -1,1 +1,22 @@
-<p>calendar works!</p>
+<div class="calendar-container dashboard-card">
+    <p-datepicker
+        [inline]="true"
+        [ngModel]="date()"
+        (ngModelChange)="date.set($event)"
+        styleClass="full-width-calendar"
+    >
+        <ng-template pTemplate="date" let-date>
+            <div class="calendar-day-cell" [class.has-events]="getEventsForDay(date).length > 0">
+                <span class="day-number">{{ date.day }}</span>
+
+                <div class="day-events">
+                    @for (event of getEventsForDay(date); track event.title) {
+                    <div class="event-pill" [ngClass]="event.type">
+                        {{ event.title }}
+                    </div>
+                    }
+                </div>
+            </div>
+        </ng-template>
+    </p-datepicker>
+</div>
