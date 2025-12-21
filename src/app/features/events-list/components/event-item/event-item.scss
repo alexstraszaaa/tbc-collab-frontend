@@ -7,10 +7,17 @@
     width: 100%;
     min-height: 150px;
     transition: transform 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    outline: none;
 
     &:hover {
         border-color: #171717;
         background: #fafafa;
+    }
+
+    &:focus-visible {
+        border-color: #171717;
+        box-shadow: 0 0 0 2px rgba(23, 23, 23, 0.1);
     }
 }
 

@@ -5,11 +5,9 @@ import { Header } from '../../shared/components/header/header';
 import { Footer } from '../../shared/components/footer/footer';
 
 @Component({
-  selector: 'app-main-layout',
-  imports: [CommonModule,RouterOutlet,Header,Footer],
-  templateUrl: './main-layout.html',
-  styleUrl: './main-layout.scss',
+    selector: 'app-main-layout',
+    imports: [CommonModule, RouterOutlet, Header, Footer],
+    templateUrl: './main-layout.html',
+    styleUrl: './main-layout.scss',
 })
-export class MainLayout {
-
-}
+export class MainLayout {}

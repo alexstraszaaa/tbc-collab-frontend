@@ -1,4 +1,11 @@
-<article class="event-item-card" role="listitem">
+<article
+    class="event-item-card"
+    role="link"
+    tabindex="0"
+    (click)="navigateToDetails()"
+    (keydown.enter)="navigateToDetails()"
+    aria-label="View details for {{ event().title }}"
+>
     <div class="date-block" aria-hidden="true">
         <span class="month">{{ event().date | date : 'MMM' }}</span>
         <span class="day">{{ event().date | date : 'dd' }}</span>
@@ -7,7 +14,11 @@
     <div class="content-wrapper">
         <div class="header-row">
             <h3 class="event-title">
-                <a [routerLink]="['/events', event().id]" class="title-link">
+                <a
+                    [routerLink]="['/events', event().id]"
+                    class="title-link"
+                    (click)="$event.stopPropagation()"
+                >
                     {{ event().title }}
                 </a>
             </h3>

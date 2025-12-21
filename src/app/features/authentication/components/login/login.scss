@@ -1,7 +1,6 @@
 @use '../../../../shared/ui/styles/variables/palette' as *;
 
 .auth-title {
-    font-family: $font-family-main;
     font-size: $font-size-xl;
     font-weight: $font-weight-regular;
     color: $primary-dark;
@@ -20,7 +19,6 @@
         gap: 0.5rem;
 
         label {
-            font-family: $font-family-main;
             font-size: $font-size-sm;
             color: $text-main;
         }
@@ -29,7 +27,6 @@
             color: #ef4444;
             font-size: $font-size-xs;
             margin-top: 0.25rem;
-            font-family: $font-family-main;
         }
     }
 }
@@ -39,7 +36,6 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 2rem;
-    font-family: $font-family-main;
     font-size: $font-size-sm;
 
     .remember-me {
@@ -74,12 +70,10 @@
         width: 100% !important;
         justify-content: center;
         padding: 0.75rem 1rem;
-        font-family: $font-family-main;
     }
 
     .p-inputtext {
         width: 100%;
-        font-family: $font-family-main;
     }
 
     p-password {
@@ -111,7 +105,6 @@
 .footer {
     margin-top: 2rem;
     text-align: center;
-    font-family: $font-family-main;
     font-size: $font-size-sm;
     color: $text-secondary;
 
