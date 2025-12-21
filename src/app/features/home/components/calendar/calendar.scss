@@ -20,6 +20,10 @@
             border: 1px solid #f0f0f0;
             height: 100px;
             vertical-align: top;
+
+            @media (max-width: 500px) {
+                height: 70px;
+            }
         }
 
         .p-datepicker-calendar td > span {
@@ -42,9 +46,22 @@
     align-items: flex-start;
     border-top: 3px solid transparent;
 
+    &:hover {
+        background-color: #f0f0f0;
+        border-top-color: #d4d4d4;
+    }
+
+    @media (max-width: 450px) {
+        padding: 4px;
+    }
+
     &.today {
         background-color: #fafafa;
         border-top-color: #171717;
+
+        &:hover {
+            background-color: #f5f5f5;
+        }
 
         .day-number {
             color: #171717;
@@ -86,6 +103,11 @@
         border: 1px solid #d4d4d4;
         color: #404040;
     }
+
+    @media (max-width: 450px) {
+        font-size: 8px;
+        padding: 1px 2px;
+    }
 }
 
 .cell-header {
@@ -101,4 +123,7 @@
     font-weight: 600;
     color: #171717;
     letter-spacing: 0.05em;
+    @media (max-width: 450px) {
+        display: none;
+    }
 }
