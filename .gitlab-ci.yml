@@ -11,6 +11,8 @@ variables:
 # Build & Push Docker
 # --------------------
 docker_build_push:
+  stage:
+    - docker
   tags:
     - testvmrunner
 
