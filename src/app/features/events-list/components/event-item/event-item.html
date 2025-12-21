@@ -1,0 +1,49 @@
+<article
+    class="event-item-card"
+    role="link"
+    tabindex="0"
+    (click)="navigateToDetails()"
+    (keydown.enter)="navigateToDetails()"
+    aria-label="View details for {{ event().title }}"
+>
+    <div class="date-block" aria-hidden="true">
+        <span class="month">{{ event().date | date : 'MMM' }}</span>
+        <span class="day">{{ event().date | date : 'dd' }}</span>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="header-row">
+            <h3 class="event-title">
+                <a
+                    [routerLink]="['/events', event().id]"
+                    class="title-link"
+                    (click)="$event.stopPropagation()"
+                >
+                    {{ event().title }}
+                </a>
+            </h3>
+            <span class="spots-badge" role="status">
+                {{ event().capacity.max - event().capacity.registered }} spots left
+            </span>
+        </div>
+
+        <div class="meta-row" aria-label="Event logistics">
+            <div class="meta-item">
+                <i class="pi pi-clock" aria-hidden="true"></i>
+                <span>{{ event().startTime }} - {{ event().endTime }}</span>
+            </div>
+            <div class="meta-item">
+                <i class="pi pi-map-marker" aria-hidden="true"></i>
+                <span>{{ event().location.venueName }}</span>
+            </div>
+            <div class="meta-item">
+                <i class="pi pi-tag" aria-hidden="true"></i>
+                <span>{{ event().category }}</span>
+            </div>
+        </div>
+
+        <p class="event-description">
+            {{ event().description }}
+        </p>
+    </div>
+</article>

@@ -1,0 +1,32 @@
+<div class="filters-bar">
+    <nav class="filter-groups">
+        @for (filter of filters; track filter.id) {
+        <button
+            type="button"
+            class="filter-btn"
+            [class.active]="activeFilter() === filter.id"
+            (click)="setFilter(filter.id)"
+        >
+            {{ filter.label }} <span class="count">({{ filter.count }})</span>
+        </button>
+        }
+    </nav>
+
+    <div class="sort-wrapper">
+        <p-select
+            [options]="sortOptions"
+            [(ngModel)]="selectedSort"
+            (onChange)="onSortChange($event.value)"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Sort by"
+            class="sort-select"
+        >
+            <ng-template pTemplate="selectedItem" let-selectedOption>
+                <span class="sort-label"
+                    >Sort by: <b>{{ selectedOption.label }}</b></span
+                >
+            </ng-template>
+        </p-select>
+    </div>
+</div>

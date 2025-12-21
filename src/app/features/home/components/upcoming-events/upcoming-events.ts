@@ -25,7 +25,7 @@ export const MOCK_EVENTS: IEvent[] = [
             spotsLeft: 58,
             isWaitlistEnabled: true,
         },
-        speakers: [{ name: 'Sarah Johnson', role: 'Facilitator',bio:'this is my bio' }],
+        speakers: [{ name: 'Sarah Johnson', role: 'Facilitator', bio: 'this is my bio' }],
         isUserRegistered: true,
         attendeeAvatars: ['https://i.pravatar.cc/150?u=1', 'https://i.pravatar.cc/150?u=2'],
         agenda: [
@@ -95,7 +95,7 @@ export const MOCK_EVENTS: IEvent[] = [
             spotsLeft: 5,
             isWaitlistEnabled: false,
         },
-        speakers: [{ name: 'Marcus Chen', role: 'Head of Product',bio:'this is my bio' }],
+        speakers: [{ name: 'Marcus Chen', role: 'Head of Product', bio: 'this is my bio' }],
         isUserRegistered: false,
         attendeeAvatars: ['https://i.pravatar.cc/150?u=5', 'https://i.pravatar.cc/150?u=6'],
         agenda: [
@@ -152,8 +152,8 @@ export const MOCK_EVENTS: IEvent[] = [
             isWaitlistEnabled: true,
         },
         speakers: [
-            { name: 'Dr. Elena Rossi', role: 'AI Researcher',bio:'this is my bio' },
-            { name: 'James Wilson', role: 'CTO',bio:'this is my bio' },
+            { name: 'Dr. Elena Rossi', role: 'AI Researcher', bio: 'this is my bio' },
+            { name: 'James Wilson', role: 'CTO', bio: 'this is my bio' },
         ],
         isUserRegistered: false,
         attendeeAvatars: ['https://i.pravatar.cc/150?u=8', 'https://i.pravatar.cc/150?u=9'],

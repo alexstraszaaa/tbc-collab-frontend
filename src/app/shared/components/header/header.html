@@ -14,12 +14,12 @@
 
             <nav class="desktop-nav">
                 <a routerLink="/home" routerLinkActive="active" class="nav-item">Home</a>
-                <a routerLink="/event" routerLinkActive="active" class="nav-item">Browse Events</a>
+                <a routerLink="/events" routerLinkActive="active" class="nav-item">Browse Events</a>
             </nav>
         </div>
 
         <div class="header-right">
-            <button class="icon-btn">
+            <button routerLink="/notifications" routerLinkActive="active" class="icon-btn">
                 <i class="pi pi-bell" value=" "></i>
             </button>
 
@@ -50,7 +50,8 @@
                 (click)="closeMenu()"
                 class="mobile-nav-item"
             >
-                <i class="pi pi-search"></i> Browse Events
+                <i class="pi pi-search"></i>
+                Browse Events
             </a>
         </nav>
     </div>

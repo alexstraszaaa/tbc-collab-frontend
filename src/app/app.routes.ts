@@ -19,9 +19,21 @@ export const routes: Routes = [
                 loadComponent: () => import('./features/home/home').then((c) => c.Home),
             },
             {
-                path: 'event/:id',
+                path: 'events/:id',
                 loadComponent: () =>
                     import('./features/event-details/event-details').then((c) => c.EventDetails),
+            },
+            {
+                path: 'events',
+                loadComponent: () =>
+                    import('./features/events-list/events-list').then((c) => c.EventsList),
+            },
+            {
+                path: 'notifications',
+                loadComponent: () =>
+                    import('./features/notifications-list/notifications-list').then(
+                        (c) => c.NotificationsList
+                    ),
             },
         ],
     },
