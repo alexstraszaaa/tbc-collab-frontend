@@ -30,4 +30,13 @@ export class EventCalendar {
         const dateStr = new Date(day.year, day.month, day.day).toDateString();
         return this.events().filter((e) => new Date(e.date).toDateString() === dateStr);
     }
+
+    isToday(date: any): boolean {
+        const today = new Date();
+        return (
+            date.day === today.getDate() &&
+            date.month === today.getMonth() &&
+            date.year === today.getFullYear()
+        );
+    }
 }
