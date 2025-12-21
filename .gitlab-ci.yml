@@ -19,7 +19,8 @@ docker_build_push:
   variables:
     DOCKER_TLS_CERTDIR: ""
   before_script:
-    - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
+    - echo $DOCKERHUB_PASSWORD
+    # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
   script:
     - docker build -t $IMAGE_NAME:latest .
     - docker push $IMAGE_NAME:latest
