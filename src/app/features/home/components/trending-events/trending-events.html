@@ -1,1 +1,12 @@
-<p>trending-events works!</p>
+<section class="trending-container">
+  <div class="section-header">
+    <h2 class="section-title">Trending Events</h2>
+    <p class="section-subtitle">Most popular events in your community</p>
+  </div>
+
+  <div class="trending-grid">
+    @for (item of trendingEvents(); track item.id) {
+      <app-trending-event-item [event]="item" />
+    }
+  </div>
+</section>

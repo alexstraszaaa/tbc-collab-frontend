@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { UpcomingEventItem } from './upcoming-event-item/upcoming-event-item';
 import { IEvent } from '../../../../shared/models/event.interface';
 
-const MOCK_EVENTS: IEvent[] = [
+export const MOCK_EVENTS: IEvent[] = [
     {
         id: 'e1',
         title: 'Annual Team Building Summit',
