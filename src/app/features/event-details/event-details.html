@@ -13,7 +13,11 @@
             <app-event-faq></app-event-faq>
         </div>
 
-        <aside class="sidebar-column"></aside>
+        <aside class="sidebar-column">
+            @if (event(); as e) {
+            <app-event-information [event]="e"></app-event-information>
+            }
+        </aside>
     </div>
     }
 </section>

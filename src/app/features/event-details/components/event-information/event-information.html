@@ -1,0 +1,52 @@
+<section class="registration-card" role="region" aria-label="Registration details">
+    <div class="reg-header">
+        <span class="label">Registration Status</span>
+        <span class="status-badge open">Open</span>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="reg-stats" role="list">
+        <div class="stat-item" role="listitem">
+            <span class="stat-label">Available Spots</span>
+            <span class="stat-value">
+                {{ event().capacity.spotsLeft }} / {{ event().capacity.max }}
+            </span>
+        </div>
+
+        <div class="stat-item" role="listitem">
+            <span class="stat-label">Current Waitlist</span>
+            <span class="stat-value">0 people</span>
+        </div>
+
+        <div class="stat-item" role="listitem">
+            <span class="stat-label">Registration Closes</span>
+            <span class="stat-value">Jan 17, 11:59 PM</span>
+        </div>
+
+        <div class="stat-item no-border" role="listitem">
+            <span class="stat-label">Your Status</span>
+            <span class="status-badge neutral">
+                {{ event().isUserRegistered ? 'Registered' : 'Not Registered' }}
+            </span>
+        </div>
+    </div>
+
+    <div class="reg-actions">
+        <p-button
+            label="Register for This Event"
+            icon="pi pi-calendar-plus"
+            styleClass="w-full register-btn"
+            [disabled]="event().isUserRegistered"
+        >
+        </p-button>
+
+        <div class="terms-box">
+            <i class="pi pi-info-circle" aria-hidden="true"></i>
+            <p class="terms-text">
+                By registering, you agree to attend the full event. Cancellations must be made 48
+                hours in advance.
+            </p>
+        </div>
+    </div>
+</section>
