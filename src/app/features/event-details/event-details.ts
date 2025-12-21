@@ -7,10 +7,11 @@ import { EventHero } from './components/event-hero/event-hero';
 import { EventAbout } from './components/event-about/event-about';
 import { EventAgenda } from "./components/event-agenda/event-agenda";
 import { EventOrganizer } from "./components/event-organizer/event-organizer";
+import { EventFaq } from "./components/event-faq/event-faq";
 
 @Component({
     selector: 'app-event-details',
-    imports: [CommonModule, RouterModule, EventHero, EventAbout, EventAgenda, EventOrganizer],
+    imports: [CommonModule, RouterModule, EventHero, EventAbout, EventAgenda, EventOrganizer, EventFaq],
     templateUrl: './event-details.html',
     styleUrl: './event-details.scss',
 })
