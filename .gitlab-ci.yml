@@ -34,7 +34,8 @@ deploy_test:
   tags:
     - tbc-collab
   before_script:
-    - sudo apt update && sudo apt install -y openssh-server
+    - apk update
+    - apk add --no-cache openssh
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
