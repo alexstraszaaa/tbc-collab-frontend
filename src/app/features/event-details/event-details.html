@@ -1,14 +1,16 @@
 <section class="details__wrapper">
     @if(event(); as e){
-        <app-event-hero [event]="e"></app-event-hero>
+    <app-event-hero [event]="e"></app-event-hero>
 
-        <div class="details-container">
-            <div class="content-column">
-                <app-event-about [description]="e.description"></app-event-about>
-                </div>
-
-            <aside class="sidebar-column">
-                </aside>
+    <div class="details-container">
+        <div class="content-column">
+            <app-event-about [description]="e.description"></app-event-about>
+            @if (e.agenda && e.agenda.length > 0) {
+            <app-event-agenda [agenda]="e.agenda"></app-event-agenda>
+            }
         </div>
+
+        <aside class="sidebar-column"></aside>
+    </div>
     }
 </section>

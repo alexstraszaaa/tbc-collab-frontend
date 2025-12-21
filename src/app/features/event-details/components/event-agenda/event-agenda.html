@@ -1,1 +1,26 @@
-<p>event-agenda works!</p>
+<section class="agenda-card">
+    <h2 class="section-title">Event Agenda</h2>
+
+    <p-timeline [value]="agenda()" align="alternate" styleClass="customized-timeline">
+        <ng-template pTemplate="opposite" let-item>
+            <div class="time-container">
+                <span class="agenda-time">{{ item.time }}</span>
+                <span class="duration-badge">{{ item.durationMinutes }} min</span>
+            </div>
+        </ng-template>
+
+        <ng-template pTemplate="content" let-item>
+            <div class="agenda-content">
+                <h3 class="item-title">{{ item.title }}</h3>
+                @if (item.subtitle) {
+                <p class="item-subtitle">{{ item.subtitle }}</p>
+                } @if (item.location) {
+                <div class="item-location">
+                    <i class="pi pi-map-marker"></i>
+                    <span>{{ item.location }}</span>
+                </div>
+                }
+            </div>
+        </ng-template>
+    </p-timeline>
+</section>

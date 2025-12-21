@@ -1,44 +1,44 @@
-<p-card styleClass="trending-card">
-  <ng-template pTemplate="header">
-    <div class="card-header">
-      <img [src]="event().thumbnail" [alt]="event().title" class="header-img" />
-      <div class="header-overlay">
-        <span class="overlay-title">{{ event().title }}</span>
-      </div>
-    </div>
-  </ng-template>
-
-  <div class="card-body">
-    <div class="tags-row">
-      <span class="category-tag">{{ event().category }}</span>
-      <span class="trending-tag">Trending</span>
-    </div>
-
-    <h3 class="main-title">{{ event().title }}</h3>
-
-    <div class="meta-info">
-      <div class="meta-item">
-        <i class="pi pi-calendar"></i>
-        <span>{{ event().date | date:'mediumDate' }}</span>
-      </div>
-      <div class="meta-item">
-        <i class="pi pi-map-marker"></i>
-        <span>{{ event().location.venueName }}</span>
-      </div>
-    </div>
-  </div>
-
-  <ng-template pTemplate="footer">
-    <div class="card-footer">
-      <div class="attendance-group">
-        <div class="avatar-stack">
-          @for (avatar of event().attendeeAvatars.slice(0, 2); track $index) {
-            <img [src]="avatar" class="mini-avatar" />
-          }
+<p-card class="trending-card" role="article">
+    <ng-template pTemplate="header">
+        <div class="card-header">
+            <img [src]="event().thumbnail" alt="Event thumbnail" class="header-img" />
+            <div class="header-overlay" aria-hidden="true">
+                <span class="overlay-title">{{ event().title }}</span>
+            </div>
         </div>
-        <span class="going-text">+{{ event().capacity.registered }} going</span>
-      </div>
-      <button class="register-btn">Register</button>
+    </ng-template>
+
+    <div class="card-body">
+        <div class="tags-row" role="group" aria-label="Event tags">
+            <span class="category-tag">{{ event().category }}</span>
+            <span class="trending-tag" role="status">Trending</span>
+        </div>
+
+        <h3 class="main-title">{{ event().title }}</h3>
+
+        <div class="meta-info" aria-label="Event logistics">
+            <div class="meta-item">
+                <i class="pi pi-calendar" aria-hidden="true"></i>
+                <span>{{ event().date | date : 'mediumDate' }}</span>
+            </div>
+            <div class="meta-item">
+                <i class="pi pi-map-marker" aria-hidden="true"></i>
+                <span>{{ event().location.venueName }}</span>
+            </div>
+        </div>
     </div>
-  </ng-template>
+
+    <ng-template pTemplate="footer">
+        <div class="card-footer">
+            <div class="attendance-group" aria-label="Attendance status">
+                <div class="avatar-stack" aria-hidden="true">
+                    @for (avatar of event().attendeeAvatars.slice(0, 2); track $index) {
+                    <img [src]="avatar" class="mini-avatar" alt="" />
+                    }
+                </div>
+                <span class="going-text">+{{ event().capacity.registered }} going</span>
+            </div>
+            <button class="register-btn" aria-label="Register for event">Register</button>
+        </div>
+    </ng-template>
 </p-card>

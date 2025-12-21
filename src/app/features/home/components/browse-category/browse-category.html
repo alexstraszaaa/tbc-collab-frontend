@@ -1,9 +1,11 @@
-<div class="categories-container">
-  <h2 class="sidebar-title">Categories</h2>
-  
-  <div class="categories-list">
-    @for (cat of categories(); track cat.id) {
-      <app-category-item [category]="cat" />
-    }
-  </div>
-</div>
+<nav class="categories-container" aria-label="Event categories">
+    <h2 class="sidebar-title">Categories</h2>
+
+    <div class="categories-list" role="list">
+        @for (cat of categories(); track cat.id) {
+        <div role="listitem">
+            <app-category-item [category]="cat" />
+        </div>
+        }
+    </div>
+</nav>

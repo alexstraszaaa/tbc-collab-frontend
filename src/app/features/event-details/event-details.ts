@@ -5,10 +5,11 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { IEvent } from '../../shared/models/event.interface';
 import { EventHero } from './components/event-hero/event-hero';
 import { EventAbout } from './components/event-about/event-about';
+import { EventAgenda } from "./components/event-agenda/event-agenda";
 
 @Component({
     selector: 'app-event-details',
-    imports: [CommonModule, RouterModule, EventHero, EventAbout],
+    imports: [CommonModule, RouterModule, EventHero, EventAbout, EventAgenda],
     templateUrl: './event-details.html',
     styleUrl: './event-details.scss',
 })

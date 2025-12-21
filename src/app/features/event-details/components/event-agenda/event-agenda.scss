@@ -1,0 +1,111 @@
+@use '../../../../shared/ui/styles/variables/palette' as *;
+
+.agenda-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    padding: 2.5rem;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #171717;
+    margin-bottom: 2.5rem;
+}
+
+.time-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+
+    @media (max-width: 768px) {
+        align-items: flex-start;
+    }
+}
+
+.agenda-time {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #171717;
+}
+
+.duration-badge {
+    font-size: 0.75rem;
+    color: #737373;
+    background: #f5f5f5;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #e5e5e5;
+}
+
+.agenda-content {
+    background: #fcfcfc;
+    border: 1px solid #f0f0f0;
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    text-align: left;
+    transition: transform 0.2s ease;
+
+    &:hover {
+        transform: translateX(4px);
+        border-color: #d4d4d4;
+    }
+
+    .item-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #171717;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .item-subtitle {
+        font-size: 0.875rem;
+        color: #525252;
+        margin: 0 0 0.75rem 0;
+        line-height: 1.4;
+    }
+
+    .item-location {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: #737373;
+
+        i {
+            font-size: 0.75rem;
+        }
+    }
+}
+
+:host ::ng-deep {
+    .p-timeline-event-marker {
+        border: 2px solid #171717 !important;
+        background: #ffffff !important;
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .p-timeline-event-connector {
+        background: #e5e5e5 !important;
+        width: 1px !important;
+    }
+
+    @media (max-width: 768px) {
+        .p-timeline-event-opposite {
+            display: none;
+        }
+
+        .p-timeline-event-content {
+            padding-left: 1.5rem !important;
+        }
+
+        .time-container {
+            margin-bottom: 0.75rem;
+        }
+    }
+}

@@ -1,12 +1,14 @@
-<section class="trending-container">
-  <div class="section-header">
-    <h2 class="section-title">Trending Events</h2>
-    <p class="section-subtitle">Most popular events in your community</p>
-  </div>
+<section class="trending-container" role="region" aria-labelledby="trending-heading">
+    <div class="section-header">
+        <h2 id="trending-heading" class="section-title">Trending Events</h2>
+        <p class="section-subtitle">Most popular events in your community</p>
+    </div>
 
-  <div class="trending-grid">
-    @for (item of trendingEvents(); track item.id) {
-      <app-trending-event-item [event]="item" />
-    }
-  </div>
+    <div class="trending-grid" role="list" aria-label="List of trending events">
+        @for (item of trendingEvents(); track item.id) {
+        <div role="listitem">
+            <app-trending-event-item [event]="item" />
+        </div>
+        }
+    </div>
 </section>

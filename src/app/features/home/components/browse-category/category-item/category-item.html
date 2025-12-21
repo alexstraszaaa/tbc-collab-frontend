@@ -1,12 +1,12 @@
-<button class="category-card">
-  <div class="card-content">
-    <div class="icon-container">
-      <i [class]="category().icon"></i>
+<button class="category-card" type="button" aria-label="Filter by category">
+    <div class="card-content">
+        <div class="icon-container" aria-hidden="true">
+            <i [class]="category().icon"></i>
+        </div>
+
+        <div class="label-container">
+            <span class="category-name">{{ category().name }}</span>
+            <span class="event-count" aria-hidden="true"> {{ category().count }} events </span>
+        </div>
     </div>
-    
-    <div class="label-container">
-      <span class="category-name">{{ category().name }}</span>
-      <span class="event-count">{{ category().count }} events</span>
-    </div>
-  </div>
 </button>

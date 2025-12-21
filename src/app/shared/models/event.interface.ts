@@ -12,7 +12,7 @@ export interface IEvent {
     isRecurring: boolean;
 
     description: string;
-    agenda?: string;
+    agenda?: IAgendaItem[];
 
     location: {
         type: 'In-Person' | 'Virtual' | 'Hybrid';
@@ -41,4 +41,12 @@ export interface Speaker {
     name: string;
     role: string;
     avatar?: string;
+}
+
+export interface IAgendaItem {
+    time: string;
+    durationMinutes: number;
+    title: string;
+    subtitle?: string;
+    location?: string;
 }
