@@ -16,8 +16,7 @@ docker_build_push:
   services:
     - docker:25-dind
   tags:
-    - mYjjhcm2
-
+    - testvmrunner
   variables:
     DOCKER_TLS_CERTDIR: ""
   before_script:
