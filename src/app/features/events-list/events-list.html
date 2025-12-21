@@ -9,13 +9,13 @@
         </div>
         <div class="sort-actions">
             <span class="label">Sort by:</span>
-            <p-dropdown
+            <p-select
                 [options]="sortOptions"
                 [(ngModel)]="selectedSort"
                 (onChange)="onSortChange()"
                 placeholder="Date"
             >
-            </p-dropdown>
+            </p-select>
         </div>
     </div>
 

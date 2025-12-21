@@ -1,1 +1,78 @@
-<p>event-filters works!</p>
+<section class="filters-container" role="search" aria-label="Event filters">
+    <div class="filters-header">
+        <h2 class="title">Filters</h2>
+        <button class="clear-btn" type="button" (click)="clearAll()">Clear All</button>
+    </div>
+
+    <div class="filter-group">
+        <h3 class="group-title">Category</h3>
+        <div class="options-list">
+            @for (cat of categories(); track cat.name) {
+            <div class="option-item">
+                <div class="checkbox-wrapper">
+                    <p-checkbox
+                        [inputId]="'cat-' + cat.name"
+                        [value]="cat.name"
+                        [(ngModel)]="selectedCats"
+                        name="category"
+                    >
+                    </p-checkbox>
+                    <label [for]="'cat-' + cat.name">{{ cat.name }}</label>
+                </div>
+                <span class="count">{{ cat.count }}</span>
+            </div>
+            }
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <h3 class="group-title">Location</h3>
+        <div class="options-list">
+            @for (loc of locations(); track loc.name) {
+            <div class="option-item">
+                <div class="checkbox-wrapper">
+                    <p-checkbox
+                        [inputId]="'loc-' + loc.name"
+                        [value]="loc.name"
+                        [(ngModel)]="selectedLocs"
+                        name="location"
+                    >
+                    </p-checkbox>
+                    <label [for]="'loc-' + loc.name">{{ loc.name }}</label>
+                </div>
+                <span class="count">{{ loc.count }}</span>
+            </div>
+            }
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <h3 class="group-title">Date Range</h3>
+        <div class="date-inputs">
+            <div class="input-field">
+                <label for="from-date">From</label>
+                <p-datePicker
+                    inputId="from-date"
+                    [(ngModel)]="fromDate"
+                    placeholder="2025-01-15"
+                    dateFormat="yy-mm-dd"
+                    appendTo="body"
+                >
+                </p-datePicker>
+            </div>
+            <div class="input-field">
+                <label for="to-date">To</label>
+                <p-datePicker
+                    inputId="to-date"
+                    [(ngModel)]="toDate"
+                    placeholder="2025-02-28"
+                    dateFormat="yy-mm-dd"
+                    appendTo="body"
+                >
+                </p-datePicker>
+            </div>
+        </div>
+    </div>
+
+    <button class="apply-btn" type="button" (click)="applyFilters()">Apply Filters</button>
+</section>
