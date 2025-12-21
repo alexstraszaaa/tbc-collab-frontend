@@ -18,12 +18,11 @@ docker_build_push:
     - testvmrunner
   variables:
     DOCKER_TLS_CERTDIR: ""
-  # before_script:
-  # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra --password-stdin
+  before_script:
+    - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra --password-stdin
   script:
-    - docker ps -a
-    # - docker build -t $IMAGE_NAME:latest .
-    # - docker push $IMAGE_NAME:latest
+    - docker build -t $IMAGE_NAME:latest .
+    - docker push $IMAGE_NAME:latest
   only:
     - dev
 
