@@ -3,6 +3,7 @@ stages:
   - deploy_test
   - deploy_prod
 
+
 variables:
   IMAGE_NAME: jaffarra/angular-frontend
 
