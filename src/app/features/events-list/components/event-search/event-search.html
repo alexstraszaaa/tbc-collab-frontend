@@ -5,7 +5,8 @@
             type="text"
             pInputText
             placeholder="Search events by title, keywords, or location..."
-            (input)="onInput($event)"
+            [(ngModel)]="currentSearchValue"
+            (ngModelChange)="onModelChange($event)"
             class="search-input"
         />
     </p-iconField>

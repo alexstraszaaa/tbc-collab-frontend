@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SelectModule } from 'primeng/select';
@@ -7,6 +7,7 @@ import { MOCK_EVENTS } from '../home/components/upcoming-events/upcoming-events'
 import { EventSearch } from './components/event-search/event-search';
 import { EventItem } from './components/event-item/event-item';
 import { EventFilters } from './components/event-filters/event-filters';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
     selector: 'app-events-list',
@@ -17,6 +18,15 @@ import { EventFilters } from './components/event-filters/event-filters';
 })
 export class EventsList {
     private allEvents = signal<IEvent[]>(MOCK_EVENTS);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
+
+    constructor() {
+        this.route.queryParams.subscribe((params) => {
+            this.searchQuery.set(params['search'] || '');
+            this.selectedCategories.set(params['cats'] ? params['cats'].split(',') : []);
+        });
+    }
 
     searchQuery = signal('');
     selectedCategories = signal<string[]>([]);
@@ -62,13 +72,25 @@ export class EventsList {
     });
 
     onSearch(query: string) {
-        this.searchQuery.set(query);
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: {
+                search: query || null,
+            },
+            queryParamsHandling: 'merge',
+        });
     }
 
     onFilter(filterData: any) {
-        this.selectedCategories.set(filterData.categories);
-        this.selectedLocations.set(filterData.locations);
-        this.dateRange.set(filterData.range);
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: {
+                search: this.searchQuery() || null,
+                cats: filterData.categories.length ? filterData.categories.join(',') : null,
+                locs: filterData.locations.length ? filterData.locations.join(',') : null,
+            },
+            queryParamsHandling: 'merge',
+        });
     }
 
     onSortChange() {}

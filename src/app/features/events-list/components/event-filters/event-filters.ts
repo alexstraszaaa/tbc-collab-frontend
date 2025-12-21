@@ -1,9 +1,10 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
 import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
+import { ActivatedRoute } from '@angular/router';
 @Component({
     selector: 'app-event-filters',
     standalone: true,
@@ -13,6 +14,18 @@ import { DatePickerModule } from 'primeng/datepicker';
 })
 export class EventFilters {
     filterChange = output<any>();
+    private route = inject(ActivatedRoute);
+
+    constructor() {
+        this.route.queryParams.subscribe((params) => {
+            if (params['cats']) {
+                this.selectedCats.set(params['cats'].split(','));
+            }
+            if (params['locs']) {
+                this.selectedLocs.set(params['locs'].split(','));
+            }
+        });
+    }
 
     categories = signal([
         { name: 'Team Building', count: 12 },
