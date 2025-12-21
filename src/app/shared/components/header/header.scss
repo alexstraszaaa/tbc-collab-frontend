@@ -38,6 +38,7 @@
     border: none;
     cursor: pointer;
     padding: 5px;
+    z-index: 1100;
 
     @media (min-width: 768px) {
         display: none;
@@ -47,7 +48,7 @@
         width: 24px;
         height: 2px;
         background: #171717;
-        transition: 0.3s;
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     &.active {
@@ -56,6 +57,7 @@
         }
         .bar:nth-child(2) {
             opacity: 0;
+            transform: translateX(10px);
         }
         .bar:nth-child(3) {
             transform: translateY(-7px) rotate(-45deg);
@@ -68,6 +70,7 @@
     align-items: center;
     gap: 0.75rem;
     cursor: pointer;
+    z-index: 1100;
 
     .logo-box {
         width: 32px;
@@ -77,11 +80,13 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        border-radius: 4px;
     }
     .brand-name {
         font-size: 1.125rem;
-        font-weight: 500;
+        font-weight: 600;
         color: #171717;
+        letter-spacing: -0.02em;
     }
 }
 
@@ -99,8 +104,14 @@
         align-items: center;
         text-decoration: none;
         font-size: 0.875rem;
-        color: #525252;
+        font-weight: 500;
+        color: #737373;
         border-bottom: 2px solid transparent;
+        transition: all 0.2s ease;
+
+        &:hover {
+            color: #171717;
+        }
 
         &.active {
             color: #171717;
@@ -111,44 +122,52 @@
 
 .mobile-overlay {
     position: fixed;
-    top: 65px;
+    top: 0;
     left: 0;
     width: 100%;
-    height: calc(100vh - 65px);
+    height: 100vh;
     background: #ffffff;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out;
-    padding: 2rem 1.5rem;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 1.5rem 2rem;
+    z-index: 999;
+    visibility: hidden;
 
     &.open {
-        transform: translateX(0);
+        transform: translateY(0);
+        visibility: visible;
     }
 
     @media (min-width: 768px) {
         display: none;
-        transform: translateX(-100%);
     }
 
     .mobile-nav {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: 1.25rem;
 
         .mobile-nav-item {
             text-decoration: none;
-            font-size: 1.25rem;
+            font-size: 1.5rem;
+            font-weight: 600;
             color: #171717;
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 1.25rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f5f5f5;
 
             i {
-                font-size: 1.1rem;
-                color: #525252;
+                font-size: 1.25rem;
+                color: #a3a3a3;
             }
+
             &.active {
-                font-weight: 600;
                 color: #171717;
+                i {
+                    color: #171717;
+                }
             }
         }
     }
@@ -164,6 +183,14 @@
         border: none;
         cursor: pointer;
         color: #525252;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: #f5f5f5;
+            color: #171717;
+        }
     }
 }
 
@@ -171,12 +198,21 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+        background: #f5f5f5;
+    }
 
     .user-avatar {
         width: 32px;
         height: 32px;
         border-radius: 50%;
         object-fit: cover;
+        border: 1px solid #e5e5e5;
     }
     .user-info {
         display: none;
@@ -186,11 +222,21 @@
         }
         .user-name {
             font-size: 0.875rem;
+            font-weight: 600;
             color: #171717;
+            line-height: 1.2;
         }
         .user-role {
             font-size: 0.75rem;
             color: #737373;
+        }
+    }
+    .profile-arrow {
+        font-size: 0.75rem;
+        color: #a3a3a3;
+        display: none;
+        @media (min-width: 1024px) {
+            display: block;
         }
     }
 }
