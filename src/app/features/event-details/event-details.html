@@ -1,1 +1,13 @@
-<p>event-details works!</p>
+@if (event(); as e) {
+<section class="details__layout">
+    <app-event-hero [event]="e"></app-event-hero>
+
+    <div class="content-grid">
+        <div class="main-info-column"></div>
+
+        <div class="sidebar-column">
+            <div class="sticky-wrapper"></div>
+        </div>
+    </div>
+</section>
+}

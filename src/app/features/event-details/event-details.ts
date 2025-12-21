@@ -3,10 +3,11 @@ import { MOCK_EVENTS } from '../home/components/upcoming-events/upcoming-events'
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { IEvent } from '../../shared/models/event.interface';
+import { EventHero } from "./components/event-hero/event-hero";
 
 @Component({
     selector: 'app-event-details',
-    imports: [CommonModule, RouterModule],
+    imports: [CommonModule, RouterModule, EventHero],
     templateUrl: './event-details.html',
     styleUrl: './event-details.scss',
 })
