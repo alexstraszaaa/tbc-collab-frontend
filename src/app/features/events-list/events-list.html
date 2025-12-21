@@ -1,1 +1,40 @@
-<p>events-list works!</p>
+<div class="events-page-container">
+    <header class="search-section">
+        <app-event-search (searchChange)="onSearch($event)"></app-event-search>
+    </header>
+
+    <div class="results-toolbar">
+        <div class="count-info">
+            Showing <strong>{{ filteredEvents().length }}</strong> events
+        </div>
+        <div class="sort-actions">
+            <span class="label">Sort by:</span>
+            <p-dropdown
+                [options]="sortOptions"
+                [(ngModel)]="selectedSort"
+                (onChange)="onSortChange()"
+                placeholder="Date"
+            >
+            </p-dropdown>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <aside class="filters-sidebar">
+            <app-event-filters (filterChange)="onFilter($event)"></app-event-filters>
+        </aside>
+
+        <main class="events-grid-container">
+            <div class="events-grid">
+                @for (event of filteredEvents(); track event.id) {
+                <app-event-item [event]="event"></app-event-item>
+                } @empty {
+                <div class="no-results">
+                    <i class="pi pi-search"></i>
+                    <p>No events found matching your criteria.</p>
+                </div>
+                }
+            </div>
+        </main>
+    </div>
+</div>

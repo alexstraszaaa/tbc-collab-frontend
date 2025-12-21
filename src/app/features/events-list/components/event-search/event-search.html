@@ -1,1 +1,12 @@
-<p>event-search works!</p>
+<div class="search-box">
+    <p-iconField iconPosition="left">
+        <p-inputIcon styleClass="pi pi-search" />
+        <input
+            type="text"
+            pInputText
+            placeholder="Search events by title, keywords, or location..."
+            (input)="onInput($event)"
+            class="search-input"
+        />
+    </p-iconField>
+</div>
