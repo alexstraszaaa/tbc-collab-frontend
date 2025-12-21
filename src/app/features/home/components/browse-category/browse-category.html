@@ -1,1 +1,9 @@
-<p>browse-category works!</p>
+<div class="categories-container">
+  <h2 class="sidebar-title">Categories</h2>
+  
+  <div class="categories-list">
+    @for (cat of categories(); track cat.id) {
+      <app-category-item [category]="cat" />
+    }
+  </div>
+</div>
