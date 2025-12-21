@@ -1,4 +1,6 @@
 <section class="upcoming__events">
+    <h2 class="sidebar-title">Upcoming Events</h2>
+
     @for(event of events(); track event){
     <app-upcoming-event-item [event]="event"></app-upcoming-event-item>
     }
