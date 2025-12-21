@@ -1,0 +1,49 @@
+@use '../../../../shared/ui/styles/variables/palette' as *;
+
+.about-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    padding: 2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-radius: 12px;
+
+    @media (max-width: 640px) {
+        padding: 1.5rem;
+    }
+}
+
+.about-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #171717;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.description-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #404040;
+    margin: 0;
+    max-width: 880px;
+
+    &.highlight {
+        color: #171717;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 0.938rem;
+    }
+}

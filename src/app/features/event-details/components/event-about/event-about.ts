@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-event-about',
@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './event-about.scss',
 })
 export class EventAbout {
-
+public description = input.required<string>();
 }

@@ -1,54 +1,43 @@
 @use '../../shared/ui/styles/variables/palette' as *;
 
-.details__layout {
+.details__wrapper {
     width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
+    min-height: 100vh;
+    background-color: #fcfcfc;
     display: flex;
     flex-direction: column;
+    align-items: center;
+}
+
+.details-container {
+    width: 100%;
+    max-width: 1400px;
+    padding: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 2rem;
-    animation: fadeIn 0.4s ease-out;
 
-    .content-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 2rem;
+    @media (min-width: 1024px) {
+        grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
         align-items: start;
-
-        @media (min-width: 1024px) {
-            grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-        }
-    }
-
-    .main-info-column {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-        min-width: 0;
-    }
-
-    .sidebar-column {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-
-        .sticky-wrapper {
-            @media (min-width: 1024px) {
-                position: sticky;
-                top: 85px;
-            }
-        }
     }
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+.content-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.sidebar-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+
+    @media (min-width: 1024px) {
+        position: sticky;
+        top: 85px;
     }
 }
