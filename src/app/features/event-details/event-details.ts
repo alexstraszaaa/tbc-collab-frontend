@@ -1,0 +1,22 @@
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { MOCK_EVENTS } from '../home/components/upcoming-events/upcoming-events';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { IEvent } from '../../shared/models/event.interface';
+
+@Component({
+    selector: 'app-event-details',
+    imports: [CommonModule, RouterModule],
+    templateUrl: './event-details.html',
+    styleUrl: './event-details.scss',
+})
+export class EventDetails implements OnInit {
+    ngOnInit(): void {
+        const id = this.route.snapshot.paramMap.get('id');
+        const foundEvent = MOCK_EVENTS.find((e) => e.id === id);
+        console.log(foundEvent);
+        this.event.set(foundEvent);
+    }
+    private route = inject(ActivatedRoute);
+    public event = signal<IEvent | undefined>(undefined);
+}

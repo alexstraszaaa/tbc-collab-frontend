@@ -18,6 +18,11 @@ export const routes: Routes = [
                 path: 'home',
                 loadComponent: () => import('./features/home/home').then((c) => c.Home),
             },
+            {
+                path: 'event/:id',
+                loadComponent: () =>
+                    import('./features/event-details/event-details').then((c) => c.EventDetails),
+            },
         ],
     },
     {
