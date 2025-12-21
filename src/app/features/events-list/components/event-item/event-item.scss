@@ -9,6 +9,7 @@
     transition: transform 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
     outline: none;
+    border-radius: 12px;
 
     &:hover {
         border-color: #171717;
@@ -30,6 +31,8 @@
     justify-content: center;
     flex-shrink: 0;
     color: #ffffff;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
 
     .month {
         font-size: 12px;
