@@ -30,19 +30,29 @@ docker_build_push:
 # --------------------
 deploy_test:
   stage: deploy_test
-  image: alpine:latest
   tags:
     - tbc-collab
+
   before_script:
-    - apk update
-    - apk add --no-cache openssh
+    # Ensure SSH directory exists
     - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+
+    # Add private key
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan $TEST_HOST >> ~/.ssh/known_hosts
+
+    # Trust remote host
+    - ssh-keyscan -H "$TEST_HOST" >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+    # Optional sanity checks (safe)
+    - ssh -V
+    - docker --version
+
   script:
     - |
-      ssh $TEST_USER@$TEST_HOST "
+      ssh -o StrictHostKeyChecking=yes "$TEST_USER@$TEST_HOST" "
         docker pull $IMAGE_NAME:latest &&
         docker stop frontend || true &&
         docker rm frontend || true &&
@@ -51,11 +61,11 @@ deploy_test:
           -p 8080:80 \
           $IMAGE_NAME:latest
       "
+
   environment:
     name: test
   only:
     - dev
-
 
 # --------------------
 # Deploy to PROD (MANUAL)
