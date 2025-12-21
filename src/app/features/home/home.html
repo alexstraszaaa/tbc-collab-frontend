@@ -1,18 +1,19 @@
 <div class="home-grid">
-    <section class="main-stats-section">
-        <div class="upcoming-wrapper">
-            <app-upcoming-events />
-        </div>
-        <div class="calendar-wrapper">
-            <app-calendar />
-        </div>
-    </section>
+  <section class="discovery-layout">
+    <div class="upcoming-column">
+      <app-upcoming-events />
+    </div>
+    
+    <aside class="categories-column">
+      <app-browse-category />
+    </aside>
+  </section>
 
-    <section class="categories-section">
-        <app-browse-category />
-    </section>
+  <section class="calendar-section">
+    <app-calendar />
+  </section>
 
-    <section class="trending-section">
-        <app-trending-events />
-    </section>
+  <section class="trending-section">
+    <app-trending-events />
+  </section>
 </div>
