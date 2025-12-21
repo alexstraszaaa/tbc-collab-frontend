@@ -1,30 +1,44 @@
-<p-card [style]="{ overflow: 'hidden' }" styleClass="trending-card-custom">
+<p-card styleClass="trending-card">
   <ng-template pTemplate="header">
-    <div class="header-image-container">
-      <img [alt]="event().title" [src]="event().thumbnail" />
-      <p-tag 
-        [value]="event().category" 
-        severity="secondary" 
-        class="category-tag">
-      </p-tag>
+    <div class="card-header">
+      <img [src]="event().thumbnail" [alt]="event().title" class="header-img" />
+      <div class="header-overlay">
+        <span class="overlay-title">{{ event().title }}</span>
+      </div>
     </div>
   </ng-template>
 
   <div class="card-body">
-    <h3 class="title-text">{{ event().title }}</h3>
-    <span class="date-text">{{ event().date | date:'longDate' }}</span>
+    <div class="tags-row">
+      <span class="category-tag">{{ event().category }}</span>
+      <span class="trending-tag">Trending</span>
+    </div>
+
+    <h3 class="main-title">{{ event().title }}</h3>
+
+    <div class="meta-info">
+      <div class="meta-item">
+        <i class="pi pi-calendar"></i>
+        <span>{{ event().date | date:'mediumDate' }}</span>
+      </div>
+      <div class="meta-item">
+        <i class="pi pi-map-marker"></i>
+        <span>{{ event().location.venueName }}</span>
+      </div>
+    </div>
   </div>
 
   <ng-template pTemplate="footer">
-    <div class="card-footer-content">
-      <div class="attendee-count">
-        <i class="pi pi-users"></i>
-        <span>{{ event().capacity.registered }} Registered</span>
+    <div class="card-footer">
+      <div class="attendance-group">
+        <div class="avatar-stack">
+          @for (avatar of event().attendeeAvatars.slice(0, 2); track $index) {
+            <img [src]="avatar" class="mini-avatar" />
+          }
+        </div>
+        <span class="going-text">+{{ event().capacity.registered }} going</span>
       </div>
-      
-      @if (event().capacity.spotsLeft < 10) {
-        <p-tag severity="danger" value="Low Spots" [rounded]="true"></p-tag>
-      }
+      <button class="register-btn">Register</button>
     </div>
   </ng-template>
 </p-card>
