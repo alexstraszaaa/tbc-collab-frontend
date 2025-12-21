@@ -7,6 +7,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+    border-radius: 12px;
 }
 
 .reg-header {
@@ -81,6 +82,7 @@
     border-radius: 0px !important;
     height: 56px;
     font-size: 16px;
+    width: 100% !important;
 
     &:hover {
         background: #404040 !important;

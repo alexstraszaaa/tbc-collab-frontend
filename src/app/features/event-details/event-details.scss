@@ -2,38 +2,65 @@
 
 .details__wrapper {
     width: 100%;
-    background: #fcfcfc;
+    min-height: 100vh;
 }
 
 .details-container {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.25rem;
     width: 100%;
-    max-width: 1400px;
+    max-width: 1300px;
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1rem;
 
     @media (min-width: 1024px) {
         grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
         align-items: start;
+        gap: 1.5rem;
     }
 }
 
 .content-column {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.25rem;
     width: 100%;
+
+    * {
+        border-radius: 12px;
+    }
+
+    & > * {
+        background: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
 }
 
 .sidebar-column {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.25rem;
+
+    * {
+        border-radius: 12px;
+    }
 
     @media (min-width: 1024px) {
         position: sticky;
-        top: 85px;
+        top: 0rem;
+    }
+
+    & > * {
+        background: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+}
+
+:host ::ng-deep {
+    .p-card,
+    .p-accordion,
+    .p-timeline {
+        box-shadow: none !important;
     }
 }

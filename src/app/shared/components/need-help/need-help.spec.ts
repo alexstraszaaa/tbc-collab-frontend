@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EventInfo } from './event-info';
+import { NeedHelp } from './need-help';
 
-describe('EventInfo', () => {
-  let component: EventInfo;
-  let fixture: ComponentFixture<EventInfo>;
+describe('NeedHelp', () => {
+  let component: NeedHelp;
+  let fixture: ComponentFixture<NeedHelp>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EventInfo]
+      imports: [NeedHelp]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EventInfo);
+    fixture = TestBed.createComponent(NeedHelp);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

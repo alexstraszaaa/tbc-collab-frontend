@@ -5,14 +5,29 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { IEvent } from '../../shared/models/event.interface';
 import { EventHero } from './components/event-hero/event-hero';
 import { EventAbout } from './components/event-about/event-about';
-import { EventAgenda } from "./components/event-agenda/event-agenda";
-import { EventOrganizer } from "./components/event-organizer/event-organizer";
-import { EventFaq } from "./components/event-faq/event-faq";
-import { EventInformation } from "./components/event-information/event-information";
+import { EventAgenda } from './components/event-agenda/event-agenda';
+import { EventOrganizer } from './components/event-organizer/event-organizer';
+import { EventFaq } from './components/event-faq/event-faq';
+import { EventInformation } from './components/event-information/event-information';
+import { EventFeatured } from './components/event-featured/event-featured';
+import { EventInfoAside } from './components/event-info-aside/event-info-aside';
+import { NeedHelp } from "../../shared/components/need-help/need-help";
 
 @Component({
     selector: 'app-event-details',
-    imports: [CommonModule, RouterModule, EventHero, EventAbout, EventAgenda, EventOrganizer, EventFaq, EventInformation],
+    imports: [
+    CommonModule,
+    RouterModule,
+    EventHero,
+    EventAbout,
+    EventAgenda,
+    EventOrganizer,
+    EventFaq,
+    EventInformation,
+    EventFeatured,
+    EventInfoAside,
+    NeedHelp
+],
     templateUrl: './event-details.html',
     styleUrl: './event-details.scss',
 })
