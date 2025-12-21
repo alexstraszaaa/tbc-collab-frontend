@@ -3,23 +3,35 @@
     [ngModel]="date()"
     (ngModelChange)="date.set($event)"
     class="full-width-calendar"
+    role="application"
+    aria-label="Event Schedule Calendar"
 >
     <ng-template pTemplate="date" let-date>
         <div
             class="calendar-day-cell"
             [class.today]="isToday(date)"
             [class.has-events]="getEventsForDay(date).length > 0"
+            role="gridcell"
+            tabindex="0"
+            [attr.aria-label]="
+                date.day +
+                (isToday(date) ? ' Today' : '') +
+                ', ' +
+                getEventsForDay(date).length +
+                ' events'
+            "
+            [attr.aria-current]="isToday(date) ? 'date' : null"
         >
-            <div class="cell-header">
+            <div class="cell-header" aria-hidden="true">
                 <span class="day-number">{{ date.day }}</span>
                 @if (isToday(date)) {
                 <span class="today-label">Today</span>
                 }
             </div>
 
-            <div class="day-events">
+            <div class="day-events" role="list" [attr.aria-label]="'Events for ' + date.day">
                 @for (event of getEventsForDay(date); track event.title) {
-                <div class="event-pill" [ngClass]="event.type">
+                <div class="event-pill" [ngClass]="event.type" role="listitem">
                     {{ event.title }}
                 </div>
                 }

@@ -1,0 +1,56 @@
+<section class="details-brief-card" role="region" aria-label="Event summary">
+    <h3 class="sidebar-sub-title">Event Details</h3>
+
+    <div class="details-list">
+        <div class="detail-group">
+            <i class="pi pi-calendar" aria-hidden="true"></i>
+            <div class="info-wrapper">
+                <span class="detail-label">Date & Time</span>
+                <span class="primary-info">{{ event().date | date : 'fullDate' }}</span>
+                <span class="secondary-info"
+                    >{{ event().startTime }} - {{ event().endTime }} EST</span
+                >
+            </div>
+        </div>
+
+        <div class="detail-group">
+            <i class="pi pi-map-marker" aria-hidden="true"></i>
+            <div class="info-wrapper">
+                <span class="detail-label">Location</span>
+                <span class="primary-info">{{ event().location.venueName }}</span>
+                <span class="secondary-info">Building A, Floor 3</span>
+                <button class="view-map-btn" type="button" aria-label="Open location in maps">
+                    <i class="pi pi-map" aria-hidden="true"></i>
+                    <span>View Map</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="detail-group">
+            <i class="pi pi-tag" aria-hidden="true"></i>
+            <div class="info-wrapper">
+                <span class="detail-label">Category</span>
+                <span class="primary-info">{{ event().category }}</span>
+            </div>
+        </div>
+
+        <div class="detail-group">
+            <i class="pi pi-users" aria-hidden="true"></i>
+            <div class="info-wrapper">
+                <span class="detail-label">Capacity</span>
+                <span class="primary-info">{{ event().capacity.max }} attendees maximum</span>
+                <span class="secondary-info"
+                    >{{ event().capacity.registered }} currently registered</span
+                >
+            </div>
+        </div>
+
+        <div class="detail-group">
+            <i class="pi pi-clock" aria-hidden="true"></i>
+            <div class="info-wrapper">
+                <span class="detail-label">Duration</span>
+                <span class="primary-info">8 hours (full day)</span>
+            </div>
+        </div>
+    </div>
+</section>

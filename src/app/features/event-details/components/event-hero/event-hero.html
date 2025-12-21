@@ -1,0 +1,68 @@
+<section class="hero-card">
+    <div class="hero-banner">
+        <img [src]="event().thumbnail" [alt]="event().title" class="banner-image" />
+        <div class="banner-overlay">
+            <div class="overlay-content">
+                <i class="pi pi-calendar-plus logo-icon"></i>
+                <h2 class="banner-title">{{ event().title }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-details">
+        <div class="tags-row">
+            <span class="badge secondary">{{ event().category }}</span>
+            <span class="badge primary">Featured Event</span>
+            <span class="badge outline">{{ event().capacity.spotsLeft }} Spots Available</span>
+        </div>
+
+        <h1 class="main-title">{{ event().title }}</h1>
+        <p class="description">{{ event().description }}</p>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="pi pi-calendar"></i>
+                <div class="text">
+                    <span class="val">{{ event().date | date : 'fullDate' }}</span>
+                    <span class="sub">{{ event().startTime }} - {{ event().endTime }}</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stat-item">
+                <i class="pi pi-map-marker"></i>
+                <div class="text">
+                    <span class="val">{{ event().location.venueName }}</span>
+                    <span class="sub">{{ event().location.city || event().location.type }}</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stat-item">
+                <i class="pi pi-users"></i>
+                <div class="text">
+                    <span class="val"
+                        >{{ event().capacity.registered }} /
+                        {{ event().capacity.max }} Registered</span
+                    >
+                    <span class="sub">{{ event().capacity.spotsLeft }} spots remaining</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="capacity-section">
+            <div class="capacity-labels">
+                <span class="label">Event Capacity</span>
+                <span class="percentage">{{ capacityPercentage() }}% Full</span>
+            </div>
+            <p-progressBar
+                [value]="capacityPercentage()"
+                [showValue]="false"
+                class="custom-progress"
+            >
+            </p-progressBar>
+        </div>
+    </div>
+</section>
