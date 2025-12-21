@@ -1,0 +1,47 @@
+<div class="event-card">
+  <div class="date-badge">
+    <span class="month">{{ event().date | date:'MMM' }}</span>
+    <span class="day">{{ event().date | date:'dd' }}</span>
+  </div>
+
+  <div class="event-details">
+    <div class="header-row">
+      <h3 class="title">{{ event().title }}</h3>
+      @if (event().isUserRegistered) {
+        <span class="status-badge">Registered</span>
+      }
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-item">
+        <i class="pi pi-clock"></i>
+        <span>{{ event().startTime }} - {{ event().endTime }}</span>
+      </div>
+      <div class="meta-item">
+        <i class="pi pi-map-marker"></i>
+        <span>{{ event().location.venueName }}</span>
+      </div>
+      <div class="meta-item">
+        <i class="pi pi-tag"></i>
+        <span>{{ event().category }}</span>
+      </div>
+    </div>
+
+    <p class="description">{{ event().description }}</p>
+
+    <div class="footer-row">
+      <div class="registration-info">
+        <div class="avatar-group">
+          @for (avatar of event().attendeeAvatars.slice(0, 3); track $index) {
+            <img [src]="avatar" class="avatar-img" alt="attendee">
+          }
+        </div>
+        <span class="reg-text">+{{ event().capacity.registered }} registered</span>
+        <div class="divider"></div>
+        <span class="spots-text">{{ event().capacity.spotsLeft }} spots left</span>
+      </div>
+
+      <button class="details-btn">View Details</button>
+    </div>
+  </div>
+</div>
