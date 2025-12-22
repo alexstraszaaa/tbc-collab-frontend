@@ -1,92 +1,80 @@
-# stages:
-#   - docker
-#   - deploy_test
-#   - deploy_prod
-
-
-# variables:
-#   IMAGE_NAME: jaffarra/angular-frontend
- 
-# # --------------------
-# # Build & Push Docker
-# # --------------------
-# docker_build_push:
-#   stage: docker
-#   tags:
-#     - tbc-collab
-
-#   before_script:
-#     - docker login -u jaffarra -p dckr_pat_wiXlCC0e5wu1FwUdBOKXwbJmPxk
-
-#     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
-#   script:
-#     - docker build -t jaffarra/angular-frontend:latest .
-#     - docker push jaffarra/angular-frontend:latest
-#   only:
-#     - dev
-
-# # --------------------
-# # Deploy to TEST
-# # --------------------
-# deploy_test:
-#   stage: deploy_test
-#   tags:
-#     - tbc-collab
-
-#   script:
-#     - |
-#         docker rm -f $(docker ps -aq) && docker rmi -f $(docker images -aq)
-#         docker pull $IMAGE_NAME:latest &&
-#         docker run -d \
-#           --name frontend \
-#           -p 80:80 \
-#           $IMAGE_NAME:latest
-
-#   environment:
-#     name: test
-#   only:
-#     - dev
-
-# # --------------------
-# # Deploy to PROD (MANUAL)
-# # --------------------
-# deploy_prod:
-#   stage: deploy_prod
-#   image: alpine:latest
-#   tags:
-#     - tbc-collab
-#   before_script:
-#     - apk add --no-cache openssh
-#     - mkdir -p ~/.ssh
-#     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-#     - chmod 600 ~/.ssh/id_rsa
-#     - ssh-keyscan $PROD_HOST >> ~/.ssh/known_hosts
-#   script:
-#     - |
-#       ssh $PROD_USER@$PROD_HOST "
-#         docker pull $IMAGE_NAME:latest &&
-#         docker stop frontend || true &&
-#         docker rm frontend || true &&
-#         docker run -d \
-#           --name frontend \
-#           -p 80:80 \
-#           $IMAGE_NAME:latest
-#       "
-#   environment:
-#     name: production
-#   when: manual
-#   only:
-#     - main
-
-
 stages:
-  - test
+  - docker
+  - deploy_test
+  - deploy_prod
 
-var_test:
-  stage: test
+
+variables:
+  IMAGE_NAME: jaffarra/angular-frontend
+ 
+# --------------------
+# Build & Push Docker
+# --------------------
+docker_build_push:
+  stage: docker
+  tags:
+    - tbc-collab
+
+  before_script:
+    - docker login -u jaffarra -p dckr_pat_wiXlCC0e5wu1FwUdBOKXwbJmPxk
+
+    # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
+  script:
+    - docker build -t jaffarra/angular-frontend:latest .
+    - docker push jaffarra/angular-frontend:latest
+  only:
+    - dev
+
+# --------------------
+# Deploy to TEST
+# --------------------
+deploy_test:
+  stage: deploy_test
   tags:
     - tbc-collab
 
   script:
-    - echo "$API_URL" >> text.txt
-    - cat text.txt 
+    - |
+        docker pull $IMAGE_NAME:latest &&
+        docker run -d \
+          --name frontend \
+          --network tbc_collab_network \
+          -p 80:80 \
+          $IMAGE_NAME:latest
+
+  environment:
+    name: test
+  only:
+    - dev
+
+# --------------------
+# Deploy to PROD (MANUAL)
+# --------------------
+deploy_prod:
+  stage: deploy_prod
+  image: alpine:latest
+  tags:
+    - tbc-collab
+  before_script:
+    - apk add --no-cache openssh
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan $PROD_HOST >> ~/.ssh/known_hosts
+  script:
+    - |
+      ssh $PROD_USER@$PROD_HOST "
+        docker pull $IMAGE_NAME:latest &&
+        docker stop frontend || true &&
+        docker rm frontend || true &&
+        docker run -d \
+          --name frontend \
+          -p 80:80 \
+          $IMAGE_NAME:latest
+      "
+  environment:
+    name: production
+  when: manual
+  only:
+    - main
+
