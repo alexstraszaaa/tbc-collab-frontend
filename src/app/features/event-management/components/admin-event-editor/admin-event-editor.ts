@@ -36,7 +36,7 @@ export class AdminEventEditor {
     private fb = inject(FormBuilder);
     public isWaitlistEnabled = signal(true);
 
-    eventForm: FormGroup = this.fb.group({
+    public eventForm: FormGroup = this.fb.group({
         title: ['', [Validators.required]],
         category: [null, [Validators.required]],
         description: [''],
@@ -66,14 +66,14 @@ export class AdminEventEditor {
         notifUpdates: [true],
     });
 
-    categories = signal([
+    public categories = signal([
         { label: 'Workshop', value: 'Workshop' },
         { label: 'Team Building', value: 'Team Building' },
         { label: 'Social', value: 'Social' },
         { label: 'Sports', value: 'Sports' },
     ]);
 
-    locationTypes = signal([
+    public locationTypes = signal([
         { label: 'In-Person', value: 'In-Person' },
         { label: 'Virtual', value: 'Virtual' },
         { label: 'Hybrid', value: 'Hybrid' },
@@ -83,7 +83,7 @@ export class AdminEventEditor {
         return this.eventForm.get('activities') as FormArray;
     }
 
-    addActivity(): void {
+    public addActivity(): void {
         if (this.activities.length < 10) {
             const activityForm = this.fb.group({
                 title: ['', Validators.required],
@@ -96,11 +96,11 @@ export class AdminEventEditor {
         }
     }
 
-    removeActivity(index: number): void {
+    public removeActivity(index: number): void {
         this.activities.removeAt(index);
     }
 
-    onSave(): void {
+    public onSave(): void {
         if (this.eventForm.valid) {
             const formValue = this.eventForm.getRawValue();
 
@@ -119,7 +119,7 @@ export class AdminEventEditor {
         }
     }
 
-    onCancel(): void {
+    public onCancel(): void {
         window.history.back();
     }
 }

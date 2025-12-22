@@ -219,15 +219,20 @@
                         <label>Min Participants</label
                         ><p-inputNumber formControlName="minParticipants"></p-inputNumber>
                     </div>
-                    <div class="field col-span-full checkbox-item">
-                        <p-checkbox
-                            formControlName="enableWaitlist"
-                            [binary]="true"
-                            label="Enable Waitlist"
-                        ></p-checkbox>
+
+                    <div class="field col-span-full">
+                        <div class="checkbox-field">
+                            <p-checkbox
+                                formControlName="enableWaitlist"
+                                [binary]="true"
+                                inputId="enableWaitlist"
+                            ></p-checkbox>
+                            <label for="enableWaitlist">Enable Waitlist</label>
+                        </div>
+
                         @if (isWaitlistEnabled()) {
-                        <div class="mt-4">
-                            <label class="block text-xs font-medium mb-2">Max Waitlist Size</label>
+                        <div class="waitlist-settings">
+                            <label>Max Waitlist Size</label>
                             <p-inputNumber
                                 formControlName="maxWaitlistSize"
                                 placeholder="Unlimited if empty"
@@ -235,12 +240,16 @@
                         </div>
                         }
                     </div>
+
                     <div class="field col-span-full">
-                        <p-checkbox
-                            formControlName="autoApprove"
-                            [binary]="true"
-                            label="Auto-approve registrations"
-                        ></p-checkbox>
+                        <div class="checkbox-field">
+                            <p-checkbox
+                                formControlName="autoApprove"
+                                [binary]="true"
+                                inputId="autoApprove"
+                            ></p-checkbox>
+                            <label for="autoApprove">Auto-approve registrations</label>
+                        </div>
                     </div>
                 </p-fluid>
             </section>
@@ -256,7 +265,6 @@
                         ></p-checkbox>
                         <label for="notifRegister">Register Confirmation</label>
                     </div>
-
                     <div class="checkbox-field">
                         <p-checkbox
                             formControlName="notif24h"
@@ -265,7 +273,6 @@
                         ></p-checkbox>
                         <label for="notif24h">24-Hour Reminder</label>
                     </div>
-
                     <div class="checkbox-field">
                         <p-checkbox
                             formControlName="notif1h"
@@ -274,7 +281,6 @@
                         ></p-checkbox>
                         <label for="notif1h">1-Hour Reminder</label>
                     </div>
-
                     <div class="checkbox-field">
                         <p-checkbox
                             formControlName="notifWaitlist"
@@ -283,7 +289,6 @@
                         ></p-checkbox>
                         <label for="notifWaitlist">Waitlist Updates</label>
                     </div>
-
                     <div class="checkbox-field">
                         <p-checkbox
                             formControlName="notifUpdates"
