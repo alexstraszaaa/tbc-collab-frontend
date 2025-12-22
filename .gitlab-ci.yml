@@ -88,5 +88,5 @@ var_test:
     - tbc-collab
 
   script:
-    - echo "$api_url"
+    - echo "$API_URL"
 
