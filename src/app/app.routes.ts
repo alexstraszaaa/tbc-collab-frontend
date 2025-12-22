@@ -16,20 +16,24 @@ export const routes: Routes = [
             { path: '', redirectTo: 'home', pathMatch: 'full' },
             {
                 path: 'home',
+                title: 'BrandHub | Homepage',
                 loadComponent: () => import('./features/home/home').then((c) => c.Home),
             },
             {
                 path: 'events/:id',
+                title: 'BrandHub | Event',
                 loadComponent: () =>
                     import('./features/event-details/event-details').then((c) => c.EventDetails),
             },
             {
                 path: 'events',
+                title: 'BrandHub | Browse Events',
                 loadComponent: () =>
                     import('./features/events-list/events-list').then((c) => c.EventsList),
             },
             {
                 path: 'notifications',
+                title: 'BrandHub | Notifications',
                 loadComponent: () =>
                     import('./features/notifications-list/notifications-list').then(
                         (c) => c.NotificationsList

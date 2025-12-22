@@ -1,4 +1,5 @@
 <div class="admin-list-wrapper">
+    <app-admin-event-search (searchChange)="onSearchChanged($event)" />
     <div class="action-bar" role="toolbar" aria-label="Table actions">
         <div class="right-actions">
             <span class="count-text" aria-live="polite">Showing {{ events().length }} events</span>

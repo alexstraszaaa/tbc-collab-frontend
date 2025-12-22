@@ -6,9 +6,18 @@ import { TagModule } from 'primeng/tag';
 import { Table, TableModule } from 'primeng/table';
 import { IEvent } from '../../../../shared/models/event.interface';
 import { MOCK_EVENTS } from '../../../home/components/upcoming-events/upcoming-events';
+import { AdminEventSearch } from './admin-event-search/admin-event-search';
+import { IEventSearchParams } from './admin-event-search/models/event-search.model';
 @Component({
     selector: 'app-admin-events-list',
-    imports: [CommonModule, TableModule, ButtonModule, TagModule, ProgressBarModule],
+    imports: [
+        CommonModule,
+        TableModule,
+        ButtonModule,
+        TagModule,
+        ProgressBarModule,
+        AdminEventSearch,
+    ],
     templateUrl: './admin-events-list.html',
     styleUrl: './admin-events-list.scss',
 })
@@ -43,5 +52,10 @@ export class AdminEventsList {
 
     public deleteEvent(id: string) {
         this.events.update((prev) => prev.filter((e) => e.id !== id));
+    }
+
+    onSearchChanged(params: IEventSearchParams) {
+        // Send 'params' to your backend service here
+        console.log('Search params to backend:', params);
     }
 }
