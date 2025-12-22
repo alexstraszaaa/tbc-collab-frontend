@@ -8,6 +8,7 @@ import { IEvent } from '../../../../shared/models/event.interface';
 import { MOCK_EVENTS } from '../../../home/components/upcoming-events/upcoming-events';
 import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
+import { RouterLink } from '@angular/router';
 @Component({
     selector: 'app-admin-events-list',
     imports: [
@@ -17,6 +18,7 @@ import { IEventSearchParams } from './admin-event-search/models/event-search.mod
         TagModule,
         ProgressBarModule,
         AdminEventSearch,
+        RouterLink,
     ],
     templateUrl: './admin-events-list.html',
     styleUrl: './admin-events-list.scss',
@@ -40,7 +42,7 @@ export class AdminEventsList {
         ];
 
         try {
-            this.dt.exportCSV({ selectionOnly: false });
+            this.dt.exportCSV({ selectionOnly: true });
         } catch (err) {
             console.error('PrimeNG Export Error:', err);
         }

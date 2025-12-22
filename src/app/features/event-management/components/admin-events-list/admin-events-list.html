@@ -116,6 +116,7 @@
                                 pButton
                                 icon="pi pi-eye"
                                 class="p-button-text p-button-secondary"
+                                [routerLink]="['/event-management/details', event.id]"
                                 [aria-label]="'View details for ' + event.title"
                             ></button>
                             <button
