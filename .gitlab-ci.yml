@@ -34,6 +34,7 @@ deploy_test:
   tags:
     - tbc-collab
 
+
   script:
     - docker stop frontend || true
     - docker rm frontend || true
