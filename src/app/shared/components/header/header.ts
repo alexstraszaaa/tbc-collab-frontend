@@ -20,6 +20,8 @@ export class Header {
         role: 'Employee',
     });
 
+    isAdmin: boolean = localStorage.getItem('isAdmin') ? true : false;
+
     public userMenuItems: MenuItem[] = [
         { label: 'Profile', icon: 'pi pi-user' },
         { label: 'Settings', icon: 'pi pi-cog' },
