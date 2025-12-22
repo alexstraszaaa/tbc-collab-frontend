@@ -1,23 +1,27 @@
 <div class="attendee-card">
     <div class="table-header-actions">
-        <p-selectButton
-            [options]="filterOptions"
-            [(ngModel)]="filterStatus"
-            optionLabel="label"
-            optionValue="value"
-            styleClass="custom-filter-button"
-        ></p-selectButton>
+        <div class="filter-group">
+            <p-selectButton
+                [options]="filterOptions"
+                [(ngModel)]="filterStatus"
+                optionLabel="label"
+                optionValue="value"
+                class="custom-filter-button"
+            ></p-selectButton>
+        </div>
 
-        <p-iconField iconPosition="left">
-            <p-inputIcon class="pi pi-search" />
-            <input
-                pInputText
-                type="text"
-                [(ngModel)]="searchQuery"
-                placeholder="Search by name or email..."
-                class="search-input"
-            />
-        </p-iconField>
+        <div class="search-group">
+            <p-iconField iconPosition="left">
+                <p-inputIcon class="pi pi-search" />
+                <input
+                    pInputText
+                    type="text"
+                    [(ngModel)]="searchQuery"
+                    placeholder="Search by name or email..."
+                    class="search-input"
+                />
+            </p-iconField>
+        </div>
     </div>
 
     <p-table
@@ -64,7 +68,7 @@
                     <p-tag
                         [value]="participant.status"
                         severity="contrast"
-                        styleClass="status-tag"
+                        class="status-tag"
                     ></p-tag>
                 </td>
                 <td>

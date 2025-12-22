@@ -18,7 +18,7 @@ export const EVENT_MANAGEMENT_ROUTES: Routes = [
                     ),
             },
             {
-                path: 'create',
+                path: 'add-event',
                 loadComponent: () =>
                     import('./components/admin-event-editor/admin-event-editor').then(
                         (m) => m.AdminEventEditor

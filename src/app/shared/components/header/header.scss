@@ -211,8 +211,10 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        object-fit: cover;
         border: 1px solid #e5e5e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
     .user-info {
         display: none;

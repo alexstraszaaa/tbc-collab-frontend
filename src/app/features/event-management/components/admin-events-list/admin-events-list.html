@@ -6,11 +6,20 @@
             <div class="divider" aria-hidden="true"></div>
             <button
                 pButton
+                label="Create Event"
+                icon="pi pi-plus"
+                class="p-button-sm p-button-contrast create-btn"
+                routerLink="../add-event"
+                ></button>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <button
+                pButton
                 label="Export List"
                 icon="pi pi-download"
-                class="p-button-text"
+                class="p-button-text p-button-secondary"
                 (click)="exportCSV()"
-                aria-label="Export all events to CSV"
             ></button>
         </div>
     </div>

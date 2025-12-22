@@ -8,18 +8,18 @@ import { IEvent } from '../../../../shared/models/event.interface';
 import { MOCK_EVENTS } from '../../../home/components/upcoming-events/upcoming-events';
 import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 @Component({
     selector: 'app-admin-events-list',
     imports: [
-        CommonModule,
-        TableModule,
-        ButtonModule,
-        TagModule,
-        ProgressBarModule,
-        AdminEventSearch,
-        RouterLink,
-    ],
+    CommonModule,
+    TableModule,
+    ButtonModule,
+    TagModule,
+    ProgressBarModule,
+    AdminEventSearch,
+    RouterLink,
+],
     templateUrl: './admin-events-list.html',
     styleUrl: './admin-events-list.scss',
 })
@@ -57,7 +57,8 @@ export class AdminEventsList {
     }
 
     onSearchChanged(params: IEventSearchParams) {
-        // Send 'params' to your backend service here
         console.log('Search params to backend:', params);
     }
+
+    createEvent(){}
 }
