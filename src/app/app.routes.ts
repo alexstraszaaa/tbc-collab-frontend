@@ -35,6 +35,13 @@ export const routes: Routes = [
                         (c) => c.NotificationsList
                     ),
             },
+            {
+                path: 'event-management',
+                loadChildren: () =>
+                    import('./features/event-management/event-management.routes').then(
+                        (c) => c.EVENT_MANAGEMENT_ROUTES
+                    ),
+            },
         ],
     },
     {
