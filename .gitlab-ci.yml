@@ -35,13 +35,10 @@ deploy_test:
     - tbc-collab
 
   script:
-    - |
-        docker pull $IMAGE_NAME:latest &&
-        docker run -d \
-          --name frontend \
-          --network tbc_collab_network \
-          -p 80:80 \
-          $IMAGE_NAME:latest
+    - docker stop frontend || true
+    - docker rm frontend || true
+    - docker pull $IMAGE_NAME:latest
+    - docker run -d --name frontend --network tbc_collab_network -p 80:80 $IMAGE_NAME:latest
 
   environment:
     name: test
