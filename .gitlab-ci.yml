@@ -15,10 +15,11 @@ docker_build_push:
   tags:
     - tbc-collab
 
+
   before_script:
     - docker login -u jaffarra -p dckr_pat_wiXlCC0e5wu1FwUdBOKXwbJmPxk
 
-     - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
+    # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
   script:
     - docker build -t jaffarra/angular-frontend:latest .
     - docker push jaffarra/angular-frontend:latest
@@ -77,5 +78,4 @@ deploy_prod:
   when: manual
   only:
     - main
-
 
