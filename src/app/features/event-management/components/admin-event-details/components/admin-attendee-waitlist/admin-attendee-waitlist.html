@@ -1,0 +1,45 @@
+<section class="waitlist-container" aria-label="Waitlist Overview">
+    <p-table [value]="waitlist()" class="p-datatable-sm custom-waitlist-table">
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 5rem">Pos.</th>
+                <th>Participant</th>
+                <th>Department</th>
+                <th>Waitlisted Since</th>
+                <th style="width: 15rem">Actions</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-user>
+            <tr>
+                <td>
+                    <span class="position-badge">{{ user.position }}</span>
+                </td>
+                <td>
+                    <div class="user-info">
+                        <span class="name">{{ user.name }}</span>
+                        <span class="email">{{ user.email }}</span>
+                    </div>
+                </td>
+                <td>{{ user.department }}</td>
+                <td>{{ user.waitlistedSince | date : 'MMM dd, yyyy' }}</td>
+                <td>
+                    <div class="action-row">
+                        <button
+                            pButton
+                            label="Promote"
+                            class="p-button-sm p-button-contrast action-btn"
+                            (click)="promoteUser(user.id)"
+                        ></button>
+                        <button
+                            pButton
+                            label="Remove"
+                            class="p-button-sm p-button-outlined p-button-secondary action-btn"
+                            (click)="removeUser(user.id)"
+                        ></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</section>

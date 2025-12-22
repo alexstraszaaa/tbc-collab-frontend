@@ -5,11 +5,20 @@ import { ButtonModule } from 'primeng/button';
 import { IEvent } from '../../../../shared/models/event.interface';
 import { ActivatedRoute } from '@angular/router';
 import { MOCK_EVENTS } from '../../../home/components/upcoming-events/upcoming-events';
-import { AdminEventSummary } from "./components/admin-event-summary/admin-event-summary";
+import { AdminEventSummary } from './components/admin-event-summary/admin-event-summary';
+import { AdminAttendeeList } from './components/admin-attendee-list/admin-attendee-list';
+import { AdminAttendeeWaitlist } from './components/admin-attendee-waitlist/admin-attendee-waitlist';
 
 @Component({
     selector: 'app-admin-event-details',
-    imports: [CommonModule, TagModule, ButtonModule, AdminEventSummary],
+    imports: [
+        CommonModule,
+        TagModule,
+        ButtonModule,
+        AdminEventSummary,
+        AdminAttendeeList,
+        AdminAttendeeWaitlist,
+    ],
     templateUrl: './admin-event-details.html',
     styleUrl: './admin-event-details.scss',
 })
