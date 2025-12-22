@@ -1,11 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TagModule } from 'primeng/tag';
+import { ButtonModule } from 'primeng/button';
+import { IEvent } from '../../../../../../shared/models/event.interface';
 
 @Component({
-  selector: 'app-admin-event-summary',
-  imports: [],
-  templateUrl: './admin-event-summary.html',
-  styleUrl: './admin-event-summary.scss',
+    selector: 'app-admin-event-summary',
+    imports: [CommonModule, TagModule, ButtonModule],
+    templateUrl: './admin-event-summary.html',
+    styleUrl: './admin-event-summary.scss',
 })
 export class AdminEventSummary {
-
+    public event = input.required<IEvent>();
 }
