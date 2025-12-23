@@ -29,22 +29,22 @@ docker_build_push:
 # --------------------
 # Deploy to TEST
 # --------------------
-deploy_test:
-  stage: deploy_test
-  tags:
-    - tbc-collab
+#deploy_test:
+#  stage: deploy_test
+#  tags:
+#    - tbc-collab
 
 
-  script:
-    - docker stop frontend || true
-    - docker rm frontend || true
-    - docker pull $IMAGE_NAME:latest
-    - docker run -d --name frontend --network tbc_collab_network -p 80:80 $IMAGE_NAME:latest
+#  script:
+#    - docker stop frontend || true
+#    - docker rm frontend || true
+  #   - docker pull $IMAGE_NAME:latest
+  #   - docker run -d --name frontend --network tbc_collab_network -p 80:80 $IMAGE_NAME:latest
 
-  environment:
-    name: test
-  only:
-    - dev
+  # environment:
+  #   name: test
+  # only:
+  #   - dev
 
 # --------------------
 # Deploy to PROD (MANUAL)
