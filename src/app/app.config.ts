@@ -7,8 +7,9 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { providePrimeNG } from 'primeng/config';
 import { MyCustomPreset } from './shared/ui/styles/my-theme-preset';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'; // <--- 1. Import this
-import { provideHttpClient } from '@angular/common/http';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './core/interceptors/auth-interceptor';
 export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
@@ -23,6 +24,6 @@ export const appConfig: ApplicationConfig = {
                 },
             },
         }),
-        provideHttpClient()
+        provideHttpClient(withInterceptors([authInterceptor])),
     ],
 };

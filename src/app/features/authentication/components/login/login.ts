@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CheckboxModule } from 'primeng/checkbox';
 import { ButtonModule } from 'primeng/button';
@@ -8,7 +8,9 @@ import { MessageModule } from 'primeng/message';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
-
+import { Auth } from '../../../../core/services/auth';
+import { catchError, EMPTY, finalize, tap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 const MOCK_CREDENTIALS = {
     email: 'giorgi@gmail.com',
     password: 'paroli123',
@@ -31,8 +33,12 @@ const MOCK_CREDENTIALS = {
 })
 export class Login {
     private router = inject(Router);
+    private authService = inject(Auth);
+    private destroy$ = inject(DestroyRef);
 
     public loading = signal(false);
+    public errorMessage = signal<string | null>(null);
+
     public loginForm = new FormGroup({
         email: new FormControl('', [Validators.required, Validators.email]),
         password: new FormControl('', [Validators.required, Validators.minLength(5)]),
@@ -56,20 +62,34 @@ export class Login {
     }
 
     public onSubmit() {
-        if (this.loginForm.valid) {
-            this.loading.set(true);
-            console.log(this.loginForm.getRawValue(), `________TEST`);
+        if (this.loginForm.invalid) return;
 
-            const { email, password } = this.loginForm.value;
+        this.loading.set(true);
+        this.errorMessage.set(null); // Clear previous errors
 
-            if (email === MOCK_CREDENTIALS.email && password === MOCK_CREDENTIALS.password) {
-              localStorage.setItem('currentUser',JSON.stringify(this.loginForm.getRawValue()))
-                console.log('Login Success');
-                this.router.navigate(['/home']);
-            } else {
-                this.loading.set(false);
-                alert('Invalid email or password');
-            }
-        }
+        const credentials = this.loginForm.getRawValue();
+
+        this.authService
+            .login({
+                email: credentials.email!,
+                password: credentials.password!,
+            })
+            .pipe(
+                takeUntilDestroyed(this.destroy$),
+                tap(() => this.router.navigate(['/home'])),
+                catchError((err) => {
+                    if (err.status === 401) {
+                        this.errorMessage.set('Invalid email or password. Please try again.');
+                    } else if (err.status === 0) {
+                        this.errorMessage.set('Cannot connect to server. Check your internet.');
+                    } else {
+                        this.errorMessage.set('An unexpected error occurred.');
+                    }
+
+                    return EMPTY;
+                }),
+                finalize(() => this.loading.set(false))
+            )
+            .subscribe();
     }
 }
