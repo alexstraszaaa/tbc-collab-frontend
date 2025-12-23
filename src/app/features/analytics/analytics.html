@@ -1,1 +1,52 @@
-<p>analytics works!</p>
+<div class="analytics-container">
+    <div class="analytics-filter-bar">
+        <div class="filter-group">
+            <p-select
+                [options]="dateRanges()"
+                [(ngModel)]="selectedRange"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Date Range"
+                styleClass="filter-select date-select"
+            ></p-select>
+
+            <p-select
+                [options]="categories()"
+                [(ngModel)]="selectedCategory"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="All Categories"
+                styleClass="filter-select category-select"
+            ></p-select>
+
+            <p-select
+                [options]="statuses()"
+                [(ngModel)]="selectedStatus"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="All Status"
+                styleClass="filter-select status-select"
+            ></p-select>
+
+            <button
+                pButton
+                label="Apply Filters"
+                icon="pi pi-filter"
+                class="apply-btn p-button-contrast"
+                (click)="onApplyFilters()"
+            ></button>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        @for (item of kpis(); track item.label) {
+        <app-kpi-card
+            [label]="item.label"
+            [value]="item.value"
+            [icon]="item.icon"
+            [trendValue]="item.trend"
+        >
+        </app-kpi-card>
+        }
+    </div>
+</div>
