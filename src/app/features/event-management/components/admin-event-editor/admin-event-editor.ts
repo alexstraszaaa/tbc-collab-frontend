@@ -1,7 +1,7 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
 import { DatePicker } from 'primeng/datepicker';
@@ -34,10 +34,71 @@ import { ButtonModule } from 'primeng/button';
     templateUrl: './admin-event-editor.html',
     styleUrls: ['./admin-event-editor.scss'],
 })
-export class AdminEventEditor {
+export class AdminEventEditor implements OnInit {
     private fb = inject(FormBuilder);
     public isWaitlistEnabled = signal(true);
     public imagePreview = signal<string | null>(null);
+
+    private route = inject(ActivatedRoute);
+    public isEditMode = signal(false);
+    public eventId: string | null = null;
+
+    ngOnInit(): void {
+        this.eventId = this.route.snapshot.paramMap.get('id');
+        if (this.eventId) {
+            this.isEditMode.set(true);
+            this.loadEventData(this.eventId);
+        }
+    }
+
+    private loadEventData(id: string) {
+        const mockData = {
+            title: 'Existing Tech Summit',
+            category: 'Workshop',
+            description: 'This is a pre-filled description.',
+            locationType: 'Hybrid',
+            maxCapacity: 100,
+            activities: [
+                {
+                    title: 'Opening Keynote',
+                    startTime: new Date().toISOString(),
+                    durationMinutes: 60,
+                    location: 'Main Hall',
+                    description: 'Introduction to the summit',
+                },
+            ],
+            speakers: [
+                {
+                    name: 'John Doe',
+                    role: 'Speaker',
+                    image: null,
+                },
+            ],
+            startDate: new Date(),
+            startTime: new Date(),
+            endDate: new Date(),
+            endTime: new Date(),
+            registrationDeadlineDate: new Date(),
+            registrationDeadlineTime: new Date(),
+        };
+
+        this.setActivities(mockData.activities);
+        this.setSpeakers(mockData.speakers);
+
+        this.eventForm.patchValue(mockData);
+    }
+
+    private setActivities(activities: any[]) {
+        const activityFormGroups = activities.map((act) => this.fb.group(act));
+        const activityFormArray = this.fb.array(activityFormGroups);
+        this.eventForm.setControl('activities', activityFormArray);
+    }
+
+    private setSpeakers(speakers: any[]) {
+        const speakerFormGroups = speakers.map((spk) => this.fb.group(spk));
+        const speakerFormArray = this.fb.array(speakerFormGroups);
+        this.eventForm.setControl('speakers', speakerFormArray);
+    }
 
     public eventForm: FormGroup = this.fb.group({
         title: ['', [Validators.required]],
