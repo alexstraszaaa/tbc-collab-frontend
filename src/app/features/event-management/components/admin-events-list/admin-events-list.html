@@ -10,7 +10,7 @@
                 icon="pi pi-plus"
                 class="p-button-sm p-button-contrast create-btn"
                 routerLink="../add-event"
-                ></button>
+            ></button>
 
             <div class="divider" aria-hidden="true"></div>
 
@@ -132,6 +132,7 @@
                                 pButton
                                 icon="pi pi-pencil"
                                 class="p-button-text p-button-secondary"
+                                [routerLink]="['../edit', event.id]"
                                 [aria-label]="'Edit event ' + event.title"
                             ></button>
                             <button

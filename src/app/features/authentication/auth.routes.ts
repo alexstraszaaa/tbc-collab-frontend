@@ -1,5 +1,8 @@
 import { Routes } from '@angular/router';
 import { Authentication } from './authentication';
+import { Login } from './components/login/login';
+import { RegisterUser } from './components/register/register';
+import { ForgotPassword } from './components/forgot-password/forgot-password';
 
 export const AUTH_ROUTES: Routes = [
   {
@@ -9,15 +12,15 @@ export const AUTH_ROUTES: Routes = [
       { path: '', redirectTo: 'login', pathMatch: 'full' },
       { 
         path: 'login', 
-        loadComponent: () => import('./components/login/login').then(m => m.Login) 
+        component: Login
       },
       { 
         path: 'register', 
-        loadComponent: () => import('./components/register/register').then(m => m.RegisterUser) 
+        component: RegisterUser
       },
       { 
         path: 'forgot-password', 
-        loadComponent: () => import('./components/forgot-password/forgot-password').then(m => m.ForgotPassword) 
+        component: ForgotPassword
       }
     ]
   }

@@ -11,10 +11,6 @@ import { Router } from '@angular/router';
 import { Auth } from '../../../../core/services/auth';
 import { catchError, EMPTY, finalize, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-const MOCK_CREDENTIALS = {
-    email: 'giorgi@gmail.com',
-    password: 'paroli123',
-};
 
 @Component({
     selector: 'app-login',

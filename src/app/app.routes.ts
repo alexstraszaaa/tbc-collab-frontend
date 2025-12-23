@@ -1,14 +1,14 @@
 import { Routes } from '@angular/router';
 import { AUTH_ROUTES } from './features/authentication/auth.routes';
 import { MainLayout } from './features/main-layout/main-layout';
+import { Authentication } from './features/authentication/authentication';
 
 export const routes: Routes = [
+    { path: '', redirectTo: 'home', pathMatch: 'full' },
     {
         path: 'auth',
-        loadChildren: () =>
-            import('./features/authentication/auth.routes').then((m) => AUTH_ROUTES),
+        children: AUTH_ROUTES,
     },
-    { path: '', redirectTo: 'home', pathMatch: 'full' },
     {
         path: '',
         component: MainLayout,
