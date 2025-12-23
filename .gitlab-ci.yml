@@ -15,8 +15,9 @@ docker_build_push:
   tags:
     - tbc-collab
 
+
   before_script:
-    - docker login -u jaffarra -p dckr_pat_wiXlCC0e5wu1FwUdBOKXwbJmPxk
+    - echo "$DOCKER_PASSWORD" | docker login -u jaffarra --password-stdin
 
     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
   script:
@@ -28,24 +29,22 @@ docker_build_push:
 # --------------------
 # Deploy to TEST
 # --------------------
-deploy_test:
-  stage: deploy_test
-  tags:
-    - tbc-collab
+#deploy_test:
+#  stage: deploy_test
+#  tags:
+#    - tbc-collab
 
-  script:
-    - |
-        docker rm -f $(docker ps -aq) && docker rmi -f $(docker images -aq)
-        docker pull $IMAGE_NAME:latest &&
-        docker run -d \
-          --name frontend \
-          -p 80:80 \
-          $IMAGE_NAME:latest
 
-  environment:
-    name: test
-  only:
-    - dev
+#  script:
+#    - docker stop frontend || true
+#    - docker rm frontend || true
+  #   - docker pull $IMAGE_NAME:latest
+  #   - docker run -d --name frontend --network tbc_collab_network -p 80:80 $IMAGE_NAME:latest
+
+  # environment:
+  #   name: test
+  # only:
+  #   - dev
 
 # --------------------
 # Deploy to PROD (MANUAL)
@@ -77,3 +76,4 @@ deploy_prod:
   when: manual
   only:
     - main
+
