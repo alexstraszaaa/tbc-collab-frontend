@@ -1,0 +1,73 @@
+@use '../../../../shared/ui/styles/variables/palette' as *;
+
+.trend-card {
+    background: $primary-white;
+    border: 1px solid $border-light;
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    margin-top: 2rem;
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+
+        .header-text {
+            h3 {
+                font-size: 18px;
+                font-weight: 700;
+                color: $primary-dark;
+                margin: 0;
+            }
+            p {
+                font-size: 13px;
+                color: $text-muted;
+                margin: 4px 0 0 0;
+            }
+        }
+    }
+
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+}
+
+::ng-deep .custom-toggle.p-selectbutton {
+    background: #f5f5f5;
+    padding: 4px;
+    border-radius: 10px;
+    border: none;
+
+    .p-button {
+        background: transparent;
+        border: none;
+        color: $text-muted;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 8px !important;
+        transition: all 0.2s ease;
+
+        &.p-highlight {
+            background: $primary-white;
+            color: $primary-dark;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+            &::before {
+                display: none;
+            }
+        }
+
+        &:not(.p-highlight):hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .p-button-label {
+            font-weight: 600;
+        }
+    }
+}

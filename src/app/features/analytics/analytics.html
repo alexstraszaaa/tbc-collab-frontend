@@ -1,4 +1,4 @@
-<div class="analytics-container">
+<section class="analytics-container">
     <div class="analytics-filter-bar">
         <div class="filter-group">
             <p-select
@@ -45,8 +45,12 @@
             [value]="item.value"
             [icon]="item.icon"
             [trendValue]="item.trend"
-        >
-        </app-kpi-card>
+        ></app-kpi-card>
         }
     </div>
-</div>
+
+    <div class="charts-grid">
+        <app-registration-trend class="trend-chart"></app-registration-trend>
+        <app-category-distribution class="distribution-chart"></app-category-distribution>
+    </div>
+</section>

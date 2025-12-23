@@ -4,10 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { Select } from 'primeng/select';
 import { ButtonModule } from 'primeng/button';
 import { KpiCard } from './components/kpi-card/kpi-card';
+import { RegistrationTrend } from "./components/registration-trend/registration-trend";
+import { CategoryDistribution } from "./components/category-distribution/category-distribution";
 
 @Component({
     selector: 'app-analytics',
-    imports: [CommonModule, FormsModule, Select, ButtonModule, KpiCard],
+    imports: [CommonModule, FormsModule, Select, ButtonModule, KpiCard, RegistrationTrend, CategoryDistribution],
     templateUrl: './analytics.html',
     styleUrl: './analytics.scss',
 })

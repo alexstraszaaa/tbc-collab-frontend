@@ -26,6 +26,11 @@
 }
 
 ::ng-deep {
+    .trend-container,
+    .distribution-container {
+        height: 100%;
+        margin-top: 0 !important;
+    }
     .filter-select {
         height: 42px;
         border-radius: 12px;
@@ -78,6 +83,24 @@
     gap: 2rem;
 
     @media (max-width: 1100px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+    align-items: stretch;
+
+    app-registration-trend,
+    app-category-distribution {
+        display: block;
+        height: 100%;
+    }
+
+    @media (max-width: 1200px) {
         grid-template-columns: 1fr;
     }
 }
