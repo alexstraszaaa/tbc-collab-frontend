@@ -2,21 +2,6 @@
     <header class="editor-header">
         <div class="header-content">
             <h1>Create New Event</h1>
-            <div class="header-actions">
-                <button
-                    pButton
-                    label="Discard"
-                    class="p-button-text p-button-secondary"
-                    (click)="onCancel()"
-                ></button>
-                <button
-                    pButton
-                    label="Save Event"
-                    icon="pi pi-check"
-                    class="p-button-contrast"
-                    (click)="onSave()"
-                ></button>
-            </div>
         </div>
     </header>
 
@@ -308,6 +293,7 @@
                     name="eventImg"
                     accept="image/*"
                     maxFileSize="2000000"
+                    (onSelect)="onImageSelect($event)"
                     styleClass="p-button-outlined p-button-secondary w-full"
                 ></p-fileUpload>
             </section>
@@ -323,7 +309,13 @@
                             severity="contrast"
                         ></p-tag>
                     </div>
-                    <div class="image-placeholder"><i class="pi pi-image"></i></div>
+                    <div class="image-placeholder">
+                        @if (imagePreview()) {
+                        <img [src]="imagePreview()" alt="Preview" class="preview-img" />
+                        } @else {
+                        <i class="pi pi-image"></i>
+                        }
+                    </div>
                     <div class="preview-body">
                         <h2>{{ eventForm.get('title')?.value || 'Event Title' }}</h2>
                         <div class="preview-logistics">
@@ -346,6 +338,22 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div class="preview-actions">
+                    <button
+                        pButton
+                        label="Publish Event"
+                        icon="pi pi-send"
+                        class="p-button-contrast w-full"
+                        (click)="onPublish()"
+                    ></button>
+                    <button
+                        pButton
+                        label="Cancel"
+                        class="p-button-text p-button-secondary w-full"
+                        (click)="onCancel()"
+                    ></button>
                 </div>
             </div>
         </aside>

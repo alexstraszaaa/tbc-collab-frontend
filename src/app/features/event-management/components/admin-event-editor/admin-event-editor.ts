@@ -11,6 +11,7 @@ import { SelectButton } from 'primeng/selectbutton';
 import { Tag } from 'primeng/tag';
 import { FileUpload } from 'primeng/fileupload';
 import { Fluid } from 'primeng/fluid';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-admin-event-editor',
@@ -28,6 +29,7 @@ import { Fluid } from 'primeng/fluid';
         Tag,
         FileUpload,
         Fluid,
+        ButtonModule,
     ],
     templateUrl: './admin-event-editor.html',
     styleUrls: ['./admin-event-editor.scss'],
@@ -35,6 +37,7 @@ import { Fluid } from 'primeng/fluid';
 export class AdminEventEditor {
     private fb = inject(FormBuilder);
     public isWaitlistEnabled = signal(true);
+    public imagePreview = signal<string | null>(null);
 
     public eventForm: FormGroup = this.fb.group({
         title: ['', [Validators.required]],
@@ -59,11 +62,11 @@ export class AdminEventEditor {
         enableWaitlist: [false],
         maxWaitlistSize: [null],
         autoApprove: [true],
-        notifRegister: [true],
-        notif24h: [true],
+        notifRegister: [false],
+        notif24h: [false],
         notif1h: [false],
-        notifWaitlist: [true],
-        notifUpdates: [true],
+        notifWaitlist: [false],
+        notifUpdates: [false],
     });
 
     public categories = signal([
@@ -121,5 +124,34 @@ export class AdminEventEditor {
 
     public onCancel(): void {
         window.history.back();
+    }
+
+    public onPublish(): void {
+        if (this.eventForm.valid) {
+            const formValue = this.eventForm.getRawValue();
+            const payload = {
+                ...formValue,
+                status: 'Published',
+                activities: formValue.activities.map((act: any) => ({
+                    ...act,
+                    startTime:
+                        act.startTime instanceof Date ? act.startTime.toISOString() : act.startTime,
+                })),
+            };
+            console.log('Publishing Payload:', payload);
+        } else {
+            this.eventForm.markAllAsTouched();
+        }
+    }
+
+    public onImageSelect(event: any): void {
+        const file = event.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e: any) => {
+                this.imagePreview.set(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
     }
 }
