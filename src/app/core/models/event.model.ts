@@ -1,11 +1,11 @@
 export interface IEvent {
-    id: number;
+    eventId: number;
     title: string;
     description: string;
     eventTypeName: string;
     startDateTime: string;
     endDateTime: string;
-    location: Location;
+    location: ILocation;
     capacitySettings: ICapacitySettings;
     maxCapacity: number;
     minCapacity: number;

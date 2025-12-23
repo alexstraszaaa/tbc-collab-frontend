@@ -1,64 +1,76 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal, ViewChild } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TagModule } from 'primeng/tag';
 import { Table, TableModule } from 'primeng/table';
-import { IEvent } from '../../../../shared/models/event.interface';
-import { MOCK_EVENTS } from '../../../home/components/upcoming-events/upcoming-events';
+import { IEvent } from '../../../../core/models/event.model';
 import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Event } from '../../../../core/services/event';
+import { takeUntil, tap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
     selector: 'app-admin-events-list',
     imports: [
-    CommonModule,
-    TableModule,
-    ButtonModule,
-    TagModule,
-    ProgressBarModule,
-    AdminEventSearch,
-    RouterLink,
-],
+        CommonModule,
+        TableModule,
+        ButtonModule,
+        TagModule,
+        ProgressBarModule,
+        AdminEventSearch,
+        RouterLink,
+    ],
     templateUrl: './admin-events-list.html',
     styleUrl: './admin-events-list.scss',
 })
-export class AdminEventsList {
+export class AdminEventsList implements OnInit {
     @ViewChild('dt') dt: Table | undefined;
-    public events = signal<IEvent[]>(MOCK_EVENTS);
+
+    private eventService = inject(Event);
+    private destroyRef = inject(DestroyRef);
+
+    public events = signal<IEvent[]>([]);
     public selectedEvents = signal<IEvent[]>([]);
+    public isLoading = this.eventService.loading;
+
+    ngOnInit(): void {
+        this.loadEvents();
+    }
+
+    private loadEvents(params: any = {}): void {
+        this.eventService
+            .getEvents({ pageSize: 50, pageNumber: 1, ...params })
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap((data) => this.events.set(data))
+            )
+            .subscribe();
+    }
 
     public exportCSV() {
         if (!this.dt) return;
-
-        // const dataToExport = this.events();
-
         this.dt.columns = [
             { field: 'title', header: 'Event Title' },
-            { field: 'date', header: 'Date' },
-            { field: 'startTime', header: 'Start Time' },
+            { field: 'startDateTime', header: 'Start Date' },
             { field: 'location.venueName', header: 'Location' },
-            { field: 'category', header: 'Category' },
+            { field: 'eventTypeName', header: 'Category' },
         ];
-
-        try {
-            this.dt.exportCSV({ selectionOnly: true });
-        } catch (err) {
-            console.error('PrimeNG Export Error:', err);
-        }
+        this.dt.exportCSV();
     }
 
     public getCapacityValue(event: IEvent): number {
-        return Math.round((event.capacity.registered / event.capacity.max) * 100);
+        if (!event.maxCapacity) return 0;
+        return Math.round((event.confirmedCount / event.maxCapacity) * 100);
     }
 
-    public deleteEvent(id: string) {
-        this.events.update((prev) => prev.filter((e) => e.id !== id));
+    public deleteEvent(id: number) {
+        this.eventService.deleteEventById(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+        this.events.update((prev) => prev.filter((e) => e.eventId !== id));
     }
 
     onSearchChanged(params: IEventSearchParams) {
-        console.log('Search params to backend:', params);
+        this.loadEvents(params);
     }
-
-    createEvent(){}
 }

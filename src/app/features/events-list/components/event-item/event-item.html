@@ -7,15 +7,15 @@
     aria-label="View details for {{ event().title }}"
 >
     <div class="date-block" aria-hidden="true">
-        <span class="month">{{ event().date | date : 'MMM' }}</span>
-        <span class="day">{{ event().date | date : 'dd' }}</span>
+        <span class="month">{{ event().startDateTime | date : 'MMM' }}</span>
+        <span class="day">{{ event().startDateTime | date : 'dd' }}</span>
     </div>
 
     <div class="content-wrapper">
         <div class="header-row">
             <h3 class="event-title">
                 <a
-                    [routerLink]="['/events', event().id]"
+                    [routerLink]="['/events', event().eventId]"
                     class="title-link"
                     (click)="$event.stopPropagation()"
                 >
@@ -23,14 +23,14 @@
                 </a>
             </h3>
             <span class="spots-badge" role="status">
-                {{ event().capacity.max - event().capacity.registered }} spots left
+                {{ event().maxCapacity - event().confirmedCount }} spots left
             </span>
         </div>
 
         <div class="meta-row" aria-label="Event logistics">
             <div class="meta-item">
                 <i class="pi pi-clock" aria-hidden="true"></i>
-                <span>{{ event().startTime }} - {{ event().endTime }}</span>
+                <span>{{ event().startDateTime }} - {{ event().endDateTime }}</span>
             </div>
             <div class="meta-item">
                 <i class="pi pi-map-marker" aria-hidden="true"></i>

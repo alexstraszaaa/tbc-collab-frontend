@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { IEvent } from '../../../../shared/models/event.interface';
+import { IEvent } from '../../../../core/models/event.model';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 @Component({

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { IEvent, IEventQueryParams } from '../models/event.model';
-import { catchError, finalize, of, tap } from 'rxjs';
+import { catchError, finalize, Observable, of, tap } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -14,28 +14,66 @@ export class Event {
     public events = signal<IEvent[]>([]);
     public loading = signal(false);
 
-getEvents(filters: IEventQueryParams = {}) {
-    this.loading.set(true);
+    public getEvents(filters: IEventQueryParams = {}): Observable<IEvent[]> {
+        this.loading.set(true);
 
-    let httpParams = new HttpParams();
+        let httpParams = new HttpParams();
 
-    Object.entries(filters).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && value !== '') {
-            httpParams = httpParams.set(key, value.toString());
-        }
-    });
+        Object.entries(filters).forEach(([key, value]) => {
+            if (value !== undefined && value !== null && value !== '') {
+                httpParams = httpParams.set(key, value.toString());
+            }
+        });
 
-    return this.http
-        .get<IEvent[]>(this.baseUrl, {
-            params: httpParams,
-        })
-        .pipe(
-            tap((data) => this.events.set(data)),
+        return this.http
+            .get<IEvent[]>(this.baseUrl, {
+                params: httpParams,
+            })
+            .pipe(
+                tap((data) => this.events.set(data)),
+                catchError((err) => {
+                    console.error('There was error fetching events', err);
+                    return of([]);
+                }),
+                finalize(() => this.loading.set(false))
+            );
+    }
+
+    public getTrendingEvents(): Observable<IEvent[]> {
+        this.loading.set(true);
+
+        return this.http.get<IEvent[]>(`${this.baseUrl}/trending`).pipe(
             catchError((err) => {
-                console.error('There was error fetching events', err);
+                console.error('Error fetching trending events:', err);
                 return of([]);
             }),
             finalize(() => this.loading.set(false))
         );
-}
+    }
+
+    public deleteEventById(id: number): Observable<IEvent> {
+        this.loading.set(true);
+        return this.http
+            .delete<IEvent>(`${this.baseUrl}/${id}`)
+            .pipe(finalize(() => this.loading.set(false)));
+    }
+
+    public getEventById(id: number) {
+        this.loading.set(true);
+        return this.http
+            .get<IEvent>(`${this.baseUrl}/${id}`)
+            .pipe(finalize(() => this.loading.set(false)));
+    }
+
+    public getEventsByUserId(id: number): Observable<IEvent[]> {
+        this.loading.set(true);
+
+        return this.http.get<IEvent[]>(`${this.baseUrl}/me`).pipe(
+            catchError((err) => {
+                console.error('Error fetching my events:', err);
+                return of([]);
+            }),
+            finalize(() => this.loading.set(false))
+        );
+    }
 }

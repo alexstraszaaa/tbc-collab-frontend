@@ -5,9 +5,11 @@
             <app-event-hero [event]="e"></app-event-hero>
             <app-event-about [description]="e.description"></app-event-about>
 
-            @if (e.agenda && e.agenda.length > 0) {
-            <app-event-agenda [agenda]="e.agenda"></app-event-agenda>
-            } @if (e.speakers && e.speakers.length > 0) {
+            @if (e.activities && e.activities.length > 0) {
+            <app-event-agenda [agenda]="e.activities"></app-event-agenda>
+            } 
+            
+            @if (e.speakers && e.speakers.length > 0) {
             <app-event-organizer [speakers]="e.speakers"></app-event-organizer>
             }
 
@@ -19,10 +21,10 @@
 
             <app-event-featured
                 [organizer]="{
-                    name: 'Jennifer Adams',
-                    role: 'HR Events Manager',
-                    department: 'Human Resources Department',
-                    avatar: 'https://i.pravatar.cc/150?u=jennifer'
+                    name: e.createdBy || 'Event Manager',
+                    role: 'Organizer',
+                    department: e.eventTypeName,
+                    avatar: 'https://i.pravatar.cc/150?u=' + e.createdBy
                 }"
             ></app-event-featured>
 

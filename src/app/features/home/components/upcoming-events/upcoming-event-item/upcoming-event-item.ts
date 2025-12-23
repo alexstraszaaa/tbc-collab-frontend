@@ -1,5 +1,5 @@
 import { Component, inject, input } from '@angular/core';
-import { IEvent } from '../../../../../shared/models/event.interface';
+import { IEvent } from '../../../../../core/models/event.model';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -14,6 +14,6 @@ export class UpcomingEventItem {
     public event = input.required<IEvent>();
 
     navigateToDetails(): void {
-        this.router.navigate(['/events', this.event().id]);
+        this.router.navigate(['/events', this.event().eventId]);
     }
 }

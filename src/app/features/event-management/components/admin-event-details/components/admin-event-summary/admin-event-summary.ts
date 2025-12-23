@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TagModule } from 'primeng/tag';
 import { ButtonModule } from 'primeng/button';
-import { IEvent } from '../../../../../../shared/models/event.interface';
+import { IEvent } from '../../../../../../core/models/event.model';
 import { RouterLink } from '@angular/router';
 
 @Component({

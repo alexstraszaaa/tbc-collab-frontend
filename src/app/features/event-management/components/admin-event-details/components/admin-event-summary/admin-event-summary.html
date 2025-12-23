@@ -9,11 +9,11 @@
             <div class="logistics-row">
                 <div class="log-item">
                     <i class="pi pi-calendar"></i>
-                    <span>{{ event().date | date : 'MMMM dd, yyyy' }}</span>
+                    <span>{{ event().startDateTime | date : 'MMMM dd, yyyy' }}</span>
                 </div>
                 <div class="log-item">
                     <i class="pi pi-clock"></i>
-                    <span>{{ event().startTime }} - {{ event().endTime }}</span>
+                    <span>{{ event().startDateTime }} - {{ event().endDateTime }}</span>
                 </div>
                 <div class="log-item">
                     <i class="pi pi-map-marker"></i>
@@ -28,11 +28,11 @@
             <div class="stats-row">
                 <div class="stat-badge">
                     <i class="pi pi-users"></i>
-                    <span>{{ event().capacity.max }} Capacity</span>
+                    <span>{{ event().maxCapacity }} Capacity</span>
                 </div>
                 <div class="stat-badge">
                     <i class="pi pi-user-plus"></i>
-                    <span>{{ event().capacity.registered }} Registered</span>
+                    <span>{{ event().confirmedCount }} Registered</span>
                 </div>
                 <div class="stat-badge">
                     <i class="pi pi-list"></i>
@@ -40,7 +40,7 @@
                 </div>
                 <div class="stat-badge">
                     <i class="pi pi-check-circle"></i>
-                    <span>{{ event().capacity.max - event().capacity.registered }} Available</span>
+                    <span>{{ event().maxCapacity - event().confirmedCount }} Available</span>
                 </div>
             </div>
         </div>
@@ -52,7 +52,7 @@
                 icon="pi pi-pencil"
                 class="p-button-outlined p-button-secondary edit-btn"
                 aria-label="Edit this event"
-                [routerLink]="['../../edit',event().id]"
+                [routerLink]="['../../edit',event().eventId]"
             ></button>
         </div>
     </div>

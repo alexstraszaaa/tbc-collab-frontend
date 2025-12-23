@@ -10,7 +10,7 @@
         <div class="stat-item" role="listitem">
             <span class="stat-label">Available Spots</span>
             <span class="stat-value">
-                {{ event().capacity.spotsLeft }} / {{ event().capacity.max }}
+                {{ event().maxCapacity - event().confirmedCount }} / {{ event().maxCapacity }}
             </span>
         </div>
 
@@ -27,7 +27,7 @@
         <div class="stat-item no-border" role="listitem">
             <span class="stat-label">Your Status</span>
             <span class="status-badge neutral">
-                {{ event().isUserRegistered ? 'Registered' : 'Not Registered' }}
+                <!-- {{ event().isUserRegistered ? 'Registered' : 'Not Registered' }} -->
             </span>
         </div>
     </div>
@@ -37,8 +37,8 @@
             label="Register for This Event"
             icon="pi pi-calendar-plus"
             styleClass="w-full register-btn"
-            [disabled]="event().isUserRegistered"
         >
+        <!-- [disabled]="event().isUserRegistered" es zemot p button -->
         </p-button>
 
         <div class="terms-box">
