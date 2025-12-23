@@ -11,9 +11,15 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class EventItem {
     private router = inject(Router);
-    public event = input.required<IEvent>();
+    public eventUser = input.required<IEvent>();
+
+    ngOnInit() {
+        console.log(this.eventUser().startDateTime);
+    }
 
     navigateToDetails() {
-        this.router.navigate(['/events', this.event().eventId]);
+        console.log(this.eventUser())
+        this.router.navigate(['/events', this.eventUser().id]);
     }
+
 }

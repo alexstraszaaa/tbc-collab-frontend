@@ -6,9 +6,9 @@
             <i class="pi pi-calendar" aria-hidden="true"></i>
             <div class="info-wrapper">
                 <span class="detail-label">Date & Time</span>
-                <span class="primary-info">{{ event().startDateTime | date : 'fullDate' }}</span>
+                <span class="primary-info">{{ event().startDateTime | date : 'longDate' }}</span>
                 <span class="secondary-info"
-                    >{{ event().startDateTime }} - {{ event().endDateTime }} EST</span
+                    >{{ event().startDateTime | date: 'HH:mm' }} - {{ event().endDateTime | date: 'HH:mm' }} EST</span
                 >
             </div>
         </div>

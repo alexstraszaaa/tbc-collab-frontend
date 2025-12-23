@@ -21,12 +21,12 @@ export class Header {
     public currentUser = this.authService.currentUser;
     public isMenuOpen = signal(false);
 
-    // public isAdmin = computed(() => {
-    //     const user = this.currentUser();
-    //     return user?.role === 'Admin';
-    // });
+    public isAdmin = computed(() => {
+        const user = this.currentUser();
+        return user?.role === 'Admin';
+    });
 
-    public isAdmin = signal(true);
+    // public isAdmin = signal(true);
 
     public userMenuItems: MenuItem[] = [
         {

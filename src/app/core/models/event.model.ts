@@ -1,5 +1,6 @@
 export interface IEvent {
     eventId: number;
+    id?: number;
     title: string;
     description: string;
     eventTypeName: string;
@@ -66,4 +67,11 @@ export interface ISpeaker {
     name: string;
     role: string;
     imageUrl: string;
+}
+
+export interface IPaginatedResponse<T> {
+    events: T[];
+    pageNumber: number;
+    pageSize: number;
+    totalItems: number;
 }

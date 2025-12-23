@@ -9,7 +9,7 @@ import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Event } from '../../../../core/services/event';
-import { takeUntil, tap } from 'rxjs';
+import { forkJoin, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
     selector: 'app-admin-events-list',
@@ -32,21 +32,36 @@ export class AdminEventsList implements OnInit {
     private destroyRef = inject(DestroyRef);
 
     public events = signal<IEvent[]>([]);
+    public totalItems = signal(0);
+    public pageSize = signal(10);
+    public currentPage = signal(1);
+
     public selectedEvents = signal<IEvent[]>([]);
     public isLoading = this.eventService.loading;
 
     ngOnInit(): void {
-        this.loadEvents();
+        this.loadEvents(this.currentPage(), this.pageSize());
     }
 
-    private loadEvents(params: any = {}): void {
+    private loadEvents(page: number, size: number, params: any = {}): void {
         this.eventService
-            .getEvents({ pageSize: 50, pageNumber: 1, ...params })
+            .getAdminPagedEvents(page, size, params)
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
-                tap((data) => this.events.set(data))
+                tap((response) => {
+                    this.events.set(response.events);
+                    this.totalItems.set(response.totalItems);
+                    console.log(this.events());
+                })
             )
             .subscribe();
+    }
+
+    public onPageChange(event: any): void {
+        const page = event.first / event.rows + 1;
+        this.pageSize.set(event.rows);
+        this.currentPage.set(page);
+        this.loadEvents(page, event.rows);
     }
 
     public exportCSV() {
@@ -66,11 +81,46 @@ export class AdminEventsList implements OnInit {
     }
 
     public deleteEvent(id: number) {
-        this.eventService.deleteEventById(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
-        this.events.update((prev) => prev.filter((e) => e.eventId !== id));
+        this.eventService
+            .deleteEventById(id)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap(() => {
+                    this.events.update((prev) => prev.filter((e) => e.eventId !== id));
+                    this.totalItems.update((val) => val - 1);
+                })
+            )
+            .subscribe();
     }
 
-    onSearchChanged(params: IEventSearchParams) {
-        this.loadEvents(params);
+    public onSearchChanged(params: IEventSearchParams) {
+        this.currentPage.set(1);
+        this.loadEvents(1, this.pageSize(), params);
+    }
+
+    public deleteSelectedEvents(): void {
+        const selected = this.selectedEvents();
+        if (selected.length === 0) return;
+
+        const deleteRequests = selected.map((event) =>
+            this.eventService.deleteEventById(event.eventId)
+        );
+
+        forkJoin(deleteRequests)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap(() => {
+                    const deletedIds = selected.map((s) => s.eventId);
+
+                    this.events.update((prev) =>
+                        prev.filter((e) => !deletedIds.includes(e.eventId))
+                    );
+
+                    this.totalItems.update((val) => val - deletedIds.length);
+
+                    this.selectedEvents.set([]);
+                })
+            )
+            .subscribe();
     }
 }

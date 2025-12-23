@@ -1,8 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { IEvent, IEventQueryParams } from '../models/event.model';
-import { catchError, finalize, Observable, of, tap } from 'rxjs';
+import { IEvent, IEventQueryParams, IPaginatedResponse } from '../models/event.model';
+import { catchError, finalize, map, Observable, of, tap } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -75,5 +75,56 @@ export class Event {
             }),
             finalize(() => this.loading.set(false))
         );
+    }
+
+    public getAdminPagedEvents(
+        page: number = 1,
+        size: number = 10,
+        filters: any = {}
+    ): Observable<IPaginatedResponse<IEvent>> {
+        this.loading.set(true);
+
+        let params = new HttpParams()
+            .set('pageNumber', page.toString())
+            .set('pageSize', size.toString());
+
+        Object.entries(filters).forEach(([key, value]) => {
+            if (value !== undefined && value !== null && value !== '') {
+                params = params.set(key, value.toString());
+            }
+        });
+
+        return this.http
+            .get<IPaginatedResponse<IEvent>>(`${this.baseUrl}/admin/paged`, { params })
+            .pipe(
+                map((response) => ({
+                    ...response,
+                    events: response.events.map((e) => this.sanitizeEvent(e)),
+                })),
+                catchError((err) => {
+                    console.error('Admin Fetch Error:', err);
+                    return of({ events: [], pageNumber: 1, pageSize: 10, totalItems: 0 });
+                }),
+                finalize(() => this.loading.set(false))
+            );
+    }
+
+    private sanitizeEvent(e: any): IEvent {
+        return {
+            ...e,
+            id: e.id || e.eventId,
+            startDateTime:
+                e.startDateTime?.length > 19 ? e.startDateTime.substring(0, 19) : e.startDateTime,
+        };
+    }
+
+    private buildParams(filters: any): HttpParams {
+        let params = new HttpParams();
+        Object.entries(filters).forEach(([key, value]) => {
+            if (value !== undefined && value !== null && value !== '') {
+                params = params.set(key, value.toString());
+            }
+        });
+        return params;
     }
 }
