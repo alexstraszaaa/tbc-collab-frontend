@@ -37,7 +37,7 @@ export const EVENT_MANAGEMENT_ROUTES: Routes = [
                     import('./components/admin-event-details/admin-event-details').then(
                         (m) => m.AdminEventDetails
                     ),
-            },
+            }
         ],
     },
 ];

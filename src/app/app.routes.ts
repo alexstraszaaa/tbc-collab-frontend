@@ -46,6 +46,11 @@ export const routes: Routes = [
                         (c) => c.EVENT_MANAGEMENT_ROUTES
                     ),
             },
+            {
+                path: 'analytics',
+                loadComponent: () =>
+                    import('./features/analytics/analytics').then((c) => c.Analytics),
+            },
         ],
     },
     {
