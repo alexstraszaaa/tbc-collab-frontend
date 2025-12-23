@@ -13,8 +13,15 @@
             </div>
 
             <nav class="desktop-nav">
+                @if(isAdmin){
+                <a routerLink="/event-management" routerLinkActive="active" class="nav-item"
+                    >Event Management</a
+                >
+                <a routerLink="/analytics" routerLinkActive="active" class="nav-item">Analytics</a>
+                }@else {
                 <a routerLink="/home" routerLinkActive="active" class="nav-item">Home</a>
                 <a routerLink="/events" routerLinkActive="active" class="nav-item">Browse Events</a>
+                }
             </nav>
         </div>
 
@@ -24,7 +31,7 @@
             </button>
 
             <div class="user-profile">
-                <img [src]="" alt="Avatar" class="user-avatar" />
+                <div class="user-avatar pi pi-user"></div>
                 <div class="user-info">
                     <span class="user-name">{{ user().name }}</span>
                     <span class="user-role">{{ user().role }}</span>
@@ -45,7 +52,7 @@
                 <i class="pi pi-home"></i> Home
             </a>
             <a
-                routerLink="/browse"
+                routerLink="/events"
                 routerLinkActive="active"
                 (click)="closeMenu()"
                 class="mobile-nav-item"
