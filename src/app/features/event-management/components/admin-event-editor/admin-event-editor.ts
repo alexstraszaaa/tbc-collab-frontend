@@ -67,6 +67,7 @@ export class AdminEventEditor {
         notif1h: [false],
         notifWaitlist: [false],
         notifUpdates: [false],
+        speakers: this.fb.array([]),
     });
 
     public categories = signal([
@@ -84,6 +85,10 @@ export class AdminEventEditor {
 
     get activities(): FormArray {
         return this.eventForm.get('activities') as FormArray;
+    }
+
+    get speakers(): FormArray {
+        return this.eventForm.get('speakers') as FormArray;
     }
 
     public addActivity(): void {
@@ -150,6 +155,30 @@ export class AdminEventEditor {
             const reader = new FileReader();
             reader.onload = (e: any) => {
                 this.imagePreview.set(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    public addSpeaker(): void {
+        const speakerForm = this.fb.group({
+            name: ['', Validators.required],
+            role: ['', Validators.required],
+            image: [null],
+        });
+        this.speakers.push(speakerForm);
+    }
+
+    public removeSpeaker(index: number): void {
+        this.speakers.removeAt(index);
+    }
+
+    public onSpeakerImageSelect(event: any, index: number): void {
+        const file = event.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e: any) => {
+                this.speakers.at(index).get('image')?.setValue(e.target.result);
             };
             reader.readAsDataURL(file);
         }

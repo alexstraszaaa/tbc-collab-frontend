@@ -109,6 +109,72 @@
                         }
                     </div>
                 </div>
+
+                <div class="speakers-container">
+                    <div class="agenda-header">
+                        <h3>Event Speakers</h3>
+                        <button
+                            pButton
+                            icon="pi pi-plus"
+                            label="Add Speaker"
+                            class="p-button-text p-button-sm"
+                            (click)="addSpeaker()"
+                        ></button>
+                    </div>
+
+                    <div formArrayName="speakers" class="speakers-list">
+                        @for (speaker of speakers.controls; track $index) {
+                        <div [formGroupName]="$index" class="speaker-card">
+                            <div class="speaker-grid">
+                                <div class="speaker-image-upload">
+                                    @if (speaker.get('image')?.value) {
+                                    <img
+                                        [src]="speaker.get('image')?.value"
+                                        class="speaker-thumb"
+                                    />
+                                    } @else {
+                                    <p-fileUpload
+                                        mode="basic"
+                                        chooseIcon="pi pi-plus"
+                                        accept="image/*"
+                                        maxFileSize="1000000"
+                                        (onSelect)="onSpeakerImageSelect($event, $index)"
+                                        [auto]="true"
+                                        class="p-button-rounded p-button-secondary speaker-upload-btn"
+                                        chooseLabel=" "
+                                    >
+                                    </p-fileUpload>
+                                    }
+                                </div>
+                                <div class="speaker-info">
+                                    <p-fluid>
+                                        <div class="field">
+                                            <input
+                                                pInputText
+                                                formControlName="name"
+                                                placeholder="Speaker Name"
+                                            />
+                                        </div>
+                                        <div class="field">
+                                            <input
+                                                pInputText
+                                                formControlName="role"
+                                                placeholder="Role"
+                                            />
+                                        </div>
+                                    </p-fluid>
+                                </div>
+                            </div>
+                            <button
+                                pButton
+                                icon="pi pi-trash"
+                                class="p-button-text p-button-danger remove-speaker"
+                                (click)="removeSpeaker($index)"
+                            ></button>
+                        </div>
+                        }
+                    </div>
+                </div>
             </section>
 
             <section class="form-section">
