@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
@@ -7,7 +7,10 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CommonModule } from '@angular/common';
 import { IDepartment } from '../../models/departments.model';
 import { passwordMatchValidator } from '../../../../shared/validators/password.validator';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { Auth } from '../../../../core/services/auth';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, EMPTY, finalize, tap } from 'rxjs';
 @Component({
     selector: 'app-register',
     imports: [
@@ -23,8 +26,13 @@ import { RouterLink } from '@angular/router';
     styleUrl: './register.scss',
 })
 export class RegisterUser {
+    private readonly authService = inject(Auth);
+    private destroy$ = inject(DestroyRef);
+    private router = inject(Router);
     public loading = signal(false);
     public otpSent = signal(false);
+
+    public errorMessage = signal<string | null>(null);
 
     private readonly INITIAL_TIMER = 300;
     public timerValue = signal(this.INITIAL_TIMER);
@@ -65,6 +73,7 @@ export class RegisterUser {
         },
         { validators: passwordMatchValidator }
     );
+
     public getErrorMessage(controlName: string): string | null {
         const control = this.registerForm.get(controlName);
         if (!control || !(control.invalid && (control.dirty || control.touched))) return null;
@@ -127,8 +136,41 @@ export class RegisterUser {
     }
 
     onSubmit() {
-        if (this.registerForm.valid) {
-            this.loading.set(true);
+        if (this.registerForm.invalid) {
+            this.registerForm.markAllAsTouched();
+            return;
         }
+
+        this.loading.set(true);
+        this.errorMessage.set(null);
+
+        const formData = this.registerForm.getRawValue();
+        const payload = {
+            email: formData.email!,
+            password: formData.password!,
+            firstName: formData.firstName!,
+            lastName: formData.lastName!,
+            phoneNumber: formData.phone!,
+            department: formData.department!,
+        };
+
+        this.authService
+            .register(payload)
+            .pipe(
+                takeUntilDestroyed(this.destroy$),
+                tap(() => {
+                    this.router.navigate(['/auth/login']);
+                }),
+                catchError((err) => {
+                    if (err.status === 409) {
+                        this.errorMessage.set('User with this email already exists.');
+                    } else {
+                        this.errorMessage.set('Registration failed. Please try again.');
+                    }
+                    return EMPTY;
+                }),
+                finalize(() => this.loading.set(false))
+            )
+            .subscribe();
     }
 }

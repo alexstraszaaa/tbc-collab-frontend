@@ -1,10 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { BadgeModule } from 'primeng/badge';
 import { MenuModule } from 'primeng/menu';
 import { ButtonModule } from 'primeng/button';
 import { MenuItem } from 'primeng/api';
+import { Auth } from '../../../core/services/auth';
+import { Menu } from 'primeng/menu';
 
 @Component({
     selector: 'app-header',
@@ -14,20 +16,29 @@ import { MenuItem } from 'primeng/api';
     styleUrl: './header.scss',
 })
 export class Header {
+    @ViewChild('menu') menu!: Menu;
+    private authService = inject(Auth);
+    public currentUser = this.authService.currentUser;
     public isMenuOpen = signal(false);
-    public user = signal({
-        name: 'Sarah Johnson',
-        role: 'Employee',
+
+    public isAdmin = computed(() => {
+        const user = this.currentUser();
+        return user?.role === 'Admin';
     });
 
-    isAdmin: boolean = localStorage.getItem('isAdmin') === 'true' ? true : false;
-
     public userMenuItems: MenuItem[] = [
-        { label: 'Profile', icon: 'pi pi-user' },
-        { label: 'Settings', icon: 'pi pi-cog' },
-        { separator: true },
-        { label: 'Logout', icon: 'pi pi-sign-out' },
+        {
+            label: 'Logout',
+            icon: 'pi pi-sign-out',
+            command: () => {
+                this.logout();
+            },
+        },
     ];
+
+    public logout() {
+        this.authService.logout();
+    }
 
     public toggleMenu() {
         this.isMenuOpen.update((open) => !open);
