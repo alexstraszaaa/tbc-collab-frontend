@@ -6,10 +6,12 @@ import { ButtonModule } from 'primeng/button';
 import { KpiCard } from './components/kpi-card/kpi-card';
 import { RegistrationTrend } from "./components/registration-trend/registration-trend";
 import { CategoryDistribution } from "./components/category-distribution/category-distribution";
+import { TopEvents } from "./components/top-events/top-events";
+import { TopDepartments } from "./components/top-departments/top-departments";
 
 @Component({
     selector: 'app-analytics',
-    imports: [CommonModule, FormsModule, Select, ButtonModule, KpiCard, RegistrationTrend, CategoryDistribution],
+    imports: [CommonModule, FormsModule, Select, ButtonModule, KpiCard, RegistrationTrend, CategoryDistribution, TopEvents, TopDepartments],
     templateUrl: './analytics.html',
     styleUrl: './analytics.scss',
 })

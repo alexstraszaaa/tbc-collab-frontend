@@ -1,0 +1,134 @@
+@use '../../../../shared/ui/styles/variables/palette' as *;
+
+.top-events-container {
+    margin-top: 3rem;
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 1.5rem;
+
+        h2 {
+            font-size: 20px;
+            font-weight: 500;
+            color: $primary-dark;
+            margin: 0;
+        }
+
+        p {
+            font-size: 14px;
+            color: $text-muted;
+            margin: 4px 0 0 0;
+        }
+
+        .report-btn {
+            color: $text-muted;
+            font-size: 14px;
+            padding: 0;
+            &:hover {
+                color: $primary-dark;
+            }
+        }
+    }
+}
+
+.table-card {
+    background: $primary-white;
+    border: 1px solid $border-light;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.rank-box {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rank-gold {
+    background: #171717;
+}
+.rank-silver {
+    background: #404040;
+}
+.rank-bronze {
+    background: #737373;
+}
+.rank-default {
+    background: #d4d4d4;
+    color: $primary-dark;
+}
+
+.cat-badge {
+    background: #f5f5f5;
+    border: 1px solid #d4d4d4;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #404040;
+    white-space: nowrap;
+}
+
+.utilization-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 120px;
+
+    .progress-bar-bg {
+        flex: 1;
+        height: 8px;
+        background: #e5e5e5;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #171717;
+        border-radius: 4px;
+    }
+
+    .util-text {
+        font-size: 13px;
+        font-weight: 600;
+        color: $primary-dark;
+        min-width: 35px;
+    }
+}
+
+::ng-deep {
+    .p-datatable .p-datatable-thead > tr > th {
+        background: transparent;
+        border-bottom: 1px solid $border-light;
+        color: $text-muted;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding: 1rem 1.5rem;
+    }
+
+    .p-datatable .p-datatable-tbody > tr > td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    .event-name {
+        font-weight: 500;
+        color: $primary-dark;
+    }
+
+    .text-muted {
+        color: $text-muted;
+    }
+    .font-semibold {
+        font-weight: 600;
+    }
+}
