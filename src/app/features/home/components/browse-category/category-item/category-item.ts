@@ -1,6 +1,5 @@
-import { Component, input } from '@angular/core';
-import { ICategory } from '../interfaces/browse-category.interface';
-
+import { Component, effect, input } from '@angular/core';
+import { ICategory } from '../../../../../shared/models/category.model';
 @Component({
     selector: 'app-category-item',
     imports: [],
@@ -9,4 +8,5 @@ import { ICategory } from '../interfaces/browse-category.interface';
 })
 export class CategoryItem {
     category = input.required<ICategory>();
+    
 }

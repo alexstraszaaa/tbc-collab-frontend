@@ -6,7 +6,6 @@ import { authGuard } from './core/guards/auth-guard';
 import { adminGuard } from './core/guards/admin-guard';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'home', pathMatch: 'full' },
     {
         path: 'auth',
         canActivate: [publicGuard],
@@ -21,12 +20,12 @@ export const routes: Routes = [
             {
                 path: 'home',
                 title: 'BrandHub | Homepage',
+                canActivate: [authGuard],
                 loadComponent: () => import('./features/home/home').then((c) => c.Home),
             },
 
             {
                 path: '',
-                canActivate: [authGuard],
                 children: [
                     {
                         path: 'events/:id',
