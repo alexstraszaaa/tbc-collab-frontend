@@ -1,6 +1,7 @@
 stages:
   - docker_build_push
   # - deploy_test
+  - e2e_test
   - deploy_prod
 
 
