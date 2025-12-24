@@ -30,7 +30,6 @@ docker_push:
     - tbc-collab
   before_script:
   script:
-    - echo $DOCKERHUB_PASSWORD >> file.txt
     - docker push jaffarra/angular-frontend:latest
   only:
     - dev
