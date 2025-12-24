@@ -1,6 +1,5 @@
 stages:
-  - docker_build
-  - docker_push
+  - docker_build_push
   # - deploy_test
   - deploy_prod
 
@@ -11,8 +10,8 @@ variables:
 # --------------------
 # Build & Push Docker
 # --------------------
-docker_build:
-  stage: docker_build
+docker_build_push:
+  stage: docker_build_push
   tags:
     - tbc-collab
 
@@ -21,18 +20,11 @@ docker_build:
     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
   script:
     - docker build -t jaffarra/angular-frontend:latest .
+    - docker push jaffarra/angular-frontend:latest
+
   only:
     - dev
 
-docker_push:
-  stage: docker_push
-  tags:
-    - tbc-collab
-  before_script:
-  script:
-    - docker push jaffarra/angular-frontend:latest
-  only:
-    - dev
 
 # --------------------
 # Deploy to TEST
