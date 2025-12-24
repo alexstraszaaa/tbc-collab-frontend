@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { IAgendaItem } from '../../../../shared/models/event.interface';
+import { IActivity } from '../../../../core/models/event.model';
 import { CommonModule } from '@angular/common';
 import { TimelineModule } from 'primeng/timeline';
 
@@ -10,5 +10,5 @@ import { TimelineModule } from 'primeng/timeline';
     styleUrl: './event-agenda.scss',
 })
 export class EventAgenda {
-    public agenda = input.required<IAgendaItem[]>();
+    public agenda = input.required<IActivity[]>();
 }

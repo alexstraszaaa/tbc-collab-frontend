@@ -1,14 +1,14 @@
 import { Component, input } from '@angular/core';
-import { IEvent } from '../../../../../shared/models/event.interface';
+import { IEvent } from '../../../../../core/models/event.model';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
 @Component({
-  selector: 'app-trending-event-item',
-  imports: [CommonModule,CardModule,TagModule],
-  templateUrl: './trending-event-item.html',
-  styleUrl: './trending-event-item.scss',
+    selector: 'app-trending-event-item',
+    imports: [CommonModule, CardModule, TagModule],
+    templateUrl: './trending-event-item.html',
+    styleUrl: './trending-event-item.scss',
 })
 export class TrendingEventItem {
-event = input.required<IEvent>();
+    event = input.required<IEvent>();
 }

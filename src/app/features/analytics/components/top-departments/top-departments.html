@@ -1,0 +1,55 @@
+<section class="dept-participation-container">
+    <header class="section-header">
+        <div class="title-group">
+            <h2>Department Participation</h2>
+            <p>Event engagement breakdown by department</p>
+        </div>
+    </header>
+
+    <div class="table-card">
+        <p-table [value]="departments()" [responsiveLayout]="'scroll'" styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Department</th>
+                    <th>Total Employees</th>
+                    <th>Active Participants</th>
+                    <th>Participation Rate</th>
+                    <th>Total Registrations</th>
+                    <th>Avg Events / Emp</th>
+                    <th>Trend</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-dept>
+                <tr>
+                    <td class="dept-name">{{ dept.name }}</td>
+                    <td>{{ dept.totalEmployees }}</td>
+                    <td>{{ dept.activeParticipants }}</td>
+                    <td>
+                        <div class="rate-wrapper">
+                            <div class="progress-bar-bg">
+                                <div
+                                    class="progress-fill"
+                                    [style.width.%]="dept.participationRate"
+                                ></div>
+                            </div>
+                            <span class="rate-text">{{ dept.participationRate }}%</span>
+                        </div>
+                    </td>
+                    <td>{{ dept.totalRegistrations }}</td>
+                    <td>{{ dept.avgEvents }}</td>
+                    <td>
+                        <div
+                            class="trend-badge"
+                            [ngClass]="dept.trend >= 0 ? 'trend-up' : 'trend-down'"
+                        >
+                            <i
+                                [class]="dept.trend >= 0 ? 'pi pi-arrow-up' : 'pi pi-arrow-down'"
+                            ></i>
+                            {{ dept.trend >= 0 ? '+' : '' }}{{ dept.trend }}%
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</section>

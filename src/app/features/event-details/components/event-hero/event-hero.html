@@ -1,6 +1,6 @@
 <section class="hero-card">
     <div class="hero-banner">
-        <img [src]="event().thumbnail" [alt]="event().title" class="banner-image" />
+        <img [src]="event().imageUrl" [alt]="event().title" class="banner-image" />
         <div class="banner-overlay">
             <div class="overlay-content">
                 <i class="pi pi-calendar-plus logo-icon"></i>
@@ -13,7 +13,9 @@
         <div class="tags-row">
             <span class="badge secondary">{{ event().category }}</span>
             <span class="badge primary">Featured Event</span>
-            <span class="badge outline">{{ event().capacity.spotsLeft }} Spots Available</span>
+            <span class="badge outline"
+                >{{ event().maxCapacity - event().confirmedCount }} Spots Available</span
+            >
         </div>
 
         <h1 class="main-title">{{ event().title }}</h1>
@@ -23,8 +25,11 @@
             <div class="stat-item">
                 <i class="pi pi-calendar"></i>
                 <div class="text">
-                    <span class="val">{{ event().date | date : 'fullDate' }}</span>
-                    <span class="sub">{{ event().startTime }} - {{ event().endTime }}</span>
+                    <span class="val">{{ event().startDateTime | date : 'mediumDate' }}</span>
+                    <span class="sub"
+                        >{{ event().startDateTime | date : 'shortDate' }} -
+                        {{ event().endDateTime | date : 'shortDate' }}</span
+                    >
                 </div>
             </div>
 
@@ -44,10 +49,11 @@
                 <i class="pi pi-users"></i>
                 <div class="text">
                     <span class="val"
-                        >{{ event().capacity.registered }} /
-                        {{ event().capacity.max }} Registered</span
+                        >{{ event().confirmedCount }} / {{ event().maxCapacity }} Registered</span
                     >
-                    <span class="sub">{{ event().capacity.spotsLeft }} spots remaining</span>
+                    <span class="sub"
+                        >{{ event().maxCapacity - event().confirmedCount }} spots remaining</span
+                    >
                 </div>
             </div>
         </div>

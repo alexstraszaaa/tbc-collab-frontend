@@ -6,9 +6,9 @@
             <i class="pi pi-calendar" aria-hidden="true"></i>
             <div class="info-wrapper">
                 <span class="detail-label">Date & Time</span>
-                <span class="primary-info">{{ event().date | date : 'fullDate' }}</span>
+                <span class="primary-info">{{ event().startDateTime | date : 'longDate' }}</span>
                 <span class="secondary-info"
-                    >{{ event().startTime }} - {{ event().endTime }} EST</span
+                    >{{ event().startDateTime | date: 'HH:mm' }} - {{ event().endDateTime | date: 'HH:mm' }} EST</span
                 >
             </div>
         </div>
@@ -38,9 +38,9 @@
             <i class="pi pi-users" aria-hidden="true"></i>
             <div class="info-wrapper">
                 <span class="detail-label">Capacity</span>
-                <span class="primary-info">{{ event().capacity.max }} attendees maximum</span>
+                <span class="primary-info">{{ event().maxCapacity }} attendees maximum</span>
                 <span class="secondary-info"
-                    >{{ event().capacity.registered }} currently registered</span
+                    >{{ event().confirmedCount }} currently registered</span
                 >
             </div>
         </div>

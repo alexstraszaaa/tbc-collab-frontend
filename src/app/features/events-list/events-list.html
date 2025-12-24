@@ -6,14 +6,14 @@
 
     <div class="results-toolbar">
         <div class="count-info">
-            Showing <strong>{{ filteredEvents().length }}</strong> events
+            Showing <strong>{{ events().length }}</strong> events
         </div>
         <div class="sort-actions">
             <span class="label">Sort by:</span>
             <p-select
                 [options]="sortOptions"
-                [(ngModel)]="selectedSort"
-                (onChange)="onSortChange()"
+                [ngModel]="selectedSort()"
+                (onChange)="onSortChange($event.value)"
                 placeholder="Date"
             >
             </p-select>
@@ -26,9 +26,15 @@
         </aside>
 
         <main class="events-grid-container">
+            @if (isLoading()) {
+            <div class="loading-spinner">
+                <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+                <p>Fetching events...</p>
+            </div>
+            } @else {
             <div class="events-grid">
-                @for (event of filteredEvents(); track event.id) {
-                <app-event-item [event]="event"></app-event-item>
+                @for (event of events(); track event.eventId) {
+                <app-event-item [eventUser]="event"></app-event-item>
                 } @empty {
                 <div class="no-results">
                     <i class="pi pi-search"></i>
@@ -36,6 +42,7 @@
                 </div>
                 }
             </div>
+            }
         </main>
     </div>
 </div>

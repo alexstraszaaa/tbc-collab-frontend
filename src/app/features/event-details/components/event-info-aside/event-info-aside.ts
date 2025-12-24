@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { IEvent } from '../../../../shared/models/event.interface';
-
+import { IEvent } from '../../../../core/models/event.model';
 @Component({
     selector: 'app-event-info-aside',
     imports: [CommonModule],

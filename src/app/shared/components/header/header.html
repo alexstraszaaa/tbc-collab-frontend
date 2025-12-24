@@ -1,3 +1,5 @@
+<p-menu #menu [model]="userMenuItems" [popup]="true"></p-menu>
+
 <header class="main-header">
     <div class="header-container">
         <div class="header-left">
@@ -13,7 +15,7 @@
             </div>
 
             <nav class="desktop-nav">
-                @if(isAdmin){
+                @if(isAdmin()){
                 <a routerLink="/event-management" routerLinkActive="active" class="nav-item"
                     >Event Management</a
                 >
@@ -26,18 +28,31 @@
         </div>
 
         <div class="header-right">
+            @if (currentUser()) {
             <button routerLink="/notifications" routerLinkActive="active" class="icon-btn">
-                <i class="pi pi-bell" value=" "></i>
+                <i class="pi pi-bell"></i>
             </button>
 
-            <div class="user-profile">
-                <div class="user-avatar pi pi-user"></div>
+            <div class="user-profile" (click)="menu.toggle($event)">
+                <div class="user-avatar">
+                    <i class="pi pi-user"></i>
+                </div>
                 <div class="user-info">
-                    <span class="user-name">{{ user().name }}</span>
-                    <span class="user-role">{{ user().role }}</span>
+                    <span class="user-name"
+                        >{{ currentUser()?.firstName }} {{ currentUser()?.lastName }}</span
+                    >
+                    <span class="user-role">{{ currentUser()?.role }}</span>
                 </div>
                 <i class="pi pi-chevron-down profile-arrow"></i>
             </div>
+            } @else {
+            <button
+                pButton
+                label="Login"
+                routerLink="/auth/login"
+                class="p-button-text login-link"
+            ></button>
+            }
         </div>
     </div>
 
@@ -57,8 +72,7 @@
                 (click)="closeMenu()"
                 class="mobile-nav-item"
             >
-                <i class="pi pi-search"></i>
-                Browse Events
+                <i class="pi pi-search"></i> Browse Events
             </a>
         </nav>
     </div>

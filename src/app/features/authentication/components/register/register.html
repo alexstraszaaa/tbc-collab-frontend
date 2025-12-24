@@ -103,8 +103,14 @@
             />
         </div>
         <div class="otp-footer">
-            <span class="timer">Code expires in {{formattedTime()}}</span>
-            <p-button label="Resend Code" (onClick)="sendOTP!" [disabled]="!canResend()" variant="text" styleClass="resend-btn"></p-button>
+            <span class="timer">Code expires in {{ formattedTime() }}</span>
+            <p-button
+                label="Resend Code"
+                (onClick)="(sendOTP!)"
+                [disabled]="!canResend()"
+                variant="text"
+                styleClass="resend-btn"
+            ></p-button>
         </div>
     </div>
 
@@ -162,6 +168,13 @@
         <p-checkbox formControlName="agreeTerms" [binary]="true" inputId="terms"></p-checkbox>
         <label for="terms">I agree to the Terms of Service and Privacy Policy</label>
     </div>
+
+    @if (errorMessage()) {
+    <div class="registration-error-alert">
+        <i class="pi pi-exclamation-circle"></i>
+        <span>{{ errorMessage() }}</span>
+    </div>
+    }
 
     <p-button
         type="submit"

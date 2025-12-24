@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
-import { ISpeaker } from '../../../../shared/models/event.interface';
-
+import { ISpeaker } from '../../../../core/models/event.model';
 @Component({
     selector: 'app-event-organizer',
     imports: [],

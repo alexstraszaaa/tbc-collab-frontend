@@ -1,5 +1,5 @@
 import { Component, inject, input, output } from '@angular/core';
-import { IEvent } from '../../../../shared/models/event.interface';
+import { IEvent } from '../../../../core/models/event.model';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 
@@ -11,9 +11,14 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class EventItem {
     private router = inject(Router);
-    public event = input.required<IEvent>();
+    public eventUser = input.required<IEvent>();
+
+    ngOnInit() {
+        console.log(this.eventUser());
+    }
 
     navigateToDetails() {
-        this.router.navigate(['/events', this.event().id]);
+        console.log(this.eventUser());
+        this.router.navigate(['/events', this.eventUser().id]);
     }
 }

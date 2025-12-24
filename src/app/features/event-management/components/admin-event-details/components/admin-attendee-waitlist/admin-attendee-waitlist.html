@@ -2,7 +2,7 @@
     <p-table [value]="waitlist()" class="p-datatable-sm custom-waitlist-table">
         <ng-template pTemplate="header">
             <tr>
-                <th style="width: 5rem;">Pos.</th>
+                <th style="width: 5rem">Pos.</th>
                 <th>Participant</th>
                 <th>Department</th>
                 <th>Waitlisted Since</th>
@@ -17,12 +17,12 @@
                 </td>
                 <td>
                     <div class="user-info">
-                        <span class="name">{{ user.name }}</span>
-                        <span class="email">{{ user.email }}</span>
+                        <span class="name">{{ user.userName }}</span>
+                        <span class="email">{{ user.userEmail }}</span>
                     </div>
                 </td>
-                <td>{{ user.department }}</td>
-                <td>{{ user.waitlistedSince | date : 'MMM dd, yyyy' }}</td>
+                <td>{{ user.department || 'N/A' }}</td>
+                <td>{{ user.registeredAt | date : 'MMM dd, yyyy' }}</td>
                 <td>
                     <div class="action-row">
                         <button

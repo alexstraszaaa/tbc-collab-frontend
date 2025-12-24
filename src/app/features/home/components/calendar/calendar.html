@@ -29,9 +29,14 @@
                 }
             </div>
 
-            <div class="day-events" role="list" [attr.aria-label]="'Events for ' + date.day">
-                @for (event of getEventsForDay(date); track event.title) {
-                <div class="event-pill" [ngClass]="event.type" role="listitem">
+            <div class="day-events" role="list">
+                @for (event of getEventsForDay(date); track event.id) {
+                <div
+                    class="event-pill"
+                    [class.registered]="event.myStatus === 'Confirmed'"
+                    [class.waitlisted]="event.myStatus === 'Waitlisted'"
+                    role="listitem"
+                >
                     {{ event.title }}
                 </div>
                 }

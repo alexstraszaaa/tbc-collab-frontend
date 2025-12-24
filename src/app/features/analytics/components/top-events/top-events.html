@@ -1,0 +1,53 @@
+<section class="top-events-container">
+    <header class="section-header">
+        <div class="title-group">
+            <h2>Top Events by Demand</h2>
+            <p>Most popular events based on registration rate</p>
+        </div>
+    </header>
+
+    <div class="table-card">
+        <p-table [value]="topEvents()" class="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 80px">Rank</th>
+                    <th>Event Name</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Registrations</th>
+                    <th>Capacity</th>
+                    <th>Utilization</th>
+                    <th>Waitlist</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-event>
+                <tr>
+                    <td>
+                        <div class="rank-box" [ngClass]="getRankClass(event.rank)">
+                            {{ event.rank }}
+                        </div>
+                    </td>
+                    <td class="event-name">{{ event.name }}</td>
+                    <td>
+                        <span class="cat-badge">{{ event.category }}</span>
+                    </td>
+                    <td class="text-muted">{{ event.date }}</td>
+                    <td class="font-semibold">{{ event.registrations }}</td>
+                    <td class="text-muted">{{ event.capacity }}</td>
+                    <td>
+                        <div class="utilization-wrapper">
+                            <div class="progress-bar-bg">
+                                <div
+                                    class="progress-fill"
+                                    [style.width.%]="event.utilization"
+                                ></div>
+                            </div>
+                            <span class="util-text">{{ event.utilization }}%</span>
+                        </div>
+                    </td>
+                    <td class="text-muted">{{ event.waitlist }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</section>

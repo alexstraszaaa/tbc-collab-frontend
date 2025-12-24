@@ -1,7 +1,7 @@
 <p-card class="trending-card" role="article">
     <ng-template pTemplate="header">
         <div class="card-header">
-            <img [src]="event().thumbnail" alt="Event thumbnail" class="header-img" />
+            <img [src]="event().imageUrl" alt="Event thumbnail" class="header-img" />
             <div class="header-overlay" aria-hidden="true">
                 <span class="overlay-title">{{ event().title }}</span>
             </div>
@@ -19,7 +19,7 @@
         <div class="meta-info" aria-label="Event logistics">
             <div class="meta-item">
                 <i class="pi pi-calendar" aria-hidden="true"></i>
-                <span>{{ event().date | date : 'mediumDate' }}</span>
+                <span>{{ event().startDateTime | date : 'mediumDate' }}</span>
             </div>
             <div class="meta-item">
                 <i class="pi pi-map-marker" aria-hidden="true"></i>
@@ -32,11 +32,11 @@
         <div class="card-footer">
             <div class="attendance-group" aria-label="Attendance status">
                 <div class="avatar-stack" aria-hidden="true">
-                    @for (avatar of event().attendeeAvatars.slice(0, 2); track $index) {
-                    <img [src]="avatar" class="mini-avatar" alt="" />
+                    @for (speaker of (event().speakers || []).slice(0, 2); track $index) {
+                    <img [src]="speaker.imageUrl" class="mini-avatar" alt="Speaker" />
                     }
                 </div>
-                <span class="going-text">+{{ event().capacity.registered }} going</span>
+                <span class="going-text">{{ event().confirmedCount }} going</span>
             </div>
             <button class="register-btn" aria-label="Register for event">Register</button>
         </div>

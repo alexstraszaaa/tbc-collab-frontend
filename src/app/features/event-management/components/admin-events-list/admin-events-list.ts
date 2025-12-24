@@ -1,64 +1,152 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal, ViewChild } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TagModule } from 'primeng/tag';
 import { Table, TableModule } from 'primeng/table';
-import { IEvent } from '../../../../shared/models/event.interface';
-import { MOCK_EVENTS } from '../../../home/components/upcoming-events/upcoming-events';
+import { IEvent } from '../../../../core/models/event.model';
 import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Event } from '../../../../core/services/event';
+import { forkJoin, tap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
     selector: 'app-admin-events-list',
     imports: [
-    CommonModule,
-    TableModule,
-    ButtonModule,
-    TagModule,
-    ProgressBarModule,
-    AdminEventSearch,
-    RouterLink,
-],
+        CommonModule,
+        TableModule,
+        ButtonModule,
+        TagModule,
+        ProgressBarModule,
+        AdminEventSearch,
+        RouterLink,
+    ],
     templateUrl: './admin-events-list.html',
     styleUrl: './admin-events-list.scss',
 })
-export class AdminEventsList {
+export class AdminEventsList implements OnInit {
     @ViewChild('dt') dt: Table | undefined;
-    public events = signal<IEvent[]>(MOCK_EVENTS);
+
+    private eventService = inject(Event);
+    private destroyRef = inject(DestroyRef);
+
+    public events = signal<IEvent[]>([]);
+    public totalItems = signal(0);
+    public pageSize = signal(10);
+    public currentPage = signal(1);
+
     public selectedEvents = signal<IEvent[]>([]);
+    public isLoading = this.eventService.loading;
+
+    public currentSearchParams = signal<IEventSearchParams>({});
+    public currentFilters = signal<IEventSearchParams>({});
+
+    ngOnInit(): void {
+        this.loadEvents(this.currentPage(), this.pageSize());
+    }
+
+    private loadEvents(
+        page: number,
+        size: number,
+        params: IEventSearchParams = this.currentFilters()
+    ): void {
+        this.eventService
+            .getAdminPagedEvents(page, size, params)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap((response) => {
+                    this.events.set(response.events);
+                    this.totalItems.set(response.totalItems);
+                })
+            )
+            .subscribe();
+    }
+    public onPageChange(event: any): void {
+        const page = event.first / event.rows + 1;
+        this.pageSize.set(event.rows);
+        this.currentPage.set(page);
+
+        this.loadEvents(page, event.rows, this.currentFilters());
+    }
 
     public exportCSV() {
         if (!this.dt) return;
 
-        // const dataToExport = this.events();
-
         this.dt.columns = [
             { field: 'title', header: 'Event Title' },
-            { field: 'date', header: 'Date' },
-            { field: 'startTime', header: 'Start Time' },
+            { field: 'startDateTime', header: 'Start Date' },
             { field: 'location.venueName', header: 'Location' },
-            { field: 'category', header: 'Category' },
+            { field: 'eventTypeName', header: 'Category' },
         ];
 
-        try {
+        const selected = this.selectedEvents();
+
+        if (selected && selected.length > 0) {
             this.dt.exportCSV({ selectionOnly: true });
-        } catch (err) {
-            console.error('PrimeNG Export Error:', err);
+        } else {
+            this.dt.exportCSV();
         }
     }
 
     public getCapacityValue(event: IEvent): number {
-        return Math.round((event.capacity.registered / event.capacity.max) * 100);
+        const max = event.maxCapacity;
+        const confirmed = event.confirmedCount;
+
+        if (!max || max === 0) return 0;
+
+        const percentage = Math.round((confirmed / max) * 100);
+
+        return percentage > 100 ? 100 : percentage;
     }
 
-    public deleteEvent(id: string) {
-        this.events.update((prev) => prev.filter((e) => e.id !== id));
+    public deleteEvent(id: number) {
+        this.eventService
+            .deleteEventById(id)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap(() => {
+                    this.events.update((prev) => prev.filter((e) => e.eventId !== id));
+                    this.totalItems.update((val) => val - 1);
+                })
+            )
+            .subscribe();
     }
 
-    onSearchChanged(params: IEventSearchParams) {
-        console.log('Search params to backend:', params);
+    public onSearchChanged(params: IEventSearchParams) {
+        this.currentFilters.set(params);
+        this.currentPage.set(1);
+
+        if (this.dt) {
+            this.dt.first = 0;
+        }
+
+        this.loadEvents(1, this.pageSize(), params);
     }
 
-    createEvent(){}
+    public deleteSelectedEvents(): void {
+        const selected = this.selectedEvents();
+        if (selected.length === 0) return;
+
+        const deleteRequests = selected.map((event) =>
+            this.eventService.deleteEventById(event.eventId)
+        );
+
+        forkJoin(deleteRequests)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap(() => {
+                    const deletedIds = selected.map((s) => s.eventId);
+
+                    this.events.update((prev) =>
+                        prev.filter((e) => !deletedIds.includes(e.eventId))
+                    );
+
+                    this.totalItems.update((val) => val - deletedIds.length);
+
+                    this.selectedEvents.set([]);
+                })
+            )
+            .subscribe();
+    }
 }

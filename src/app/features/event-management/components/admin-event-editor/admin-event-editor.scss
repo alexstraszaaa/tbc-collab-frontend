@@ -12,13 +12,33 @@
         background: $primary-dark;
         border-color: $primary-dark;
         color: $primary-white;
+        transition: opacity 0.3s;
         &:hover {
-            opacity: 0.9;
+            opacity: 0.4;
         }
     }
 
     p-fluid .p-checkbox {
         width: auto !important;
+    }
+
+    .ng-valid {
+        > .p-inputtext,
+        > .p-inputnumber > .p-inputtext,
+        > .p-select,
+        > .p-datepicker > span > input {
+            border-color: #d1d5db !important;
+        }
+    }
+
+    .ng-invalid.ng-touched {
+        > .p-inputtext,
+        > .p-inputnumber > .p-inputtext,
+        > .p-select,
+        > .p-datepicker > span > input {
+            border-color: #ef4444 !important;
+            border-width: 1px !important;
+        }
     }
 }
 
@@ -361,5 +381,31 @@
 
     .w-full {
         width: 100%;
+    }
+}
+
+.text-red-500 {
+    color: #ef4444;
+    margin-left: 2px;
+}
+
+.p-error {
+    color: #ef4444;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    font-weight: 500;
+    display: block;
+
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

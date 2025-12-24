@@ -1,7 +1,9 @@
 <section class="registration-card" role="region" aria-label="Registration details">
     <div class="reg-header">
         <span class="label">Registration Status</span>
-        <span class="status-badge open">Open</span>
+        <span class="status-badge" [class.open]="!event().isFull" [class.closed]="event().isFull">
+            {{ event().isFull ? 'Waitlist' : 'Open' }}
+        </span>
     </div>
 
     <hr class="divider" />
@@ -10,34 +12,37 @@
         <div class="stat-item" role="listitem">
             <span class="stat-label">Available Spots</span>
             <span class="stat-value">
-                {{ event().capacity.spotsLeft }} / {{ event().capacity.max }}
+                {{ event().maxCapacity - event().confirmedCount }} / {{ event().maxCapacity }}
             </span>
         </div>
 
         <div class="stat-item" role="listitem">
             <span class="stat-label">Current Waitlist</span>
-            <span class="stat-value">0 people</span>
+            <span class="stat-value">{{ event().waitlistedCount }} people</span>
         </div>
 
         <div class="stat-item" role="listitem">
             <span class="stat-label">Registration Closes</span>
-            <span class="stat-value">Jan 17, 11:59 PM</span>
+            <span class="stat-value">{{ event().startDateTime | date : 'MMM dd, h:mm a' }}</span>
         </div>
 
         <div class="stat-item no-border" role="listitem">
             <span class="stat-label">Your Status</span>
             <span class="status-badge neutral">
-                {{ event().isUserRegistered ? 'Registered' : 'Not Registered' }}
+                {{ event().myRegistrationStatus || 'Not Registered' }}
             </span>
         </div>
     </div>
 
     <div class="reg-actions">
         <p-button
-            label="Register for This Event"
-            icon="pi pi-calendar-plus"
+            [label]="
+                event().myRegistrationStatus ? 'Already Registered' : 'Register for This Event'
+            "
+            [icon]="event().myRegistrationStatus ? 'pi pi-check' : 'pi pi-calendar-plus'"
             styleClass="w-full register-btn"
-            [disabled]="event().isUserRegistered"
+            [disabled]="!!event().myRegistrationStatus"
+            (onClick)="onRegister()"
         >
         </p-button>
 

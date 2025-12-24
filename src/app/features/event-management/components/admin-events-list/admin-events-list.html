@@ -1,8 +1,9 @@
 <div class="admin-list-wrapper">
     <app-admin-event-search (searchChange)="onSearchChanged($event)" />
+
     <div class="action-bar" role="toolbar" aria-label="Table actions">
         <div class="right-actions">
-            <span class="count-text" aria-live="polite">Showing {{ events().length }} events</span>
+            <span class="count-text" aria-live="polite">Total Events: {{ totalItems() }}</span>
             <div class="divider" aria-hidden="true"></div>
             <button
                 pButton
@@ -10,7 +11,7 @@
                 icon="pi pi-plus"
                 class="p-button-sm p-button-contrast create-btn"
                 routerLink="../add-event"
-                ></button>
+            ></button>
 
             <div class="divider" aria-hidden="true"></div>
 
@@ -31,8 +32,12 @@
             [selection]="selectedEvents()"
             (selectionChange)="selectedEvents.set($event)"
             dataKey="id"
+            [lazy]="true"
+            (onLazyLoad)="onPageChange($event)"
             [paginator]="true"
-            [rows]="10"
+            [rows]="pageSize()"
+            [totalRecords]="totalItems()"
+            [loading]="isLoading()"
             class="p-datatable-sm custom-admin-table"
             aria-label="Events management table"
         >
@@ -41,25 +46,23 @@
                     <th style="width: 4rem">
                         <p-tableHeaderCheckbox ariaLabel="Select all events" />
                     </th>
-                    <th pSortableColumn="title" aria-label="Sort by title">
-                        Event Details <p-sortIcon field="title" />
+                    <th pSortableColumn="title">Event Details <p-sortIcon field="title" /></th>
+                    <th pSortableColumn="startDateTime">
+                        Date & Time <p-sortIcon field="startDateTime" />
                     </th>
-                    <th pSortableColumn="date" aria-label="Sort by date">
-                        Date & Time <p-sortIcon field="date" />
-                    </th>
-                    <th aria-label="Location column">Location</th>
-                    <th aria-label="Category column">Category</th>
-                    <th aria-label="Registrations column">Registrations</th>
-                    <th aria-label="Capacity column">Capacity</th>
-                    <th aria-label="Status column">Status</th>
-                    <th aria-label="Actions column">Actions</th>
+                    <th>Location</th>
+                    <th>Category</th>
+                    <th>Registrations</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                 </tr>
             </ng-template>
 
             <ng-template pTemplate="body" let-event>
                 <tr>
                     <td>
-                        <p-tableCheckbox [value]="event" [ariaLabel]="'Select ' + event.title" />
+                        <p-tableCheckbox [value]="event" />
                     </td>
                     <td>
                         <div class="event-cell">
@@ -74,50 +77,37 @@
                     </td>
                     <td>
                         <div class="date-cell">
-                            <span>{{ event.date | date : 'MMM dd, yyyy' }}</span>
-                            <small>{{ event.startTime }} - {{ event.endTime }}</small>
+                            <span>{{ event.startDateTime | date : 'MMM dd, yyyy' }}</span>
+                            <small>{{ event.startDateTime | date : 'HH:mm' }}</small>
                         </div>
                     </td>
-                    <td>{{ event.location.venueName }}</td>
+                    <td>{{ event.location?.venueName }}</td>
                     <td>
                         <p-tag
-                            [value]="event.category"
+                            [value]="event.eventTypeName"
                             severity="secondary"
-                            styleClass="category-tag"
+                            class="category-tag"
                         />
                     </td>
                     <td>
                         <div class="reg-cell">
-                            <span
-                                [aria-label]="
-                                    event.capacity.registered +
-                                    ' out of ' +
-                                    event.capacity.max +
-                                    ' registered'
-                                "
-                            >
-                                {{ event.capacity.registered }} / {{ event.capacity.max }}
+                            <span>
+                                {{ event.confirmedCount ?? 0 }} / {{ event.maxCapacity ?? 0 }}
                             </span>
-                            <p-progressBar
-                                [value]="getCapacityValue(event)"
-                                [showValue]="false"
-                                [ariaLabel]="
-                                    'Registration progress: ' + getCapacityValue(event) + '%'
-                                "
-                            />
+                            <p-progressBar [value]="getCapacityValue(event)" [showValue]="false" />
                         </div>
                     </td>
                     <td>
                         <div class="capacity-cell">
                             <span>{{ getCapacityValue(event) }}%</span>
-                            <small
-                                >{{ event.capacity.max - event.capacity.registered }} spots
-                                left</small
-                            >
+                            <small>{{ event.maxCapacity - event.confirmedCount }} spots left</small>
                         </div>
                     </td>
                     <td>
-                        <p-tag value="Upcoming" severity="contrast" />
+                        <p-tag
+                            [value]="event.isFull ? 'Full' : 'Upcoming'"
+                            [severity]="event.isFull ? 'danger' : 'contrast'"
+                        />
                     </td>
                     <td>
                         <div class="action-btns">
@@ -126,20 +116,18 @@
                                 icon="pi pi-eye"
                                 class="p-button-text p-button-secondary"
                                 [routerLink]="['/event-management/details', event.id]"
-                                [aria-label]="'View details for ' + event.title"
                             ></button>
                             <button
                                 pButton
                                 icon="pi pi-pencil"
                                 class="p-button-text p-button-secondary"
-                                [aria-label]="'Edit event ' + event.title"
+                                [routerLink]="['../edit', event.id]"
                             ></button>
                             <button
                                 pButton
                                 icon="pi pi-trash"
                                 class="p-button-text p-button-danger"
                                 (click)="deleteEvent(event.id)"
-                                [aria-label]="'Delete event ' + event.title"
                             ></button>
                         </div>
                     </td>
@@ -149,23 +137,16 @@
     </div>
 
     @if(selectedEvents().length > 0) {
-    <div class="selection-footer fadein" role="dialog" aria-label="Bulk actions bar">
+    <div class="selection-footer fadein">
         <div class="selection-info">
-            <span aria-live="polite">{{ selectedEvents().length }} events selected</span>
-            <div class="divider" aria-hidden="true"></div>
-            <button
-                pButton
-                label="Export Selected"
-                icon="pi pi-download"
-                class="p-button-text"
-                aria-label="Export selected events to CSV"
-            ></button>
+            <span>{{ selectedEvents().length }} events selected</span>
+            <div class="divider"></div>
             <button
                 pButton
                 label="Delete Selected"
                 icon="pi pi-trash"
                 class="p-button-text p-button-danger"
-                aria-label="Delete all selected events"
+                (click)="deleteSelectedEvents()"
             ></button>
         </div>
         <button
@@ -173,7 +154,6 @@
             label="Clear Selection"
             class="p-button-link"
             (click)="selectedEvents.set([])"
-            aria-label="Clear current selection"
         ></button>
     </div>
     }

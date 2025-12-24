@@ -20,6 +20,7 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 0.25rem;
+    min-width: 80px;
 
     @media (max-width: 768px) {
         align-items: flex-start;
@@ -93,6 +94,11 @@
     .p-timeline-event-connector {
         background: #e5e5e5 !important;
         width: 1px !important;
+    }
+
+    .p-timeline-left .p-timeline-event-opposite {
+        text-align: right;
+        flex: 0 0 100px;
     }
 
     @media (max-width: 768px) {

@@ -4,17 +4,17 @@
     tabindex="0"
     (click)="navigateToDetails()"
     (keydown.enter)="navigateToDetails()"
-    aria-label="View details for {{ event().title }}"
+    aria-label="View details for {{ userEvent().title }}"
 >
     <div class="date-badge" aria-hidden="true">
-        <span class="month">{{ event().date | date : 'MMM' }}</span>
-        <span class="day">{{ event().date | date : 'dd' }}</span>
+        <span class="month">{{ userEvent().startDateTime | date : 'MMM' }}</span>
+        <span class="day">{{ userEvent().endDateTime | date : 'dd' }}</span>
     </div>
 
     <div class="event-details">
         <div class="header-row">
-            <h3 class="title">{{ event().title }}</h3>
-            @if (event().isUserRegistered) {
+            <h3 class="title">{{ userEvent().title }}</h3>
+            @if (userEvent().tags) {
             <span class="status-badge">Registered</span>
             }
         </div>
@@ -22,30 +22,32 @@
         <div class="meta-row" aria-label="Event logistics">
             <div class="meta-item">
                 <i class="pi pi-clock" aria-hidden="true"></i>
-                <span>{{ event().startTime }} - {{ event().endTime }}</span>
+                <span>{{ userEvent().startDateTime | date: 'mediumDate' }} - {{ userEvent().endDateTime | date: 'mediumDate' }}</span>
             </div>
             <div class="meta-item">
                 <i class="pi pi-map-marker" aria-hidden="true"></i>
-                <span>{{ event().location.venueName }}</span>
+                <span>{{ userEvent().location.venueName }}</span>
             </div>
             <div class="meta-item">
                 <i class="pi pi-tag" aria-hidden="true"></i>
-                <span>{{ event().category }}</span>
+                <span>{{ userEvent().category }}</span>
             </div>
         </div>
 
-        <p class="description">{{ event().description }}</p>
+        <p class="description">{{ userEvent().description }}</p>
 
         <div class="footer-row">
             <div class="registration-info">
                 <div class="avatar-group">
-                    @for (avatar of event().attendeeAvatars.slice(0, 3); track $index) {
-                    <img [src]="avatar" class="avatar-img" alt="Attendee avatar" />
+                    @for (speaker of (userEvent().speakers || []).slice(0, 3); track speaker.id) {
+                    <img [src]="speaker.imageUrl" class="avatar-img" alt="Speaker avatar" />
                     }
                 </div>
-                <span class="reg-text">+{{ event().capacity.registered }} registered</span>
+                <span class="reg-text">{{ userEvent().confirmedCount }} registered</span>
                 <div class="divider"></div>
-                <span class="spots-text">{{ event().capacity.spotsLeft }} spots left</span>
+                <span class="spots-text"
+                    >{{ userEvent().capacitySettings.maxCapacity - userEvent().confirmedCount }} spots left</span
+                >
             </div>
 
             <div class="details-btn">View Details</div>

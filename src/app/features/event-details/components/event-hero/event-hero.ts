@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { IEvent } from '../../../../shared/models/event.interface';
+import { IEvent } from '../../../../core/models/event.model';
 import { CommonModule } from '@angular/common';
 import { ProgressBarModule } from 'primeng/progressbar';
 @Component({
@@ -14,6 +14,6 @@ export class EventHero {
     capacityPercentage = computed(() => {
         const e = this.event();
         if (!e) return 0;
-        return Math.round((e.capacity.registered / e.capacity.max) * 100);
+        return Math.round((e.confirmedCount / e.maxCapacity) * 100);
     });
 }

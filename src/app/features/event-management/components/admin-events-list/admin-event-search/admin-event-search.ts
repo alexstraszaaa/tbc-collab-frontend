@@ -46,9 +46,10 @@ export class AdminEventSearch {
     ];
 
     sortOptions = [
-        { label: 'Sort by Date', value: 'date' },
-        { label: 'Sort by Title', value: 'title' },
-    ];
+        { label: 'Date (Newest)', value: 'date_desc' },
+        { label: 'Date (Oldest)', value: 'date_asc' },
+        { label: 'Title (A-Z)', value: 'title_asc' },
+    ];  
 
     constructor() {
         this.searchSubject

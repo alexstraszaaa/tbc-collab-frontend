@@ -3,7 +3,8 @@
         <div class="filter-group">
             <p-selectButton
                 [options]="filterOptions"
-                [(ngModel)]="filterStatus"
+                [ngModel]="filterStatus()"
+                (ngModelChange)="filterStatus.set($event); onFilterChange()"
                 optionLabel="label"
                 optionValue="value"
                 class="custom-filter-button"
@@ -25,8 +26,11 @@
     </div>
 
     <p-table
-        [value]="filteredParticipants()"
+        [value]="participants()"
         [paginator]="true"
+        [lazy]="true"
+        [totalRecords]="totalRecords()"
+        (onLazyLoad)="loadParticipants($event)"
         [rows]="10"
         class="p-datatable-sm custom-attendee-table"
         [tableStyle]="{ 'min-width': '50rem' }"
@@ -52,16 +56,16 @@
                 <td><p-tableCheckbox [value]="participant" /></td>
                 <td>
                     <div class="participant-info">
-                        <span class="name">{{ participant.name }}</span>
-                        <span class="email">{{ participant.email }}</span>
+                        <span class="name">{{ participant.userName }}</span>
+                        <span class="email">{{ participant.userEmail }}</span>
                     </div>
                 </td>
                 <td>
-                    <span class="dept-text">{{ participant.department }}</span>
+                    <span class="dept-text">{{ participant.department || 'N/A' }}</span>
                 </td>
                 <td>
                     <span class="date-text">{{
-                        participant.registrationDate | date : 'MMM dd, yyyy'
+                        participant.registeredAt | date : 'MMM dd, yyyy'
                     }}</span>
                 </td>
                 <td>
