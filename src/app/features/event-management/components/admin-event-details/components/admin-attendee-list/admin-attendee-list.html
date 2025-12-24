@@ -56,16 +56,16 @@
                 <td><p-tableCheckbox [value]="participant" /></td>
                 <td>
                     <div class="participant-info">
-                        <span class="name">{{ participant.name }}</span>
-                        <span class="email">{{ participant.email }}</span>
+                        <span class="name">{{ participant.userName }}</span>
+                        <span class="email">{{ participant.userEmail }}</span>
                     </div>
                 </td>
                 <td>
-                    <span class="dept-text">{{ participant.department }}</span>
+                    <span class="dept-text">{{ participant.department || 'N/A' }}</span>
                 </td>
                 <td>
                     <span class="date-text">{{
-                        participant.registrationDate | date : 'MMM dd, yyyy'
+                        participant.registeredAt | date : 'MMM dd, yyyy'
                     }}</span>
                 </td>
                 <td>

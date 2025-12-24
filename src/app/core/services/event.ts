@@ -42,12 +42,8 @@ export class Event {
 
     public getTrendingEvents(): Observable<IEvent[]> {
         this.loading.set(true);
-
         return this.http.get<IEvent[]>(`${this.baseUrl}/trending`).pipe(
-            catchError((err) => {
-                console.error('Error fetching trending events:', err);
-                return of([]);
-            }),
+            map((events) => events.map((e, i) => this.sanitizeEvent(e, i))),
             finalize(() => this.loading.set(false))
         );
     }
@@ -110,10 +106,10 @@ export class Event {
             .pipe(finalize(() => this.loading.set(false)));
     }
 
-    private sanitizeEvent(e: any): IEvent {
+    private sanitizeEvent(e: any, index: number = 0): IEvent {
         return {
             ...e,
-            id: e.id || e.eventId,
+            id: e.id || e.eventId || `event-fallback-${e.title}-${index}`,
             startDateTime:
                 e.startDateTime?.length > 19 ? e.startDateTime.substring(0, 19) : e.startDateTime,
         };
@@ -131,5 +127,13 @@ export class Event {
         return this.http
             .put<IEvent>(`${this.baseUrl}/${id}`, event)
             .pipe(finalize(() => this.loading.set(false)));
+    }
+
+    public getMyEvents(): Observable<IEvent[]> {
+        this.loading.set(true);
+        return this.http.get<IEvent[]>(`${this.baseUrl}/me`).pipe(
+            map((events) => events.map((e, i) => this.sanitizeEvent(e, i))),
+            finalize(() => this.loading.set(false))
+        );
     }
 }

@@ -40,6 +40,7 @@ export class Header {
 
     public logout() {
         this.authService.logout();
+        
     }
 
     public toggleMenu() {

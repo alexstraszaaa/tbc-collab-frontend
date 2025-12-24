@@ -14,12 +14,11 @@ export class EventItem {
     public eventUser = input.required<IEvent>();
 
     ngOnInit() {
-        console.log(this.eventUser().startDateTime);
+        console.log(this.eventUser());
     }
 
     navigateToDetails() {
-        console.log(this.eventUser())
+        console.log(this.eventUser());
         this.router.navigate(['/events', this.eventUser().id]);
     }
-
 }

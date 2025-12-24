@@ -21,7 +21,6 @@ import { tap } from 'rxjs';
 export class EventsList implements OnInit {
     private eventService = inject(Event);
     private route = inject(ActivatedRoute);
-    // private allEvents = signal<IEvent[]>(MOCK_EVENTS);
     private router = inject(Router);
     private destroyRef = inject(DestroyRef);
 

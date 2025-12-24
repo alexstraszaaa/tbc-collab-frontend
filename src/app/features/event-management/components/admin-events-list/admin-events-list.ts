@@ -76,8 +76,14 @@ export class AdminEventsList implements OnInit {
     }
 
     public getCapacityValue(event: IEvent): number {
-        if (!event.maxCapacity) return 0;
-        return Math.round((event.confirmedCount / event.maxCapacity) * 100);
+        const max = event.maxCapacity;
+        const confirmed = event.confirmedCount;
+
+        if (!max || max === 0) return 0;
+
+        const percentage = Math.round((confirmed / max) * 100);
+
+        return percentage > 100 ? 100 : percentage;
     }
 
     public deleteEvent(id: number) {

@@ -4,12 +4,14 @@ import { environment } from '../../../environments/environment';
 import { AuthResponse, LoginRequest, RegisterRequest } from '../models/auth.model';
 import { catchError, EMPTY, Observable, tap } from 'rxjs';
 import { IUser } from '../models/user.model';
+import { Router } from '@angular/router';
 
 @Injectable({
     providedIn: 'root',
 })
 export class Auth {
     private http = inject(HttpClient);
+    private router = inject(Router);
     private readonly baseUrl = `${environment.apiUrl}/auth`;
 
     private _currentUser = signal<IUser | null>(null);
@@ -55,7 +57,10 @@ export class Auth {
 
     public logout() {
         localStorage.removeItem('token');
+
         this._currentUser.set(null);
         this.isAuthenticated.set(false);
+
+        this.router.navigate(['/login']);
     }
 }

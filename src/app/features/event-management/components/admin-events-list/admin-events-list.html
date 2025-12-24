@@ -1,6 +1,6 @@
 <div class="admin-list-wrapper">
     <app-admin-event-search (searchChange)="onSearchChanged($event)" />
-    
+
     <div class="action-bar" role="toolbar" aria-label="Table actions">
         <div class="right-actions">
             <span class="count-text" aria-live="polite">Total Events: {{ totalItems() }}</span>
@@ -47,7 +47,9 @@
                         <p-tableHeaderCheckbox ariaLabel="Select all events" />
                     </th>
                     <th pSortableColumn="title">Event Details <p-sortIcon field="title" /></th>
-                    <th pSortableColumn="startDateTime">Date & Time <p-sortIcon field="startDateTime" /></th>
+                    <th pSortableColumn="startDateTime">
+                        Date & Time <p-sortIcon field="startDateTime" />
+                    </th>
                     <th>Location</th>
                     <th>Category</th>
                     <th>Registrations</th>
@@ -90,12 +92,9 @@
                     <td>
                         <div class="reg-cell">
                             <span>
-                                {{ event.confirmedCount }} / {{ event.maxCapacity }}
+                                {{ event.confirmedCount ?? 0 }} / {{ event.maxCapacity ?? 0 }}
                             </span>
-                            <p-progressBar
-                                [value]="getCapacityValue(event)"
-                                [showValue]="false"
-                            />
+                            <p-progressBar [value]="getCapacityValue(event)" [showValue]="false" />
                         </div>
                     </td>
                     <td>
@@ -105,8 +104,10 @@
                         </div>
                     </td>
                     <td>
-                        <p-tag [value]="event.isFull ? 'Full' : 'Upcoming'" 
-                               [severity]="event.isFull ? 'danger' : 'contrast'" />
+                        <p-tag
+                            [value]="event.isFull ? 'Full' : 'Upcoming'"
+                            [severity]="event.isFull ? 'danger' : 'contrast'"
+                        />
                     </td>
                     <td>
                         <div class="action-btns">

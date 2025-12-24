@@ -1,8 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DatePickerModule } from 'primeng/datepicker';
 import { SharedModule } from 'primeng/api';
+import { Event } from '../../../../core/services/event';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface CalendarEvent {
     date: string;
@@ -17,21 +19,44 @@ interface CalendarEvent {
     templateUrl: './calendar.html',
     styleUrl: './calendar.scss',
 })
-export class EventCalendar {
-    date = signal<Date>(new Date());
+export class EventCalendar implements OnInit {
+    private eventService = inject(Event);
+    private destroyRef = inject(DestroyRef);
 
-    events = signal<CalendarEvent[]>([
-        { date: '2025-12-20', title: 'Team Picnic', type: 'registered' },
-        { date: '2025-12-22', title: 'Tech Talk', type: 'waitlisted' },
-        { date: '2025-12-25', title: 'Office Party', type: 'registered' },
-    ]);
+    public date = signal<Date>(new Date());
+    private rawEvents = signal<any[]>([]);
 
-    getEventsForDay(day: any): CalendarEvent[] {
-        const dateStr = new Date(day.year, day.month, day.day).toDateString();
-        return this.events().filter((e) => new Date(e.date).toDateString() === dateStr);
+    public eventsMap = computed(() => {
+        const map = new Map<string, any[]>();
+
+        this.rawEvents().forEach((event) => {
+            const d = new Date(event.startDateTime);
+            if (isNaN(d.getTime())) return;
+            const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+
+            const existing = map.get(key) || [];
+            map.set(key, [...existing, { ...event, id: event.id || event.eventId }]);
+        });
+
+        return map;
+    });
+
+    ngOnInit(): void {
+        this.eventService
+            .getMyEvents()
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((data) => {
+                this.rawEvents.set(data);
+            });
     }
 
-    isToday(date: any): boolean {
+    public getEventsForDay(day: any): any[] {
+        if (!day) return [];
+        const key = `${day.year}-${day.month}-${day.day}`;
+        return this.eventsMap().get(key) || [];
+    }
+
+    public isToday(date: any): boolean {
         const today = new Date();
         return (
             date.day === today.getDate() &&

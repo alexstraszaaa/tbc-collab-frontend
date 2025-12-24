@@ -13,7 +13,9 @@
         <div class="tags-row">
             <span class="badge secondary">{{ event().category }}</span>
             <span class="badge primary">Featured Event</span>
-            <span class="badge outline">{{ event().maxCapacity - event().confirmedCount }} Spots Available</span>
+            <span class="badge outline"
+                >{{ event().maxCapacity - event().confirmedCount }} Spots Available</span
+            >
         </div>
 
         <h1 class="main-title">{{ event().title }}</h1>
@@ -23,8 +25,11 @@
             <div class="stat-item">
                 <i class="pi pi-calendar"></i>
                 <div class="text">
-                    <span class="val">{{ event().startDateTime | date : 'fullDate' }}</span>
-                    <span class="sub">{{ event().startDateTime }} - {{ event().endDateTime }}</span>
+                    <span class="val">{{ event().startDateTime | date : 'mediumDate' }}</span>
+                    <span class="sub"
+                        >{{ event().startDateTime | date : 'shortDate' }} -
+                        {{ event().endDateTime | date : 'shortDate' }}</span
+                    >
                 </div>
             </div>
 
@@ -44,10 +49,11 @@
                 <i class="pi pi-users"></i>
                 <div class="text">
                     <span class="val"
-                        >{{ event().confirmedCount }} /
-                        {{ event().maxCapacity }} Registered</span
+                        >{{ event().confirmedCount }} / {{ event().maxCapacity }} Registered</span
                     >
-                    <span class="sub">{{ event().maxCapacity - event().confirmedCount }} spots remaining</span>
+                    <span class="sub"
+                        >{{ event().maxCapacity - event().confirmedCount }} spots remaining</span
+                    >
                 </div>
             </div>
         </div>

@@ -19,6 +19,7 @@ export interface IEvent {
     category: number;
     activities: IActivity[];
     speakers: ISpeaker[];
+    myRegistrationStatus?: string;
 }
 
 export interface IEventQueryParams {

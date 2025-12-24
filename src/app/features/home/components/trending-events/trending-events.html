@@ -5,7 +5,7 @@
     </div>
 
     <div class="trending-grid" role="list" aria-label="List of trending events">
-        @for (item of trendingEvents(); track item.eventId) {
+        @for (item of trendingEvents(); track item.id) {
         <div role="listitem">
             <app-trending-event-item [event]="item" />
         </div>
