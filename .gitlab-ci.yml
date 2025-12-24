@@ -40,9 +40,6 @@ e2e_test:
     - dev
 
 
---------------------
-Build & Push Docker
---------------------
 docker_build_push:
   stage: docker_build_push
   tags:
