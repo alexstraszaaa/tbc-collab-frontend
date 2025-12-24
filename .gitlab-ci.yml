@@ -17,8 +17,6 @@ docker_build:
     - tbc-collab
 
   before_script:
-    - echo "$DOCKER_PASSWORD" >> file.txt
-    - cat file.txt
 
     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
   script:
