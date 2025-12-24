@@ -19,7 +19,6 @@ docker_build:
   before_script:
     - echo "$DOCKER_PASSWORD" >> file.txt
     - cat file.txt
-    - echo "$DOCKER_PASSWORD" | docker login -u jaffarra --password-stdin
 
     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
   script:
@@ -32,7 +31,6 @@ docker_push:
   tags:
     - tbc-collab
   before_script:
-    - echo "$DOCKER_PASSWORD" | docker login -u jaffarra --password-stdin
   script:
     - docker push jaffarra/angular-frontend:latest
   only:
