@@ -44,11 +44,11 @@ export class AdminEventsList implements OnInit {
     public currentFilters = signal<IEventSearchParams>({});
 
 
-    constructor() {
-        effect(() => {
-            console.log(this.events());
-        });
-    }
+    // constructor() {
+    //     effect(() => {
+    //         console.log(this.events());
+    //     });
+    // }
 
     ngOnInit(): void {
         this.loadEvents(this.currentPage(), this.pageSize());
