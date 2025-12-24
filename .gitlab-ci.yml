@@ -25,6 +25,8 @@ e2e_test:
         curl -s http://localhost:4201 && break
         sleep 3
       done
+      
+    - sleep 10
 
   script:
     - cd mvn_tests
