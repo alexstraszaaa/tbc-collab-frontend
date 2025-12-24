@@ -15,6 +15,7 @@ e2e_test:
     - tbc-collab
 
 
+
   before_script:
     - git clone https://gitlab.com/sabajaparidze01/mvn_tests.git
 
