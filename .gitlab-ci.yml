@@ -18,7 +18,7 @@ e2e_test:
   before_script:
     - git clone https://gitlab.com/sabajaparidze01/mvn_tests.git
 
-    - docker run -d --name angular-e2e -p 4201:80 jaffarra/angular-frontend:latest
+    - docker run -d --name angular-e2e -p 4200:80 jaffarra/angular-frontend:latest
 
     - |
       for i in {1..20}; do
@@ -28,7 +28,7 @@ e2e_test:
 
   script:
     - cd mvn_tests
-    - mvn test -DsuiteXmlFile=testng.xml
+    - mvn test -DsuiteXmlFile=testing.xml
 
   after_script:
     - docker rm -f angular-e2e || true
@@ -40,20 +40,20 @@ e2e_test:
 # --------------------
 # Build & Push Docker
 # --------------------
-docker_build_push:
-  stage: docker_build_push
-  tags:
-    - tbc-collab
+# docker_build_push:
+#   stage: docker_build_push
+#   tags:
+#     - tbc-collab
 
-  before_script:
+#   before_script:
 
-    # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
-  script:
-    - docker build -t jaffarra/angular-frontend:latest .
-    - docker push jaffarra/angular-frontend:latest
+#     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
+#   script:
+#     - docker build -t jaffarra/angular-frontend:latest .
+#     - docker push jaffarra/angular-frontend:latest
 
-  only:
-    - dev
+#   only:
+#     - dev
 
 
 # --------------------
