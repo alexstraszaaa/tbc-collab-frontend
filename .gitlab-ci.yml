@@ -40,23 +40,23 @@ e2e_test:
     - dev
 
 
-# --------------------
-# Build & Push Docker
-# --------------------
-# docker_build_push:
-#   stage: docker_build_push
-#   tags:
-#     - tbc-collab
+--------------------
+Build & Push Docker
+--------------------
+docker_build_push:
+  stage: docker_build_push
+  tags:
+    - tbc-collab
 
-#   before_script:
+  before_script:
 
-#     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
-#   script:
-#     - docker build -t jaffarra/angular-frontend:latest .
-#     - docker push jaffarra/angular-frontend:latest
+    # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
+  script:
+    - docker build -t jaffarra/angular-frontend:latest .
+    - docker push jaffarra/angular-frontend:latest
 
-#   only:
-#     - dev
+  only:
+    - dev
 
 
 # --------------------
