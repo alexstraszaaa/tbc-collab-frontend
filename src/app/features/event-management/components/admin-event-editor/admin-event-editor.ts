@@ -49,6 +49,26 @@ export class AdminEventEditor implements OnInit {
     public imagePreview = signal<string | null>(null);
     public isLoading = this.eventService.loading;
 
+    private categoryMap: Record<string, number> = {
+        Workshop: 1,
+        'Team Building': 2,
+        Social: 3,
+        Sports: 4,
+    };
+
+    public categories = signal([
+        { label: 'Workshop', value: 'Workshop' },
+        { label: 'Team Building', value: 'Team Building' },
+        { label: 'Social', value: 'Social' },
+        { label: 'Sports', value: 'Sports' },
+    ]);
+
+    public locationTypes = signal([
+        { label: 'In-Person', value: 'In-Person' },
+        { label: 'Virtual', value: 'Virtual' },
+        { label: 'Hybrid', value: 'Hybrid' },
+    ]);
+
     ngOnInit(): void {
         const id = this.route.snapshot.paramMap.get('id');
         if (id) {
@@ -59,9 +79,18 @@ export class AdminEventEditor implements OnInit {
     }
 
     private setActivities(activities: any[]) {
-        const activityFormGroups = activities.map((act) => this.fb.group(act));
-        const activityFormArray = this.fb.array(activityFormGroups);
-        this.eventForm.setControl('activities', activityFormArray);
+        this.activities.clear();
+        activities.forEach((act) => {
+            this.activities.push(
+                this.fb.group({
+                    title: [act.title, Validators.required],
+                    location: [act.location],
+                    startTime: [new Date(act.startTime), Validators.required],
+                    durationMinutes: [act.durationMinutes],
+                    description: [act.description],
+                })
+            );
+        });
     }
 
     private setSpeakers(sps: any[]) {
@@ -87,23 +116,27 @@ export class AdminEventEditor implements OnInit {
         endTime: [null, [Validators.required]],
         registrationDeadlineDate: [null],
         registrationDeadlineTime: [null],
+
         locationType: ['In-Person'],
         venueName: [''],
         address: [''],
         city: [''],
         roomNumber: [''],
-        locationNotes: [''],
-        notifRegister: [false],
-        notif24h: [false],
-        notif1h: [false],
-        notifWaitlist: [false],
-        notifUpdates: [false],
         floor: [''],
+        locationNotes: [''],
+
+        notifRegister: [true],
+        notif24h: [true],
+        notif1h: [true],
+        notifWaitlist: [true],
+        notifUpdates: [true],
+
         maxCapacity: [null, [Validators.required, Validators.min(1)]],
         minParticipants: [null],
         enableWaitlist: [false],
         maxWaitlistSize: [null],
         autoApprove: [true],
+
         activities: this.fb.array([]),
         speakers: this.fb.array([]),
     });
@@ -143,19 +176,6 @@ export class AdminEventEditor implements OnInit {
             .subscribe();
     }
 
-    public categories = signal([
-        { label: 'Workshop', value: 'Workshop' },
-        { label: 'Team Building', value: 'Team Building' },
-        { label: 'Social', value: 'Social' },
-        { label: 'Sports', value: 'Sports' },
-    ]);
-
-    public locationTypes = signal([
-        { label: 'In-Person', value: 'In-Person' },
-        { label: 'Virtual', value: 'Virtual' },
-        { label: 'Hybrid', value: 'Hybrid' },
-    ]);
-
     get activities() {
         return this.eventForm.get('activities') as FormArray;
     }
@@ -168,6 +188,7 @@ export class AdminEventEditor implements OnInit {
         this.activities.push(
             this.fb.group({
                 title: ['', Validators.required],
+                location: [''],
                 startTime: [null, Validators.required],
                 durationMinutes: [30, Validators.min(1)],
                 description: [''],
@@ -204,31 +225,53 @@ export class AdminEventEditor implements OnInit {
 
     private preparePayload(): any {
         const raw = this.eventForm.getRawValue();
+
+        const eventStart = this.combineDateAndTime(raw.startDate, raw.startTime);
+        const eventEnd = this.combineDateAndTime(raw.endDate, raw.endTime);
+
+        const activitiesPayload = raw.activities.map((act: any) => {
+            const correctActivityTime = this.combineDateAndTime(raw.startDate, act.startTime);
+
+            return {
+                title: act.title,
+                description: act.description,
+                location: act.location,
+                durationMinutes: act.durationMinutes,
+                startTime: correctActivityTime,
+            };
+        });
+
         return {
             title: raw.title,
             description: raw.description,
-            startDateTime: this.combineDateAndTime(raw.startDate, raw.startTime),
-            endDateTime: this.combineDateAndTime(raw.endDate, raw.endTime),
-            category: raw.category,
+            startDateTime: eventStart,
+            endDateTime: eventEnd,
+            category: this.categoryMap[raw.category] ?? 1,
+            imageUrl: this.imagePreview(),
             location: {
                 venueName: raw.venueName,
                 address: raw.address,
                 city: raw.city,
                 room: raw.roomNumber,
                 floor: raw.floor,
-                type: raw.locationType === 'In-Person' ? 0 : 1,
+                type: raw.locationType === 'Virtual' ? 1 : 0,
             },
             capacitySettings: {
                 maxCapacity: raw.maxCapacity,
-                minCapacity: raw.minParticipants,
+                minCapacity: raw.minParticipants || 0,
                 isWaitlistEnabled: raw.enableWaitlist,
-                waitlistCapacity: raw.maxWaitlistSize,
+                waitlistCapacity: raw.maxWaitlistSize || 0,
                 isAutoApproveEnabled: raw.autoApprove,
             },
-            maxCapacity: raw.maxCapacity,
-            activities: raw.activities,
+            notificationSettings: {
+                isRegistrationConfirmation: raw.notifRegister,
+                is24HourReminder: raw.notif24h,
+                is1HourReminder: raw.notif1h,
+                isWaitListUpdateNotified: raw.notifWaitlist,
+                isEventUpdateNotified: raw.notifUpdates,
+            },
+            activities: activitiesPayload,
             speakers: raw.speakers,
-            imageUrl: this.imagePreview(),
         };
     }
 
@@ -236,29 +279,39 @@ export class AdminEventEditor implements OnInit {
         window.history.back();
     }
 
-    private combineDateAndTime(date: Date, time: Date): string {
-        if (!date || !time) return '';
-        const d = new Date(date);
-        d.setHours(time.getHours(), time.getMinutes(), 0, 0);
+    private combineDateAndTime(dateSource: Date | string, timeSource: Date | string): string {
+        if (!dateSource || !timeSource) return new Date().toISOString();
+
+        const d = new Date(dateSource);
+        const t = new Date(timeSource);
+
+        d.setHours(t.getHours(), t.getMinutes(), 0, 0);
+
         return d.toISOString();
     }
 
     public onPublish(): void {
-        if (this.eventForm.valid) {
-            const formValue = this.eventForm.getRawValue();
-            const payload = {
-                ...formValue,
-                status: 'Published',
-                activities: formValue.activities.map((act: any) => ({
-                    ...act,
-                    startTime:
-                        act.startTime instanceof Date ? act.startTime.toISOString() : act.startTime,
-                })),
-            };
-            console.log('Publishing Payload:', payload);
-        } else {
+        if (this.eventForm.invalid) {
             this.eventForm.markAllAsTouched();
+            return;
         }
+
+        const payload = this.preparePayload();
+
+        console.log('Sending Payload:', payload);
+
+        const request$ = this.isEditMode()
+            ? this.eventService.updateEvent(this.eventId()!, payload)
+            : this.eventService.createEvent(payload);
+
+        request$
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap(() => this.router.navigate(['/event-management/list']))
+            )
+            .subscribe({
+                error: (err) => console.error('Failed to save event', err),
+            });
     }
 
     public onImageSelect(event: any): void {
@@ -291,7 +344,7 @@ export class AdminEventEditor implements OnInit {
         if (file) {
             const reader = new FileReader();
             reader.onload = (e: any) => {
-                this.speakers.at(index).get('image')?.setValue(e.target.result);
+                this.speakers.at(index).patchValue({ imageUrl: e.target.result });
             };
             reader.readAsDataURL(file);
         }

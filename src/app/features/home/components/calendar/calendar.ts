@@ -5,12 +5,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { SharedModule } from 'primeng/api';
 import { Event } from '../../../../core/services/event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-
-interface CalendarEvent {
-    date: string;
-    title: string;
-    type: 'registered' | 'waitlisted';
-}
+import { PrimeNGDateMeta } from '../../../../shared/models/primecalendar.model';
 
 @Component({
     selector: 'app-calendar',
@@ -50,13 +45,13 @@ export class EventCalendar implements OnInit {
             });
     }
 
-    public getEventsForDay(day: any): any[] {
+    public getEventsForDay(day: PrimeNGDateMeta): any[] {
         if (!day) return [];
         const key = `${day.year}-${day.month}-${day.day}`;
         return this.eventsMap().get(key) || [];
     }
 
-    public isToday(date: any): boolean {
+    public isToday(date: PrimeNGDateMeta): boolean {
         const today = new Date();
         return (
             date.day === today.getDate() &&
