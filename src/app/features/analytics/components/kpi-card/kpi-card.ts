@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, input } from '@angular/core';
 
 @Component({
     selector: 'app-kpi-card',

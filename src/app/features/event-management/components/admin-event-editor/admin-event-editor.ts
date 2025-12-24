@@ -61,12 +61,7 @@ export class AdminEventEditor implements OnInit {
         Sports: 4,
     };
 
-    public categories = signal([
-        { label: 'Workshop', value: 'Workshop' },
-        { label: 'Team Building', value: 'Team Building' },
-        { label: 'Social', value: 'Social' },
-        { label: 'Sports', value: 'Sports' },
-    ]);
+    public categories = signal<{ label: string; value: number }[]>([]);
 
     public locationTypes = signal([
         { label: 'In-Person', value: 'In-Person' },
@@ -75,6 +70,17 @@ export class AdminEventEditor implements OnInit {
     ]);
 
     ngOnInit(): void {
+        this.eventService
+            .getCategories()
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap((cats) => {
+                    const mappedCats = cats.map((c) => ({ label: c.name, value: c.id }));
+                    this.categories.set(mappedCats);
+                })
+            )
+            .subscribe();
+
         const id = this.route.snapshot.paramMap.get('id');
         if (id) {
             this.isEditMode.set(true);
@@ -160,7 +166,7 @@ export class AdminEventEditor implements OnInit {
                     this.eventForm.patchValue({
                         title: event.title,
                         description: event.description,
-                        category: event.categoryName,
+                        category: event.categoryId,
                         locationType: event.location?.type === 0 ? 'In-Person' : 'Virtual',
                         venueName: event.location?.venueName,
                         address: event.location?.address,
@@ -253,7 +259,7 @@ export class AdminEventEditor implements OnInit {
             description: raw.description,
             startDateTime: eventStart,
             endDateTime: eventEnd,
-            category: this.categoryMap[raw.category] ?? 1,
+            category: raw.category,
             imageUrl: this.imagePreview(),
             location: {
                 venueName: raw.venueName,

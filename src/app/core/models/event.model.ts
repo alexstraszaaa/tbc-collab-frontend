@@ -21,6 +21,7 @@ export interface IEvent {
     activities: IActivity[];
     speakers: ISpeaker[];
     myRegistrationStatus?: string;
+    categoryId: string;
 }
 
 export interface IEventQueryParams {
