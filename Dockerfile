@@ -8,7 +8,6 @@ RUN npm ci
 COPY . .
 RUN npm run build --prod
 
-
 FROM nginx:alpine
 
 RUN rm /etc/nginx/conf.d/default.conf
