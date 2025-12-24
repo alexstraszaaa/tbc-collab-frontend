@@ -11,6 +11,7 @@ import { TopDepartments } from './components/top-departments/top-departments';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
 import { AnalyticsBackend } from '../../core/services/analytics';
+import { IAnalyticsSummary, IRegistrationTimeline } from '../../core/models/analytics.model';
 
 @Component({
     selector: 'app-analytics',
@@ -38,6 +39,9 @@ export class Analytics implements OnInit {
         { label: 'Cancellation Rate', value: '0%', icon: 'pi pi-user-minus', trend: 0 },
     ]);
 
+    public timelineData = signal<IRegistrationTimeline[]>([]);
+    public distributionData = signal<any[]>([]);
+
     ngOnInit(): void {
         this.loadDashboardData();
     }
@@ -52,29 +56,59 @@ export class Analytics implements OnInit {
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
                 tap((data) => {
-                    this.kpis.set([
-                        {
-                            label: 'Total Registrations',
-                            value: data.totalRegistrations.toString(),
-                            icon: 'pi pi-users',
-                            trend: 12.5,
-                        },
-                        {
-                            label: 'Active Participants',
-                            value: data.totalUniqueParticipants.toString(),
-                            icon: 'pi pi-user',
-                            trend: 8.2,
-                        },
-                        {
-                            label: 'Cancellation Rate',
-                            value: `${data.cancellationRate}%`,
-                            icon: 'pi pi-user-minus',
-                            trend: data.cancellationRate > 5 ? -1.4 : 0.5,
-                        },
-                    ]);
+                    this.updateKpis(data);
+
+                    const trend = this.mapActivityToTimeline(data.recentActivity || []);
+                    this.timelineData.set(trend);
+
+                    this.distributionData.set(data.registrationsByEventType || []);
                 })
             )
             .subscribe();
+    }
+
+    private mapActivityToTimeline(activities: any[]): IRegistrationTimeline[] {
+        const registrationsByDate = activities
+            .filter((act) => act.activityType === 'Registration')
+            .reduce((acc: Record<string, number>, curr) => {
+                const date = curr.timestamp.split('T')[0];
+                acc[date] = (acc[date] || 0) + 1;
+                return acc;
+            }, {});
+
+        const sortedDates = Object.keys(registrationsByDate).sort();
+
+        let cumulative = 0;
+        return sortedDates.map((date) => {
+            cumulative += registrationsByDate[date];
+            return {
+                date: date,
+                cumulativeRegistrations: cumulative,
+            };
+        });
+    }
+
+    private updateKpis(data: IAnalyticsSummary) {
+        this.kpis.set([
+            {
+                label: 'Total Registrations',
+                value: data.totalRegistrations.toString(),
+                icon: 'pi pi-ticket',
+                trend: 12.5,
+            },
+            {
+                label: 'Active Participants',
+                value: data.totalUniqueParticipants.toString(),
+                icon: 'pi pi-users',
+                trend: 8.2,
+            },
+            {
+                label: 'Utilization',
+                value: `${Math.round(data.averageCapacityUtilization * 100)}%`,
+                icon: 'pi pi-chart-bar',
+                trend: 2.4,
+            },
+        ]);
     }
 
     public readonly dateRanges = signal([

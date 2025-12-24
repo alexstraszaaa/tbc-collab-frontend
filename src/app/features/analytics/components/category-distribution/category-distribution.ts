@@ -1,6 +1,7 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
+import { IRegistrationByEventType } from '../../../../core/models/analytics.model';
 @Component({
     selector: 'app-category-distribution',
     imports: [CommonModule, ChartModule],
@@ -8,6 +9,7 @@ import { ChartModule } from 'primeng/chart';
     styleUrl: './category-distribution.scss',
 })
 export class CategoryDistribution {
+    data = input.required<IRegistrationByEventType[]>();
     protected readonly chartOptions = signal({
         maintainAspectRatio: false,
         aspectRatio: 1,
@@ -36,18 +38,13 @@ export class CategoryDistribution {
     });
 
     protected readonly chartData = computed(() => {
+        const backendData = this.data();
+
         return {
-            labels: [
-                'Team Building',
-                'Workshops',
-                'Sports',
-                'Happy Friday',
-                'Cultural',
-                'Wellness',
-            ],
+            labels: backendData.map((item) => item.eventType),
             datasets: [
                 {
-                    data: [25, 30, 10, 15, 10, 10],
+                    data: backendData.map((item) => item.count),
                     backgroundColor: [
                         '#171717',
                         '#404040',
@@ -56,15 +53,8 @@ export class CategoryDistribution {
                         '#D4D4D4',
                         '#F5F5F5',
                     ],
-                    hoverBackgroundColor: [
-                        '#000000',
-                        '#262626',
-                        '#525252',
-                        '#858585',
-                        '#BDBDBD',
-                        '#E5E5E5',
-                    ],
-                    borderWidth: 0,
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
                 },
             ],
         };
