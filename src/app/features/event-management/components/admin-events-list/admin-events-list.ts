@@ -9,7 +9,7 @@ import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
 import { RouterLink } from '@angular/router';
 import { Event } from '../../../../core/services/event';
-import { forkJoin, tap } from 'rxjs';
+import { finalize, forkJoin, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ImageBackend } from '../../../../shared/services/image';
 @Component({
@@ -31,7 +31,6 @@ export class AdminEventsList implements OnInit {
 
     private eventService = inject(Event);
     private destroyRef = inject(DestroyRef);
-    private imageService = inject(ImageBackend);
 
     public events = signal<IEvent[]>([]);
     public totalItems = signal(0);
@@ -44,7 +43,6 @@ export class AdminEventsList implements OnInit {
     public currentSearchParams = signal<IEventSearchParams>({});
     public currentFilters = signal<IEventSearchParams>({});
 
-    public isImageUploading = signal(false);
 
     constructor() {
         effect(() => {
@@ -160,31 +158,4 @@ export class AdminEventsList implements OnInit {
             .subscribe();
     }
 
-    public onImageSelect(event: any): void {
-        const file = event.files[0];
-        if (!file) return;
-
-        this.isImageUploading.set(true);
-
-        this.imageService.uploadImage(file).subscribe({
-            next: (response: any) => {
-                // Adjust 'response.url' based on your actual API response structure
-                // If the API returns just the string directly, use 'response'
-                const imageUrl = response.url || response;
-
-                // 1. Update the Form Control (so it gets sent in the final payload)
-                this.eventForm.patchValue({ imageUrl: imageUrl });
-
-                // 2. Update the Preview Signal (so the user sees the image)
-                this.imagePreview.set(imageUrl);
-
-                this.isImageUploading.set(false);
-            },
-            error: (err: HttpErrorResponse) => {
-                console.error('Image upload failed', err);
-                this.isImageUploading.set(false);
-                // Optional: Add a toast message here
-            },
-        });
-    }
 }

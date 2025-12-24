@@ -143,24 +143,27 @@
                         @for (speaker of speakers.controls; track $index) {
                         <div [formGroupName]="$index" class="speaker-card">
                             <div class="speaker-grid">
-                                <div class="speaker-image-upload">
-                                    @if (speaker.get('imageUrl')?.value) {
-                                    <img
-                                        [src]="speaker.get('imageUrl')?.value"
-                                        class="speaker-thumb"
-                                    />
-                                    } @else {
-                                    <p-fileUpload
-                                        mode="basic"
-                                        chooseIcon="pi pi-plus"
-                                        accept="image/*"
-                                        maxFileSize="1000000"
-                                        (onSelect)="onSpeakerImageSelect($event, $index)"
-                                        [auto]="true"
-                                        class="p-button-rounded p-button-secondary speaker-upload-btn"
-                                        chooseLabel=" "
-                                    ></p-fileUpload>
-                                    }
+                                <div class="field">
+                                    <label>Avatar</label>
+                                    <div class="flex gap-2 align-items-center">
+                                        @if (speaker.get('imageUrl')?.value) {
+                                        <img
+                                            [src]="speaker.get('imageUrl')?.value"
+                                            class="w-3rem h-3rem border-circle border-1 surface-border"
+                                            style="object-fit: cover"
+                                        />
+                                        }
+
+                                        <p-fileupload
+                                            mode="basic"
+                                            chooseIcon="pi pi-upload"
+                                            accept="image/*"
+                                            [auto]="true"
+                                            [disabled]="isImageUploading()"
+                                            class="p-button-sm"
+                                            (onSelect)="onSpeakerImageSelect($event, $index)"
+                                        ></p-fileupload>
+                                    </div>
                                 </div>
                                 <div class="speaker-info">
                                     <p-fluid>
@@ -427,18 +430,26 @@
                 </div>
             </section>
 
-            <section class="form-section">
-                <h2 class="section-title">Event Image (Optional)</h2>
-                <p-fileUpload
-                    mode="basic"
-                    chooseLabel="Upload Image"
-                    name="eventImg"
-                    accept="image/*"
-                    maxFileSize="2000000"
-                    (onSelect)="onImageSelect($event)"
-                    styleClass="p-button-outlined p-button-secondary w-full"
-                ></p-fileUpload>
-            </section>
+            <div class="field">
+                <label>Event Image</label>
+                <div class="image-upload-wrapper">
+                    <p-fileupload
+                        mode="basic"
+                        chooseLabel="Choose Cover Image"
+                        accept="image/*"
+                        [auto]="true"
+                        [disabled]="isImageUploading()"
+                        (onSelect)="onImageSelect($event)"
+                    ></p-fileupload>
+
+                    @if (isImageUploading()) {
+                    <div class="upload-spinner">
+                        <i class="pi pi-spin pi-spinner" style="font-size: 1.5rem"></i>
+                    </div>
+                    }
+                </div>
+
+            </div>
         </form>
 
         <aside class="preview-sidebar">
@@ -490,6 +501,7 @@
                         class="p-button-contrast w-full"
                         (click)="onPublish()"
                         [loading]="isLoading()"
+                        [disabled]="isImageUploading()"
                     ></button>
                     <button
                         pButton

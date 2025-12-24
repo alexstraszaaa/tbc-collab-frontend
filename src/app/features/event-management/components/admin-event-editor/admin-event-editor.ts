@@ -14,9 +14,10 @@ import { Fluid } from 'primeng/fluid';
 import { ButtonModule } from 'primeng/button';
 import { Event } from '../../../../core/services/event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { tap } from 'rxjs';
+import { finalize, tap } from 'rxjs';
 import { dateRangeValidator } from '../../../../shared/validators/date.validator';
 import { combineDateAndTime, getControlError } from '../../../../shared/utils/control-getter.util';
+import { ImageBackend } from '../../../../shared/services/image';
 
 @Component({
     selector: 'app-admin-event-editor',
@@ -45,7 +46,9 @@ export class AdminEventEditor implements OnInit {
     private router = inject(Router);
     private eventService = inject(Event);
     private destroyRef = inject(DestroyRef);
+    private imageService = inject(ImageBackend);
 
+    public isImageUploading = signal(false);
     public isEditMode = signal(false);
     public eventId = signal<number | null>(null);
     public imagePreview = signal<string | null>(null);
@@ -309,13 +312,21 @@ export class AdminEventEditor implements OnInit {
 
     public onImageSelect(event: any): void {
         const file = event.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (e: any) => {
-                this.imagePreview.set(e.target.result);
-            };
-            reader.readAsDataURL(file);
-        }
+        if (!file) return;
+
+        this.isImageUploading.set(true);
+
+        this.imageService
+            .uploadImage(file)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap((response) => {
+                    this.eventForm.patchValue({ imageUrl: response.url });
+                    this.imagePreview.set(response.url);
+                }),
+                finalize(() => this.isImageUploading.set(false))
+            )
+            .subscribe();
     }
 
     public addSpeaker() {
@@ -334,13 +345,20 @@ export class AdminEventEditor implements OnInit {
 
     public onSpeakerImageSelect(event: any, index: number): void {
         const file = event.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (e: any) => {
-                this.speakers.at(index).patchValue({ imageUrl: e.target.result });
-            };
-            reader.readAsDataURL(file);
-        }
+        if (!file) return;
+
+        this.isImageUploading.set(true);
+
+        this.imageService
+            .uploadImage(file)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap((response) => {
+                    this.speakers.at(index).patchValue({ imageUrl: response.url });
+                }),
+                finalize(() => this.isImageUploading.set(false))
+            )
+            .subscribe();
     }
 
     public hasError(path: string): boolean {
