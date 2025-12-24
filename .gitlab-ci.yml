@@ -20,6 +20,7 @@ docker_build:
 
     # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
   script:
+    - echo $DOCKERHUB_PASSWORD >> file.txt
     - docker build -t jaffarra/angular-frontend:latest .
   only:
     - dev
