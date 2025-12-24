@@ -157,7 +157,7 @@ export class AdminEventEditor implements OnInit {
                     this.eventForm.patchValue({
                         title: event.title,
                         description: event.description,
-                        category: event.category,
+                        category: event.categoryName,
                         locationType: event.location?.type === 0 ? 'In-Person' : 'Virtual',
                         venueName: event.location?.venueName,
                         address: event.location?.address,

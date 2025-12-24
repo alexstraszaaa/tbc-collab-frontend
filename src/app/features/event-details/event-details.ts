@@ -42,17 +42,36 @@ export class EventDetails implements OnInit {
     public isLoading = this.eventService.loading;
 
     ngOnInit(): void {
-        this.route.paramMap.pipe(
-            takeUntilDestroyed(this.destroyRef),
-            switchMap((params) => {
-                const id = Number(params.get('id'));
-                return this.eventService.getEventById(id);
-            }),
+        this.route.paramMap
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                switchMap((params) => {
+                    const id = Number(params.get('id'));
+                    return this.eventService.getEventById(id);
+                }),
+                tap((data) => this.event.set(data)),
+                catchError((err) => {
+                    console.log(err);
+                    return EMPTY;
+                })
+            )
+            .subscribe();
+    }
+
+    public onRegistrationUpdate(): void {
+        const currentId = this.event()?.id;
+        if (currentId) {
+            this.fetchEvent(currentId).subscribe();
+        }
+    }
+
+    private fetchEvent(id: number) {
+        return this.eventService.getEventById(id).pipe(
             tap((data) => this.event.set(data)),
             catchError((err) => {
-                console.log(err);
+                console.error(err);
                 return EMPTY;
             })
-        ).subscribe();
+        );
     }
 }

@@ -4,6 +4,7 @@ import { environment } from '../../../environments/environment';
 import { IEvent, IEventQueryParams, IPaginatedResponse } from '../models/event.model';
 import { catchError, finalize, map, Observable, of, tap } from 'rxjs';
 import { IPagedParticipants, IParticipant } from '../../shared/models/participant.model';
+import { ICategory } from '../../shared/models/category.model';
 
 @Injectable({
     providedIn: 'root',
@@ -139,5 +140,9 @@ export class Event {
 
     public clearEvents() {
         this.events.set([]);
+    }
+
+    public getCategories(): Observable<ICategory[]> {
+        return this.http.get<ICategory[]>(`${this.baseUrl}/categories`);
     }
 }

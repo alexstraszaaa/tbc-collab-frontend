@@ -33,9 +33,9 @@
             </div>
             } @else {
             <div class="events-grid">
-                @for (event of events(); track event.eventId) {
+                @for (event of events(); track event.id) { @if (event) {
                 <app-event-item [eventUser]="event"></app-event-item>
-                } @empty {
+                } } @empty {
                 <div class="no-results">
                     <i class="pi pi-search"></i>
                     <p>No events found matching your criteria.</p>
