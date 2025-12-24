@@ -3,7 +3,8 @@
         <div class="filter-group">
             <p-selectButton
                 [options]="filterOptions"
-                [(ngModel)]="filterStatus"
+                [ngModel]="filterStatus()"
+                (ngModelChange)="filterStatus.set($event); onFilterChange()"
                 optionLabel="label"
                 optionValue="value"
                 class="custom-filter-button"
@@ -25,8 +26,11 @@
     </div>
 
     <p-table
-        [value]="filteredParticipants()"
+        [value]="participants()"
         [paginator]="true"
+        [lazy]="true"
+        [totalRecords]="totalRecords()"
+        (onLazyLoad)="loadParticipants($event)"
         [rows]="10"
         class="p-datatable-sm custom-attendee-table"
         [tableStyle]="{ 'min-width': '50rem' }"

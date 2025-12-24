@@ -3,6 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { IEvent, IEventQueryParams, IPaginatedResponse } from '../models/event.model';
 import { catchError, finalize, map, Observable, of, tap } from 'rxjs';
+import { IPagedParticipants, IParticipant } from '../../shared/models/participant.model';
 
 @Injectable({
     providedIn: 'root',
@@ -49,13 +50,6 @@ export class Event {
             }),
             finalize(() => this.loading.set(false))
         );
-    }
-
-    public deleteEventById(id: number): Observable<IEvent> {
-        this.loading.set(true);
-        return this.http
-            .delete<IEvent>(`${this.baseUrl}/${id}`)
-            .pipe(finalize(() => this.loading.set(false)));
     }
 
     public getEventById(id: number) {
@@ -109,6 +103,13 @@ export class Event {
             );
     }
 
+    public deleteEventById(id: number): Observable<IEvent> {
+        this.loading.set(true);
+        return this.http
+            .delete<IEvent>(`${this.baseUrl}/${id}`)
+            .pipe(finalize(() => this.loading.set(false)));
+    }
+
     private sanitizeEvent(e: any): IEvent {
         return {
             ...e,
@@ -118,13 +119,17 @@ export class Event {
         };
     }
 
-    private buildParams(filters: any): HttpParams {
-        let params = new HttpParams();
-        Object.entries(filters).forEach(([key, value]) => {
-            if (value !== undefined && value !== null && value !== '') {
-                params = params.set(key, value.toString());
-            }
-        });
-        return params;
+    public createEvent(event: any): Observable<IEvent> {
+        this.loading.set(true);
+        return this.http
+            .post<IEvent>(this.baseUrl, event)
+            .pipe(finalize(() => this.loading.set(false)));
+    }
+
+    public updateEvent(id: number, event: any): Observable<IEvent> {
+        this.loading.set(true);
+        return this.http
+            .put<IEvent>(`${this.baseUrl}/${id}`, event)
+            .pipe(finalize(() => this.loading.set(false)));
     }
 }
