@@ -13,23 +13,28 @@ e2e_test:
   stage: e2e_test
   tags:
     - tbc-collab
-  image: maven:3.9.2-openjdk-20  # uses Maven + JDK
-  services:
-    - docker:dind
+
+
   before_script:
     - git clone https://gitlab.com/sabajaparidze01/mvn_tests.git
+
     - docker run -d --name angular-e2e -p 4201:80 jaffarra/angular-frontend:latest
+
     - |
       for i in {1..20}; do
         curl -s http://localhost:4201 && break
         sleep 3
       done
+
   script:
     - cd mvn_tests
     - mvn test -DsuiteXmlFile=testng.xml
+
   after_script:
     - docker rm -f angular-e2e || true
 
+  only:
+    - dev
 
 
 # --------------------
