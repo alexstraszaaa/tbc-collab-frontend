@@ -5,6 +5,7 @@ import { AuthResponse, LoginRequest, RegisterRequest } from '../models/auth.mode
 import { catchError, EMPTY, Observable, tap } from 'rxjs';
 import { IUser } from '../models/user.model';
 import { Router } from '@angular/router';
+import { Event } from './event';
 
 @Injectable({
     providedIn: 'root',
@@ -13,6 +14,7 @@ export class Auth {
     private http = inject(HttpClient);
     private router = inject(Router);
     private readonly baseUrl = `${environment.apiUrl}/auth`;
+    private eventService = inject(Event);
 
     private _currentUser = signal<IUser | null>(null);
     public currentUser = this._currentUser.asReadonly();
@@ -57,10 +59,11 @@ export class Auth {
 
     public logout() {
         localStorage.removeItem('token');
-
         this._currentUser.set(null);
         this.isAuthenticated.set(false);
 
-        this.router.navigate(['/login']);
+        this.eventService.clearEvents();
+
+        this.router.navigate(['/auth/login']);
     }
 }

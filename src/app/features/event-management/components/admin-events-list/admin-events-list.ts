@@ -39,11 +39,18 @@ export class AdminEventsList implements OnInit {
     public selectedEvents = signal<IEvent[]>([]);
     public isLoading = this.eventService.loading;
 
+    public currentSearchParams = signal<IEventSearchParams>({});
+    public currentFilters = signal<IEventSearchParams>({});
+
     ngOnInit(): void {
         this.loadEvents(this.currentPage(), this.pageSize());
     }
 
-    private loadEvents(page: number, size: number, params: any = {}): void {
+    private loadEvents(
+        page: number,
+        size: number,
+        params: IEventSearchParams = this.currentFilters()
+    ): void {
         this.eventService
             .getAdminPagedEvents(page, size, params)
             .pipe(
@@ -51,28 +58,35 @@ export class AdminEventsList implements OnInit {
                 tap((response) => {
                     this.events.set(response.events);
                     this.totalItems.set(response.totalItems);
-                    console.log(this.events());
                 })
             )
             .subscribe();
     }
-
     public onPageChange(event: any): void {
         const page = event.first / event.rows + 1;
         this.pageSize.set(event.rows);
         this.currentPage.set(page);
-        this.loadEvents(page, event.rows);
+
+        this.loadEvents(page, event.rows, this.currentFilters());
     }
 
     public exportCSV() {
         if (!this.dt) return;
+
         this.dt.columns = [
             { field: 'title', header: 'Event Title' },
             { field: 'startDateTime', header: 'Start Date' },
             { field: 'location.venueName', header: 'Location' },
             { field: 'eventTypeName', header: 'Category' },
         ];
-        this.dt.exportCSV();
+
+        const selected = this.selectedEvents();
+
+        if (selected && selected.length > 0) {
+            this.dt.exportCSV({ selectionOnly: true });
+        } else {
+            this.dt.exportCSV();
+        }
     }
 
     public getCapacityValue(event: IEvent): number {
@@ -100,7 +114,13 @@ export class AdminEventsList implements OnInit {
     }
 
     public onSearchChanged(params: IEventSearchParams) {
+        this.currentFilters.set(params);
         this.currentPage.set(1);
+
+        if (this.dt) {
+            this.dt.first = 0;
+        }
+
         this.loadEvents(1, this.pageSize(), params);
     }
 

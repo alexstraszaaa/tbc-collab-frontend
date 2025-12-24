@@ -15,6 +15,8 @@ import { ButtonModule } from 'primeng/button';
 import { Event } from '../../../../core/services/event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
+import { dateRangeValidator } from '../../../../shared/validators/date.validator';
+import { combineDateAndTime, getControlError } from '../../../../shared/utils/control-getter.util';
 
 @Component({
     selector: 'app-admin-event-editor',
@@ -106,40 +108,42 @@ export class AdminEventEditor implements OnInit {
         );
     }
 
-    public eventForm: FormGroup = this.fb.group({
-        title: ['', [Validators.required]],
-        category: [null, [Validators.required]],
-        description: [''],
-        startDate: [null, [Validators.required]],
-        startTime: [null, [Validators.required]],
-        endDate: [null, [Validators.required]],
-        endTime: [null, [Validators.required]],
-        registrationDeadlineDate: [null],
-        registrationDeadlineTime: [null],
+    public eventForm: FormGroup = this.fb.group(
+        {
+            title: ['', [Validators.required, Validators.minLength(5)]],
+            category: [null, [Validators.required]],
+            description: ['', [Validators.required, Validators.minLength(10)]],
 
-        locationType: ['In-Person'],
-        venueName: [''],
-        address: [''],
-        city: [''],
-        roomNumber: [''],
-        floor: [''],
-        locationNotes: [''],
+            startDate: [null, [Validators.required]],
+            startTime: [null, [Validators.required]],
+            endDate: [null, [Validators.required]],
+            endTime: [null, [Validators.required]],
 
-        notifRegister: [true],
-        notif24h: [true],
-        notif1h: [true],
-        notifWaitlist: [true],
-        notifUpdates: [true],
+            registrationDeadlineDate: [null],
+            registrationDeadlineTime: [null],
 
-        maxCapacity: [null, [Validators.required, Validators.min(1)]],
-        minParticipants: [null],
-        enableWaitlist: [false],
-        maxWaitlistSize: [null],
-        autoApprove: [true],
-
-        activities: this.fb.array([]),
-        speakers: this.fb.array([]),
-    });
+            locationType: ['In-Person', [Validators.required]],
+            venueName: ['', [Validators.required]],
+            address: ['', [Validators.required]],
+            city: ['', [Validators.required]],
+            roomNumber: ['', [Validators.required]],
+            floor: ['', [Validators.required]],
+            locationNotes: [''],
+            notifRegister: [true],
+            notif24h: [true],
+            notif1h: [true],
+            notifWaitlist: [true],
+            notifUpdates: [true],
+            maxCapacity: [null, [Validators.required, Validators.min(1)]],
+            minParticipants: [null, [Validators.required, Validators.min(0)]],
+            enableWaitlist: [false],
+            maxWaitlistSize: [null],
+            autoApprove: [true],
+            activities: this.fb.array([]),
+            speakers: this.fb.array([]),
+        },
+        { validators: dateRangeValidator }
+    );
 
     private loadEventData(id: number): void {
         this.eventService
@@ -190,7 +194,7 @@ export class AdminEventEditor implements OnInit {
                 title: ['', Validators.required],
                 location: [''],
                 startTime: [null, Validators.required],
-                durationMinutes: [30, Validators.min(1)],
+                durationMinutes: [30, [Validators.required, Validators.min(1)]],
                 description: [''],
             })
         );
@@ -226,11 +230,11 @@ export class AdminEventEditor implements OnInit {
     private preparePayload(): any {
         const raw = this.eventForm.getRawValue();
 
-        const eventStart = this.combineDateAndTime(raw.startDate, raw.startTime);
-        const eventEnd = this.combineDateAndTime(raw.endDate, raw.endTime);
+        const eventStart = combineDateAndTime(raw.startDate, raw.startTime);
+        const eventEnd = combineDateAndTime(raw.endDate, raw.endTime);
 
         const activitiesPayload = raw.activities.map((act: any) => {
-            const correctActivityTime = this.combineDateAndTime(raw.startDate, act.startTime);
+            const correctActivityTime = combineDateAndTime(raw.startDate, act.startTime);
 
             return {
                 title: act.title,
@@ -277,17 +281,6 @@ export class AdminEventEditor implements OnInit {
 
     public onCancel(): void {
         window.history.back();
-    }
-
-    private combineDateAndTime(dateSource: Date | string, timeSource: Date | string): string {
-        if (!dateSource || !timeSource) return new Date().toISOString();
-
-        const d = new Date(dateSource);
-        const t = new Date(timeSource);
-
-        d.setHours(t.getHours(), t.getMinutes(), 0, 0);
-
-        return d.toISOString();
     }
 
     public onPublish(): void {
@@ -348,5 +341,9 @@ export class AdminEventEditor implements OnInit {
             };
             reader.readAsDataURL(file);
         }
+    }
+
+    public hasError(path: string): boolean {
+        return getControlError(this.eventForm, path);
     }
 }

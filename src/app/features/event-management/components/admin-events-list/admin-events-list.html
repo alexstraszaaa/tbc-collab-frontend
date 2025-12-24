@@ -31,7 +31,7 @@
             [value]="events()"
             [selection]="selectedEvents()"
             (selectionChange)="selectedEvents.set($event)"
-            dataKey="eventId"
+            dataKey="id"
             [lazy]="true"
             (onLazyLoad)="onPageChange($event)"
             [paginator]="true"
@@ -86,7 +86,7 @@
                         <p-tag
                             [value]="event.eventTypeName"
                             severity="secondary"
-                            styleClass="category-tag"
+                            class="category-tag"
                         />
                     </td>
                     <td>

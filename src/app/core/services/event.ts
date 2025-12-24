@@ -136,4 +136,8 @@ export class Event {
             finalize(() => this.loading.set(false))
         );
     }
+
+    public clearEvents() {
+        this.events.set([]);
+    }
 }
