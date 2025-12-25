@@ -15,7 +15,7 @@ export class EventItem {
 
 
     navigateToDetails() {
-        console.log(this.eventUser());
+        // console.log(this.eventUser());
         this.router.navigate(['/events', this.eventUser().id]);
     }
 }
