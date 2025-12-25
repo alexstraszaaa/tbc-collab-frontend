@@ -13,7 +13,10 @@
                 </div>
                 <div class="log-item">
                     <i class="pi pi-clock"></i>
-                    <span>{{ event().startDateTime }} - {{ event().endDateTime }}</span>
+                    <span
+                        >{{ event().startDateTime | date : 'mediumDate' }} -
+                        {{ event().endDateTime | date : 'mediumDate' }}</span
+                    >
                 </div>
                 <div class="log-item">
                     <i class="pi pi-map-marker"></i>
@@ -52,7 +55,7 @@
                 icon="pi pi-pencil"
                 class="p-button-outlined p-button-secondary edit-btn"
                 aria-label="Edit this event"
-                [routerLink]="['../../edit',event().eventId]"
+                [routerLink]="['../../edit', event().eventId]"
             ></button>
         </div>
     </div>

@@ -50,10 +50,16 @@
     </div>
 
     <div class="charts-grid">
-        <app-registration-trend [data]="timelineData()" class="trend-chart"></app-registration-trend>
-        <app-category-distribution [data]="distributionData()" class="distribution-chart"></app-category-distribution>
+        <app-registration-trend
+            [data]="timelineData()"
+            class="trend-chart"
+        ></app-registration-trend>
+        <app-category-distribution
+            [data]="distributionData()"
+            class="distribution-chart"
+        ></app-category-distribution>
     </div>
 
-    <app-top-events></app-top-events>
-    <app-top-departments></app-top-departments>
+    <app-top-events [events]="topEventsData()"></app-top-events>
+    <app-top-departments [departments]="departmentData()"></app-top-departments>
 </section>

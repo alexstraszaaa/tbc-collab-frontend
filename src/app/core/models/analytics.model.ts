@@ -23,6 +23,16 @@ export interface IRecentActivity {
     userName: string;
 }
 
+export interface IDepartmentAnalytics {
+    name: string;
+    totalEmployees: number;
+    activeParticipants: number;
+    participationRate: number;
+    totalRegistrations: number;
+    avgEvents: number;
+    trend: number;
+}
+
 export interface IAnalyticsSummary {
     totalEvents: number;
     upcomingEvents: number;
@@ -35,6 +45,7 @@ export interface IAnalyticsSummary {
     registrationsByEventType: IRegistrationByEventType[];
     recentActivity: IRecentActivity[];
     registrationTimeline: IRegistrationTimeline[];
+    topDepartments: IDepartmentAnalytics[];
 }
 
 export interface IEventAnalyticsDetails {

@@ -2,50 +2,55 @@
     <header class="section-header">
         <div class="title-group">
             <h2>Top Events by Demand</h2>
-            <p>Most popular events based on registration rate</p>
+            <p>Most popular events based on registrations</p>
         </div>
     </header>
 
     <div class="table-card">
-        <p-table [value]="topEvents()" class="p-datatable-sm">
+        <p-table [value]="events()" class="p-datatable-sm">
             <ng-template pTemplate="header">
                 <tr>
                     <th style="width: 80px">Rank</th>
                     <th>Event Name</th>
                     <th>Category</th>
-                    <th>Date</th>
                     <th>Registrations</th>
-                    <th>Capacity</th>
                     <th>Utilization</th>
-                    <th>Waitlist</th>
                 </tr>
             </ng-template>
-            <ng-template pTemplate="body" let-event>
+            <ng-template pTemplate="body" let-event let-i="rowIndex">
                 <tr>
                     <td>
-                        <div class="rank-box" [ngClass]="getRankClass(event.rank)">
-                            {{ event.rank }}
+                        <div class="rank-box" [ngClass]="getRankClass(i + 1)">
+                            {{ i + 1 }}
                         </div>
                     </td>
-                    <td class="event-name">{{ event.name }}</td>
+                    <td class="event-name">{{ event.eventTitle }}</td>
                     <td>
-                        <span class="cat-badge">{{ event.category }}</span>
+                        <span class="cat-badge">{{ event.eventType }}</span>
                     </td>
-                    <td class="text-muted">{{ event.date }}</td>
-                    <td class="font-semibold">{{ event.registrations }}</td>
-                    <td class="text-muted">{{ event.capacity }}</td>
+                    <td class="font-semibold">{{ event.registrationCount }}</td>
                     <td>
                         <div class="utilization-wrapper">
                             <div class="progress-bar-bg">
                                 <div
                                     class="progress-fill"
-                                    [style.width.%]="event.utilization"
+                                    [style.width.%]="
+                                        event.capacityUtilization > 1
+                                            ? event.capacityUtilization
+                                            : event.capacityUtilization * 100
+                                    "
                                 ></div>
                             </div>
-                            <span class="util-text">{{ event.utilization }}%</span>
+                            <span class="util-text">
+                                {{
+                                    (event.capacityUtilization > 1
+                                        ? event.capacityUtilization
+                                        : event.capacityUtilization * 100
+                                    ) | number : '1.0-0'
+                                }}%
+                            </span>
                         </div>
                     </td>
-                    <td class="text-muted">{{ event.waitlist }}</td>
                 </tr>
             </ng-template>
         </p-table>

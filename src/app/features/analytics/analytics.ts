@@ -11,7 +11,12 @@ import { TopDepartments } from './components/top-departments/top-departments';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
 import { AnalyticsBackend } from '../../core/services/analytics';
-import { IAnalyticsSummary, IRegistrationTimeline } from '../../core/models/analytics.model';
+import {
+    IAnalyticsSummary,
+    IDepartmentAnalytics,
+    IRegistrationTimeline,
+    ITopEvent,
+} from '../../core/models/analytics.model';
 
 @Component({
     selector: 'app-analytics',
@@ -32,6 +37,9 @@ import { IAnalyticsSummary, IRegistrationTimeline } from '../../core/models/anal
 export class Analytics implements OnInit {
     private analyticsService = inject(AnalyticsBackend);
     private destroyRef = inject(DestroyRef);
+
+    public departmentData = signal<IDepartmentAnalytics[]>([]);
+    public topEventsData = signal<ITopEvent[]>([]);
 
     readonly kpis = signal([
         { label: 'Total Registrations', value: '0', icon: 'pi pi-users', trend: 0 },
@@ -60,8 +68,9 @@ export class Analytics implements OnInit {
 
                     const trend = this.mapActivityToTimeline(data.recentActivity || []);
                     this.timelineData.set(trend);
-
+                    this.departmentData.set(data.topDepartments || []);
                     this.distributionData.set(data.registrationsByEventType || []);
+                    this.topEventsData.set(data.topEventsByRegistrations || []);
                 })
             )
             .subscribe();
@@ -89,6 +98,9 @@ export class Analytics implements OnInit {
     }
 
     private updateKpis(data: IAnalyticsSummary) {
+        const rawUtil = data.averageCapacityUtilization;
+        const displayUtil = rawUtil <= 1 ? Math.round(rawUtil * 100) : rawUtil;
+
         this.kpis.set([
             {
                 label: 'Total Registrations',
@@ -104,7 +116,7 @@ export class Analytics implements OnInit {
             },
             {
                 label: 'Utilization',
-                value: `${Math.round(data.averageCapacityUtilization * 100)}%`,
+                value: `${displayUtil.toFixed(1)}%`,
                 icon: 'pi pi-chart-bar',
                 trend: 2.4,
             },
