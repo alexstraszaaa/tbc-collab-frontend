@@ -1,7 +1,13 @@
 <div class="notifications-container">
     <header class="list-header">
         <h1 class="page-title">Notifications</h1>
-        <app-notification-filters> </app-notification-filters>
+
+        <app-notification-filters
+            [counts]="notificationStats()"
+            (filterChange)="activeFilter.set($event)"
+            (sortChange)="activeSort.set($event)"
+        >
+        </app-notification-filters>
     </header>
 
     <main class="list-content">
