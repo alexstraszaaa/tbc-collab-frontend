@@ -1,0 +1,517 @@
+<div class="editor-container">
+    <header class="editor-header">
+        <div class="header-content">
+            <h1>{{ isEditMode() ? 'Edit Event' : 'Create New Event' }}</h1>
+        </div>
+    </header>
+
+    @if (eventForm) {
+    <div class="editor-layout">
+        <form [formGroup]="eventForm" class="form-content">
+            <section class="form-section">
+                <h2 class="section-title">Basic Information</h2>
+                <p-fluid>
+                    <div class="field">
+                        <label>Event Title <span class="text-red-500">*</span></label>
+                        <input
+                            pInputText
+                            formControlName="title"
+                            placeholder="e.g. Annual Tech Summit"
+                        />
+                        @if (hasError('title')) {
+                        <small class="p-error block mt-1">Title is required (min 5 chars).</small>
+                        }
+                    </div>
+
+                    <div class="field">
+                        <label>Category <span class="text-red-500">*</span></label>
+                        <p-select
+                            [options]="categories()"
+                            formControlName="category"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="Select Category"
+                        ></p-select>
+                        @if (hasError('category')) {
+                        <small class="p-error block mt-1">Please select a category.</small>
+                        }
+                    </div>
+
+                    <div class="field">
+                        <label>Event Description <span class="text-red-500">*</span></label>
+                        <textarea
+                            class="custom-textarea"
+                            formControlName="description"
+                            rows="4"
+                            placeholder="Provide a detailed event description..."
+                        ></textarea>
+                        @if (hasError('description')) {
+                        <small class="p-error block mt-1">Description is required.</small>
+                        }
+                    </div>
+                </p-fluid>
+
+                <div class="agenda-container">
+                    <div class="agenda-header">
+                        <h3>Event Agenda</h3>
+                        <button
+                            pButton
+                            icon="pi pi-plus"
+                            label="Add Activity"
+                            class="p-button-text p-button-sm"
+                            (click)="addActivity()"
+                            [disabled]="activities.length >= 10"
+                        ></button>
+                    </div>
+
+                    <div formArrayName="activities" class="activities-list">
+                        @for (item of activities.controls; track $index) {
+                        <div [formGroupName]="$index" class="activity-card">
+                            <p-fluid class="activity-grid">
+                                <div class="field col-span-2">
+                                    <input
+                                        pInputText
+                                        formControlName="title"
+                                        placeholder="Activity Title *"
+                                    />
+                                    @if (item.get('title')?.invalid && item.get('title')?.touched) {
+                                    <small class="p-error block mt-1">Title required</small>
+                                    }
+                                </div>
+                                <div class="field">
+                                    <input
+                                        pInputText
+                                        formControlName="location"
+                                        placeholder="Location"
+                                    />
+                                </div>
+                                <div class="field">
+                                    <p-datepicker
+                                        formControlName="startTime"
+                                        [timeOnly]="true"
+                                        placeholder="Start Time *"
+                                    ></p-datepicker>
+                                    @if (item.get('startTime')?.invalid &&
+                                    item.get('startTime')?.touched) {
+                                    <small class="p-error block mt-1">Time required</small>
+                                    }
+                                </div>
+                                <div class="field">
+                                    <p-inputNumber
+                                        formControlName="durationMinutes"
+                                        placeholder="Duration *"
+                                        suffix=" min"
+                                    ></p-inputNumber>
+                                    @if (item.get('durationMinutes')?.invalid &&
+                                    item.get('durationMinutes')?.touched) {
+                                    <small class="p-error block mt-1">Duration required</small>
+                                    }
+                                </div>
+                                <div class="field col-span-full">
+                                    <textarea
+                                        class="custom-textarea"
+                                        formControlName="description"
+                                        placeholder="Description"
+                                        rows="1"
+                                    ></textarea>
+                                </div>
+                            </p-fluid>
+                            <button
+                                pButton
+                                icon="pi pi-trash"
+                                class="p-button-text p-button-danger remove-activity"
+                                (click)="removeActivity($index)"
+                            ></button>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="speakers-container">
+                    <div class="agenda-header">
+                        <h3>Event Speakers</h3>
+                        <button
+                            pButton
+                            icon="pi pi-plus"
+                            label="Add Speaker"
+                            class="p-button-text p-button-sm"
+                            (click)="addSpeaker()"
+                        ></button>
+                    </div>
+
+                    <div formArrayName="speakers" class="speakers-list">
+                        @for (speaker of speakers.controls; track $index) {
+                        <div [formGroupName]="$index" class="speaker-card">
+                            <div class="speaker-grid">
+                                <div class="field">
+                                    <label>Avatar</label>
+                                    <div class="flex gap-2 align-items-center">
+                                        @if (speaker.get('imageUrl')?.value) {
+                                        <img
+                                            [src]="speaker.get('imageUrl')?.value"
+                                            class="w-3rem h-3rem border-circle border-1 surface-border"
+                                            style="object-fit: cover"
+                                        />
+                                        }
+
+                                        <p-fileupload
+                                            mode="basic"
+                                            chooseIcon="pi pi-upload"
+                                            accept="image/*"
+                                            [auto]="true"
+                                            [disabled]="isImageUploading()"
+                                            class="p-button-sm"
+                                            (onSelect)="onSpeakerImageSelect($event, $index)"
+                                        ></p-fileupload>
+                                    </div>
+                                </div>
+                                <div class="speaker-info">
+                                    <p-fluid>
+                                        <div class="field">
+                                            <input
+                                                pInputText
+                                                formControlName="name"
+                                                placeholder="Speaker Name *"
+                                            />
+                                            @if (speaker.get('name')?.invalid &&
+                                            speaker.get('name')?.touched) {
+                                            <small class="p-error block mt-1">Name required</small>
+                                            }
+                                        </div>
+                                        <div class="field">
+                                            <input
+                                                pInputText
+                                                formControlName="role"
+                                                placeholder="Role *"
+                                            />
+                                            @if (speaker.get('role')?.invalid &&
+                                            speaker.get('role')?.touched) {
+                                            <small class="p-error block mt-1">Role required</small>
+                                            }
+                                        </div>
+                                    </p-fluid>
+                                </div>
+                            </div>
+                            <button
+                                pButton
+                                icon="pi pi-trash"
+                                class="p-button-text p-button-danger remove-speaker"
+                                (click)="removeSpeaker($index)"
+                            ></button>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2 class="section-title">Date & Time</h2>
+                <p-fluid class="grid-form">
+                    <div class="field">
+                        <label>Start Date <span class="text-red-500">*</span></label>
+                        <p-datepicker formControlName="startDate" [showIcon]="true"></p-datepicker>
+                        @if (hasError('startDate')) {
+                        <small class="p-error block mt-1">Start Date is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>Start Time <span class="text-red-500">*</span></label>
+                        <p-datepicker
+                            formControlName="startTime"
+                            [timeOnly]="true"
+                            hourFormat="24"
+                        ></p-datepicker>
+                        @if (hasError('startTime')) {
+                        <small class="p-error block mt-1">Start Time is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>End Date <span class="text-red-500">*</span></label>
+                        <p-datepicker
+                            formControlName="endDate"
+                            [showIcon]="true"
+                            [minDate]="eventForm.get('startDate')?.value"
+                        ></p-datepicker>
+                        @if (hasError('endDate')) {
+                        <small class="p-error block mt-1">End Date is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>End Time <span class="text-red-500">*</span></label>
+                        <p-datepicker
+                            formControlName="endTime"
+                            [timeOnly]="true"
+                            hourFormat="24"
+                        ></p-datepicker>
+                        @if (hasError('endTime')) {
+                        <small class="p-error block mt-1">End Time is required.</small>
+                        }
+                    </div>
+
+                    @if (eventForm.errors?.['dateInvalid'] && eventForm.get('endDate')?.touched) {
+                    <div class="field col-span-full">
+                        <small class="p-error block font-bold"
+                            >End Date/Time cannot be before Start Date/Time.</small
+                        >
+                    </div>
+                    }
+
+                    <div class="field">
+                        <label>Deadline Date (Optional)</label>
+                        <p-datepicker
+                            formControlName="registrationDeadlineDate"
+                            [showIcon]="true"
+                        ></p-datepicker>
+                    </div>
+                    <div class="field">
+                        <label>Deadline Time (Optional)</label>
+                        <p-datepicker
+                            formControlName="registrationDeadlineTime"
+                            [timeOnly]="true"
+                            hourFormat="24"
+                        ></p-datepicker>
+                    </div>
+                </p-fluid>
+            </section>
+
+            <section class="form-section">
+                <h2 class="section-title">Location</h2>
+                <p-fluid class="grid-form">
+                    <div class="field col-span-full">
+                        <p-selectButton
+                            [options]="locationTypes()"
+                            formControlName="locationType"
+                            optionLabel="label"
+                            optionValue="value"
+                        ></p-selectButton>
+                    </div>
+
+                    <div class="field">
+                        <label>Venue Name <span class="text-red-500">*</span></label>
+                        <input pInputText formControlName="venueName" />
+                        @if (hasError('venueName')) {
+                        <small class="p-error block mt-1">Venue name is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>Address <span class="text-red-500">*</span></label>
+                        <input pInputText formControlName="address" />
+                        @if (hasError('address')) {
+                        <small class="p-error block mt-1">Address is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>City <span class="text-red-500">*</span></label>
+                        <input pInputText formControlName="city" />
+                        @if (hasError('city')) {
+                        <small class="p-error block mt-1">City is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>Room Number <span class="text-red-500">*</span></label>
+                        <input pInputText formControlName="roomNumber" />
+                        @if (hasError('roomNumber')) {
+                        <small class="p-error block mt-1">Room number is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>Floor <span class="text-red-500">*</span></label>
+                        <input pInputText formControlName="floor" />
+                        @if (hasError('floor')) {
+                        <small class="p-error block mt-1">Floor is required.</small>
+                        }
+                    </div>
+                    <div class="field col-span-full">
+                        <label>Location Notes (Optional)</label>
+                        <textarea
+                            class="custom-textarea"
+                            formControlName="locationNotes"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                </p-fluid>
+            </section>
+
+            <section class="form-section">
+                <h2 class="section-title">Capacity & Registration</h2>
+                <p-fluid class="grid-form">
+                    <div class="field">
+                        <label>Max Capacity <span class="text-red-500">*</span></label>
+                        <p-inputNumber formControlName="maxCapacity"></p-inputNumber>
+                        @if (hasError('maxCapacity')) {
+                        <small class="p-error block mt-1">Max capacity is required.</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label>Min Participants <span class="text-red-500">*</span></label>
+                        <p-inputNumber formControlName="minParticipants"></p-inputNumber>
+                        @if (hasError('minParticipants')) {
+                        <small class="p-error block mt-1">Min participants is required.</small>
+                        }
+                    </div>
+
+                    <div class="field col-span-full">
+                        <div class="checkbox-field">
+                            <p-checkbox
+                                formControlName="enableWaitlist"
+                                [binary]="true"
+                                inputId="enableWaitlist"
+                            ></p-checkbox>
+                            <label for="enableWaitlist">Enable Waitlist</label>
+                        </div>
+
+                        @if (isWaitlistEnabled()) {
+                        <div class="waitlist-settings mt-2">
+                            <label>Max Waitlist Size</label>
+                            <p-inputNumber
+                                formControlName="maxWaitlistSize"
+                                placeholder="Unlimited if empty"
+                            ></p-inputNumber>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="field col-span-full">
+                        <div class="checkbox-field">
+                            <p-checkbox
+                                formControlName="autoApprove"
+                                [binary]="true"
+                                inputId="autoApprove"
+                            ></p-checkbox>
+                            <label for="autoApprove">Auto-approve registrations</label>
+                        </div>
+                    </div>
+                </p-fluid>
+            </section>
+
+            <section class="form-section">
+                <h2 class="section-title">Notification Settings</h2>
+                <div class="notification-stack">
+                    <div class="checkbox-field">
+                        <p-checkbox
+                            formControlName="notifRegister"
+                            [binary]="true"
+                            inputId="notifRegister"
+                        ></p-checkbox>
+                        <label for="notifRegister">Register Confirmation</label>
+                    </div>
+                    <div class="checkbox-field">
+                        <p-checkbox
+                            formControlName="notif24h"
+                            [binary]="true"
+                            inputId="notif24h"
+                        ></p-checkbox>
+                        <label for="notif24h">24-Hour Reminder</label>
+                    </div>
+                    <div class="checkbox-field">
+                        <p-checkbox
+                            formControlName="notif1h"
+                            [binary]="true"
+                            inputId="notif1h"
+                        ></p-checkbox>
+                        <label for="notif1h">1-Hour Reminder</label>
+                    </div>
+                    <div class="checkbox-field">
+                        <p-checkbox
+                            formControlName="notifWaitlist"
+                            [binary]="true"
+                            inputId="notifWaitlist"
+                        ></p-checkbox>
+                        <label for="notifWaitlist">Waitlist Updates</label>
+                    </div>
+                    <div class="checkbox-field">
+                        <p-checkbox
+                            formControlName="notifUpdates"
+                            [binary]="true"
+                            inputId="notifUpdates"
+                        ></p-checkbox>
+                        <label for="notifUpdates">Event Updates</label>
+                    </div>
+                </div>
+            </section>
+
+            <div class="field">
+                <label>Event Image</label>
+                <div class="image-upload-wrapper">
+                    <p-fileupload
+                        mode="basic"
+                        chooseLabel="Choose Cover Image"
+                        accept="image/*"
+                        [auto]="true"
+                        [disabled]="isImageUploading()"
+                        (onSelect)="onImageSelect($event)"
+                    ></p-fileupload>
+
+                    @if (isImageUploading()) {
+                    <div class="upload-spinner">
+                        <i class="pi pi-spin pi-spinner" style="font-size: 1.5rem"></i>
+                    </div>
+                    }
+                </div>
+
+            </div>
+        </form>
+
+        <aside class="preview-sidebar">
+            <div class="sticky-wrapper">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <h3>Event Preview</h3>
+                        <p-tag
+                            [value]="eventForm.get('category')?.value?.label || 'Category'"
+                            severity="contrast"
+                        ></p-tag>
+                    </div>
+                    <div class="image-placeholder">
+                        @if (imagePreview()) {
+                        <img [src]="imagePreview()" alt="Preview" class="preview-img" />
+                        } @else {
+                        <i class="pi pi-image"></i>
+                        }
+                    </div>
+                    <div class="preview-body">
+                        <h2>{{ eventForm.get('title')?.value || 'Event Title' }}</h2>
+                        <div class="preview-logistics">
+                            <div class="log-item">
+                                <i class="pi pi-calendar"></i>
+                                <span>{{
+                                    eventForm.get('startDate')?.value | date : 'MMM dd, yyyy'
+                                }}</span>
+                            </div>
+                            <div class="log-item">
+                                <i class="pi pi-map-marker"></i>
+                                <span>{{ eventForm.get('locationType')?.value }}</span>
+                            </div>
+                            <div class="log-item">
+                                <i class="pi pi-users"></i>
+                                <span
+                                    >Capacity:
+                                    {{ eventForm.get('maxCapacity')?.value || '0' }}</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-actions">
+                    <button
+                        pButton
+                        label="Publish Event"
+                        icon="pi pi-send"
+                        class="p-button-contrast w-full"
+                        (click)="onPublish()"
+                        [loading]="isLoading()"
+                        [disabled]="isImageUploading()"
+                    ></button>
+                    <button
+                        pButton
+                        label="Cancel"
+                        class="p-button-text p-button-secondary w-full"
+                        (click)="onCancel()"
+                    ></button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    }
+</div>

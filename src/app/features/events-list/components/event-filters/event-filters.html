@@ -1,0 +1,60 @@
+<section class="filters-container" role="search" aria-label="Event filters">
+    <div class="filters-header">
+        <h2 class="title">Filters</h2>
+        <button class="clear-btn" type="button" (click)="clearAll()">Clear All</button>
+    </div>
+
+    <div class="filter-group">
+        <h3 class="group-title">Category</h3>
+        <div class="options-list">
+            @for (cat of categories(); track cat.name) {
+            <div class="option-item">
+                <div class="checkbox-wrapper">
+                    <p-checkbox
+                        [inputId]="'cat-' + cat.name"
+                        [value]="cat.name"
+                        [ngModel]="selectedCats()"
+                        (ngModelChange)="selectedCats.set($event)"
+                        name="category"
+                    >
+                    </p-checkbox>
+                    <label [for]="'cat-' + cat.name">{{ cat.name }}</label>
+                </div>
+                @if (cat.count) {
+                <span class="count">{{ cat.count }}</span>
+                }
+            </div>
+            }
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <h3 class="group-title">Date Range</h3>
+        <div class="date-inputs">
+            <div class="input-field">
+                <label for="from-date">From</label>
+                <p-datePicker
+                    inputId="from-date"
+                    [ngModel]="fromDate()"
+                    (ngModelChange)="fromDate.set($event)"
+                    placeholder="YYYY-MM-DD"
+                    dateFormat="yy-mm-dd"
+                    appendTo="body"
+                ></p-datePicker>
+            </div>
+            <div class="input-field">
+                <label for="to-date">To</label>
+                <p-datePicker
+                    inputId="to-date"
+                    [ngModel]="toDate()"
+                    (ngModelChange)="toDate.set($event)"
+                    placeholder="YYYY-MM-DD"
+                    dateFormat="yy-mm-dd"
+                    appendTo="body"
+                ></p-datePicker>
+            </div>
+        </div>
+    </div>
+
+    <button class="apply-btn" type="button" (click)="applyFilters()">Apply Filters</button>
+</section>

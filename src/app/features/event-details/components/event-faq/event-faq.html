@@ -1,0 +1,21 @@
+<section class="faq-section" role="region" aria-label="Frequently Asked Questions">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <p-accordion [multiple]="true" class="custom-faq-accordion">
+        @for (faq of faqs; track faq.question) {
+        <p-accordion-panel [value]="faq.question">
+            <p-accordion-header>
+                <div class="faq-header">
+                    <i class="pi pi-question" aria-hidden="true"></i>
+                    <span class="faq-question">{{ faq.question }}</span>
+                </div>
+            </p-accordion-header>
+            <p-accordion-content>
+                <p class="faq-answer">
+                    {{ faq.answer }}
+                </p>
+            </p-accordion-content>
+        </p-accordion-panel>
+        }
+    </p-accordion>
+</section>

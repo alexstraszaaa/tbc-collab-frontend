@@ -1,0 +1,19 @@
+<div class="kpi-card">
+    <div class="card-header">
+        <div class="icon-box">
+            <i [class]="icon()"></i>
+        </div>
+        <div class="trend-container">
+            <span class="trend-badge" [class.negative]="trendValue() < 0">
+                {{ trendValue() > 0 ? '+' : '' }}{{ trendValue() }}%
+            </span>
+        </div>
+    </div>
+    <div class="card-body">
+        <h2 class="kpi-value">{{ value() }}</h2>
+        <p class="kpi-label">{{ label() }}</p>
+    </div>
+    <div class="card-footer">
+        <span>in some cases data may be inaccurate</span>
+    </div>
+</div>

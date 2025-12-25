@@ -1,0 +1,56 @@
+<div
+    class="event-card"
+    role="link"
+    tabindex="0"
+    (click)="navigateToDetails()"
+    (keydown.enter)="navigateToDetails()"
+    aria-label="View details for {{ userEvent().title }}"
+>
+    <div class="date-badge" aria-hidden="true">
+        <span class="month">{{ userEvent().startDateTime | date : 'MMM' }}</span>
+        <span class="day">{{ userEvent().endDateTime | date : 'dd' }}</span>
+    </div>
+
+    <div class="event-details">
+        <div class="header-row">
+            <h3 class="title">{{ userEvent().title }}</h3>
+            @if (userEvent().tags) {
+            <span class="status-badge">Registered</span>
+            }
+        </div>
+
+        <div class="meta-row" aria-label="Event logistics">
+            <div class="meta-item">
+                <i class="pi pi-clock" aria-hidden="true"></i>
+                <span>{{ userEvent().startDateTime | date: 'mediumDate' }} - {{ userEvent().endDateTime | date: 'mediumDate' }}</span>
+            </div>
+            <div class="meta-item">
+                <i class="pi pi-map-marker" aria-hidden="true"></i>
+                <span>{{ userEvent().location.venueName }}</span>
+            </div>
+            <div class="meta-item">
+                <i class="pi pi-tag" aria-hidden="true"></i>
+                <span>{{ userEvent().categoryName }}</span>
+            </div>
+        </div>
+
+        <p class="description">{{ userEvent().description }}</p>
+
+        <div class="footer-row">
+            <div class="registration-info">
+                <div class="avatar-group">
+                    @for (speaker of (userEvent().speakers || []).slice(0, 3); track speaker.id) {
+                    <img [src]="speaker.imageUrl" class="avatar-img" alt="Speaker avatar" />
+                    }
+                </div>
+                <span class="reg-text">{{ userEvent().confirmedCount }} registered</span>
+                <div class="divider"></div>
+                <span class="spots-text"
+                    >{{ userEvent().capacitySettings.maxCapacity - userEvent().confirmedCount }} spots left</span
+                >
+            </div>
+
+            <div class="details-btn">View Details</div>
+        </div>
+    </div>
+</div>

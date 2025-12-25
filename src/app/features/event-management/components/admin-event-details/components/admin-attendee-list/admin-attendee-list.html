@@ -1,0 +1,98 @@
+<div class="attendee-card">
+    <div class="table-header-actions">
+        <div class="filter-group">
+            <p-selectButton
+                [options]="filterOptions"
+                [ngModel]="filterStatus()"
+                (ngModelChange)="filterStatus.set($event); onFilterChange()"
+                optionLabel="label"
+                optionValue="value"
+                class="custom-filter-button"
+            ></p-selectButton>
+        </div>
+
+        <div class="search-group">
+            <p-iconField iconPosition="left">
+                <p-inputIcon class="pi pi-search" />
+                <input
+                    pInputText
+                    type="text"
+                    [(ngModel)]="searchQuery"
+                    placeholder="Search by name or email..."
+                    class="search-input"
+                />
+            </p-iconField>
+        </div>
+    </div>
+
+    <p-table
+        [value]="participants()"
+        [paginator]="true"
+        [lazy]="true"
+        [totalRecords]="totalRecords()"
+        (onLazyLoad)="loadParticipants($event)"
+        [rows]="10"
+        class="p-datatable-sm custom-attendee-table"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        aria-label="Event participants list"
+    >
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 4rem">
+                    <p-tableHeaderCheckbox ariaLabel="Select all" />
+                </th>
+                <th pSortableColumn="name">Participant <p-sortIcon field="name" /></th>
+                <th pSortableColumn="department">Department <p-sortIcon field="department" /></th>
+                <th pSortableColumn="registrationDate">
+                    Registration Date <p-sortIcon field="registrationDate" />
+                </th>
+                <th>Status</th>
+                <th>Contact</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-participant>
+            <tr>
+                <td><p-tableCheckbox [value]="participant" /></td>
+                <td>
+                    <div class="participant-info">
+                        <span class="name">{{ participant.userName }}</span>
+                        <span class="email">{{ participant.userEmail }}</span>
+                    </div>
+                </td>
+                <td>
+                    <span class="dept-text">{{ participant.department || 'N/A' }}</span>
+                </td>
+                <td>
+                    <span class="date-text">{{
+                        participant.registeredAt | date : 'MMM dd, yyyy'
+                    }}</span>
+                </td>
+                <td>
+                    <p-tag
+                        [value]="participant.status"
+                        severity="contrast"
+                        class="status-tag"
+                    ></p-tag>
+                </td>
+                <td>
+                    <div class="action-btns">
+                        <button
+                            pButton
+                            icon="pi pi-envelope"
+                            class="p-button-text p-button-secondary"
+                            aria-label="Email participant"
+                        ></button>
+                        <button
+                            pButton
+                            icon="pi pi-trash"
+                            class="p-button-text p-button-danger"
+                            (click)="deleteParticipant(participant.id)"
+                            aria-label="Remove participant"
+                        ></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

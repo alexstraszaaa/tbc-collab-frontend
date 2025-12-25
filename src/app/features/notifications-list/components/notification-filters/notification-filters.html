@@ -1,0 +1,15 @@
+<div class="filters-bar">
+    <nav class="filter-groups">
+        @for (filter of filters; track filter.id) {
+        <button
+            type="button"
+            class="filter-btn"
+            [class.active]="activeFilter() === filter.id"
+            (click)="setFilter(filter.id)"
+        >
+            {{ filter.label }}
+            <span class="count">({{ counts()[filter.id] || 0 }})</span>
+        </button>
+        }
+    </nav>
+</div>

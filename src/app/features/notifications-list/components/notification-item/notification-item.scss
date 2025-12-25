@@ -1,0 +1,179 @@
+@use '../../../../shared/ui/styles/variables/palette' as *;
+
+.notification-card {
+    display: flex;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-left: 4px solid #e5e5e5;
+    padding: 24px;
+    width: 100%;
+    min-height: 185px;
+    position: relative;
+    transition: all 0.2s ease;
+
+    &.unread {
+        border-left-color: #171717;
+        background: #fafafa;
+    }
+
+    &:hover {
+        border-color: #d4d4d4;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    background: #171717;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    i {
+        color: #ffffff;
+        font-size: 18px;
+    }
+}
+
+.content-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .title-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .title {
+            font-size: 16px;
+            font-weight: 400;
+            color: #171717;
+            margin: 0;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            background: #171717;
+            border-radius: 50%;
+        }
+    }
+
+    .timestamp {
+        font-size: 12px;
+        color: #737373;
+    }
+}
+
+.message {
+    font-size: 14px;
+    line-height: 20px;
+    color: #404040;
+    margin: 8px 0;
+    max-width: 90%;
+}
+
+.meta-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #525252;
+
+        i {
+            font-size: 12px;
+        }
+    }
+}
+
+.footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+
+    .primary-btns {
+        display: flex;
+        gap: 12px;
+    }
+}
+
+button {
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-dark {
+    height: 30px;
+    padding: 0 16px;
+    background: #171717;
+    color: #ffffff;
+
+    &:hover {
+        background: #404040;
+    }
+}
+
+.btn-outline {
+    height: 30px;
+    padding: 0 16px;
+    background: transparent;
+    border: 1px solid #d4d4d4;
+    color: #404040;
+
+    &:hover {
+        background: #f9f9f9;
+    }
+}
+
+.mark-read-btn {
+    background: transparent;
+    color: #525252;
+    gap: 6px;
+
+    &:hover {
+        color: #171717;
+    }
+}
+
+@media (max-width: 600px) {
+    .notification-card {
+        flex-direction: column;
+        padding: 16px;
+    }
+    .footer-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        .primary-btns {
+            width: 100%;
+            flex-direction: column;
+        }
+    }
+    .btn-dark,
+    .btn-outline {
+        width: 100%;
+    }
+}

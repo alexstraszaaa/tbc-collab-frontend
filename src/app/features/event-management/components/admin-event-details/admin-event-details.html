@@ -1,0 +1,45 @@
+<div class="details-page-container">
+    <nav class="navigation-bar" aria-label="Back navigation">
+        <button
+            pButton
+            icon="pi pi-arrow-left"
+            label="Back to Events List"
+            class="p-button-text p-button-secondary"
+            (click)="goBack()"
+        ></button>
+    </nav>
+
+    @if (event()) {
+    <app-admin-event-summary [event]="event()!" />
+
+    <div class="main-content">
+        <section class="details-section">
+            <div class="section-title">
+                <h2>Event Participants</h2>
+                <p>Detailed list of all registered attendees and their status.</p>
+            </div>
+            <app-admin-attendee-list />
+        </section>
+
+        <section class="details-section">
+            <div class="section-title">
+                <h2>Waitlist Overview</h2>
+                <p>Manage users waiting for event availability</p>
+            </div>
+            <app-admin-attendee-waitlist />
+        </section>
+    </div>
+    } @else {
+    <div class="error-state">
+        <i class="pi pi-exclamation-circle"></i>
+        <h2>Event Not Found</h2>
+        <p>The event details you are looking for could not be located.</p>
+        <button
+            pButton
+            label="Return to List"
+            routerLink="/event-management/list"
+            icon="pi pi-list"
+        ></button>
+    </div>
+    }
+</div>

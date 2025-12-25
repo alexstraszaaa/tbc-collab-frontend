@@ -1,0 +1,26 @@
+<section class="speakers-section" role="region" aria-label="Event speakers">
+    <h2 class="section-title">Featured Speakers & Facilitators</h2>
+
+    <div class="speakers-grid" role="list">
+        @for (speaker of speakers(); track speaker.name) {
+        <div class="speaker-card" role="listitem">
+            <div class="card-layout">
+                <div class="avatar-container">
+                    <img [src]="speaker.imageUrl" alt="Speaker portrait" class="speaker-img" />
+                </div>
+
+                <div class="speaker-details">
+                    <div class="speaker-header">
+                        <h3 class="speaker-name">{{ speaker.name }}</h3>
+                        <p class="speaker-role">{{ speaker.role }}</p>
+                    </div>
+
+                    <p class="speaker-bio">
+                        {{ speaker.role }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</section>

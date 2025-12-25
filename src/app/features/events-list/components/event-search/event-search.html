@@ -1,0 +1,13 @@
+<div class="search-box">
+    <p-iconField iconPosition="left">
+        <p-inputIcon class="pi pi-search" />
+        <input
+            type="text"
+            pInputText
+            placeholder="Search events by title, keywords, or location..."
+            [(ngModel)]="currentSearchValue"
+            (ngModelChange)="onModelChange($event)"
+            class="search-input"
+        />
+    </p-iconField>
+</div>

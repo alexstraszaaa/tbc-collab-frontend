@@ -1,0 +1,189 @@
+@use '../../shared/ui/styles/variables/palette' as *;
+
+.home-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+
+    @media (min-width: 768px) {
+        gap: 3rem;
+    }
+}
+
+.discovery-layout {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 2rem;
+    width: 100%;
+
+    @media (min-width: 1024px) {
+        grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+        align-items: start;
+    }
+}
+
+.calendar-section,
+.trending-section {
+    width: 100%;
+    min-width: 0;
+}
+
+::ng-deep {
+    .dashboard-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+
+        @media (min-width: 640px) {
+            padding: 1.5rem;
+        }
+    }
+
+    .section-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #171717;
+        margin-bottom: 1.25rem;
+
+        @media (min-width: 768px) {
+            font-size: 1.25rem;
+        }
+    }
+
+    .full-width-calendar {
+        width: 100%;
+        display: block;
+
+        .p-datepicker {
+            width: 100%;
+            border: none;
+            max-width: 100%;
+        }
+
+        .p-datepicker-calendar {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .p-datepicker-calendar td {
+            padding: 0;
+            border: 1px solid #f0f0f0;
+            height: 100px;
+            vertical-align: top;
+
+            @media (max-width: 500px) {
+                height: 70px;
+            }
+
+            span:hover {
+                background: transparent !important;
+            }
+
+            .p-element {
+                height: 100%;
+                display: block;
+            }
+        }
+    }
+}
+
+.calendar-day-cell {
+    padding: 8px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+    border-top: 3px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    overflow: hidden;
+
+    &:hover {
+        background-color: #f0f0f0;
+        border-top-color: #d4d4d4;
+    }
+
+    &:active {
+        background-color: #e5e5e5;
+        transform: scale(0.98);
+    }
+
+    &.today {
+        background-color: #fafafa;
+        border-top-color: #171717;
+
+        &:hover {
+            background-color: #f5f5f5;
+        }
+
+        .day-number {
+            color: #171717;
+            font-weight: 700;
+        }
+    }
+
+    @media (max-width: 450px) {
+        padding: 4px;
+    }
+}
+
+.cell-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.today-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #171717;
+    letter-spacing: 0.05em;
+
+    @media (max-width: 450px) {
+        display: none;
+    }
+}
+
+.day-events {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.event-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 100%;
+
+    &.registered {
+        background-color: #171717;
+        color: #ffffff;
+    }
+
+    &.waitlisted {
+        background-color: #f5f5f5;
+        border: 1px solid #d4d4d4;
+        color: #404040;
+    }
+
+    @media (max-width: 450px) {
+        font-size: 8px;
+        padding: 1px 2px;
+    }
+}

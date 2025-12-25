@@ -1,0 +1,168 @@
+<div class="admin-list-wrapper">
+    <app-admin-event-search (searchChange)="onSearchChanged($event)" />
+
+    <div class="action-bar" role="toolbar" aria-label="Table actions">
+        <div class="right-actions">
+            <span class="count-text" aria-live="polite">Total Events: {{ totalItems() }}</span>
+            <div class="divider" aria-hidden="true"></div>
+            <button
+                pButton
+                label="Create Event"
+                icon="pi pi-plus"
+                class="p-button-sm p-button-contrast create-btn"
+                routerLink="../add-event"
+            ></button>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <button
+                pButton
+                label="Export List"
+                icon="pi pi-download"
+                class="p-button-text p-button-secondary"
+                (click)="exportCSV()"
+            ></button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <p-table
+            #dt
+            [value]="filteredEvents()"
+            [selection]="selectedEvents()"
+            (selectionChange)="selectedEvents.set($event)"
+            dataKey="id"
+            [lazy]="false"
+            [paginator]="true"
+            [rows]="pageSize()"
+            [totalRecords]="totalItems()"
+            [loading]="isLoading()"
+            class="p-datatable-sm custom-admin-table"
+            aria-label="Events management table"
+        >
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 4rem">
+                        <p-tableHeaderCheckbox ariaLabel="Select all events" />
+                    </th>
+                    <th pSortableColumn="title">Event Details <p-sortIcon field="title" /></th>
+                    <th pSortableColumn="startDateTime">
+                        Date & Time <p-sortIcon field="startDateTime" />
+                    </th>
+                    <th>Location</th>
+                    <th>Category</th>
+                    <th>Registrations</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-event>
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="event" />
+                    </td>
+                    <td>
+                        <div class="event-cell">
+                            <div class="event-icon-box" aria-hidden="true">
+                                <i class="pi pi-calendar"></i>
+                            </div>
+                            <div class="event-text">
+                                <span class="event-title">{{ event.title }}</span>
+                                <span class="event-desc">{{ event.description }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="date-cell">
+                            <span>{{ event.startDateTime | date : 'MMM dd, yyyy' }}</span>
+                            <small>{{ event.startDateTime | date : 'HH:mm' }}</small>
+                        </div>
+                    </td>
+                    <td>{{ event.location?.venueName }}</td>
+                    <td>
+                        <p-tag
+                            [value]="event.categoryName"
+                            severity="secondary"
+                            class="category-tag"
+                        />
+                    </td>
+                    <td>
+                        <div class="reg-cell">
+                            <span>
+                                {{ event.confirmedCount ?? 0 }} /
+                                {{ event.capacitySettings?.maxCapacity ?? event.maxCapacity ?? 0 }}
+                            </span>
+                            <p-progressBar [value]="getCapacityValue(event)" [showValue]="false" />
+                        </div>
+                    </td>
+                    <td>
+                        <div class="capacity-cell">
+                            <span class="percentage-text">{{ getCapacityValue(event) }}%</span>
+                            <small class="spots-text">
+                                {{
+                                    (event.capacitySettings?.maxCapacity ??
+                                        event.maxCapacity ??
+                                        0) -
+                                        (event.confirmedCount ?? 0)
+                                }}
+                                spots left
+                            </small>
+                        </div>
+                    </td>
+                    <td>
+                        <p-tag
+                            [value]="event.isFull ? 'Full' : 'Upcoming'"
+                            [severity]="event.isFull ? 'danger' : 'contrast'"
+                        />
+                    </td>
+                    <td>
+                        <div class="action-btns">
+                            <button
+                                pButton
+                                icon="pi pi-eye"
+                                class="p-button-text p-button-secondary"
+                                [routerLink]="['/event-management/details', event.id]"
+                            ></button>
+                            <button
+                                pButton
+                                icon="pi pi-pencil"
+                                class="p-button-text p-button-secondary"
+                                [routerLink]="['../edit', event.id]"
+                            ></button>
+                            <button
+                                pButton
+                                icon="pi pi-trash"
+                                class="p-button-text p-button-danger"
+                                (click)="deleteEvent(event.id)"
+                            ></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    @if(selectedEvents().length > 0) {
+    <div class="selection-footer fadein">
+        <div class="selection-info">
+            <span>{{ selectedEvents().length }} events selected</span>
+            <div class="divider"></div>
+            <button
+                pButton
+                label="Delete Selected"
+                icon="pi pi-trash"
+                class="p-button-text p-button-danger"
+                (click)="deleteSelectedEvents()"
+            ></button>
+        </div>
+        <button
+            pButton
+            label="Clear Selection"
+            class="p-button-link"
+            (click)="selectedEvents.set([])"
+        ></button>
+    </div>
+    }
+</div>

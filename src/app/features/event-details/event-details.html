@@ -1,0 +1,35 @@
+<section class="details__wrapper">
+    @if(event(); as e){
+    <div class="details-container">
+        <div class="content-column">
+            <app-event-hero [event]="e"></app-event-hero>
+            <app-event-about [description]="e.description"></app-event-about>
+
+            @if (e.activities && e.activities.length > 0) {
+            <app-event-agenda [agenda]="e.activities"></app-event-agenda>
+            } @if (e.speakers && e.speakers.length > 0) {
+            <app-event-organizer [speakers]="e.speakers"></app-event-organizer>
+            }
+
+            <app-event-faq></app-event-faq>
+        </div>
+
+        <aside class="sidebar-column">
+            <app-event-information [event]="e" (registered)="onRegistrationUpdate()">
+            </app-event-information>
+
+            <app-event-featured
+                [organizer]="{
+                    name: e.createdBy || 'Event Manager',
+                    role: 'Organizer',
+                    department: e.eventTypeName,
+                    avatar: 'https://i.pravatar.cc/150?u=' + e.createdBy
+                }"
+            ></app-event-featured>
+
+            <app-event-info-aside [event]="e"></app-event-info-aside>
+            <app-need-help></app-need-help>
+        </aside>
+    </div>
+    }
+</section>

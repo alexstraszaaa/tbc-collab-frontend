@@ -1,0 +1,32 @@
+<section class="upcoming__events">
+    <div class="sidebar-header">
+        <h2 class="sidebar-title">Upcoming Events</h2>
+        @if (events().length > 0) {
+            <span class="event-count">{{ events().length }}</span>
+        }
+    </div>
+
+    <div class="events-list">
+        @if (isLoading()) {
+            @for (i of [1, 2, 3]; track i) {
+                <div class="skeleton-item">
+                    <div class="skeleton-date"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-line title"></div>
+                        <div class="skeleton-line subtitle"></div>
+                    </div>
+                </div>
+            }
+        } @else {
+            @for (event of events(); track event.eventId) {
+                <app-upcoming-event-item [userEvent]="event"></app-upcoming-event-item>
+            } @empty {
+                <div class="empty-state">
+                    <i class="pi pi-calendar-minus"></i>
+                    <p>No registered events yet.</p>
+                    <small>Events you join will appear here.</small>
+                </div>
+            }
+        }
+    </div>
+</section>

@@ -1,0 +1,62 @@
+<div class="summary-card">
+    <div class="summary-container">
+        <div class="main-info">
+            <div class="title-row">
+                <h1 class="event-title">{{ event().title }}</h1>
+                <p-tag value="Upcoming" severity="contrast" class="status-tag" />
+            </div>
+
+            <div class="logistics-row">
+                <div class="log-item">
+                    <i class="pi pi-calendar"></i>
+                    <span>{{ event().startDateTime | date : 'MMMM dd, yyyy' }}</span>
+                </div>
+                <div class="log-item">
+                    <i class="pi pi-clock"></i>
+                    <span
+                        >{{ event().startDateTime | date : 'mediumDate' }} -
+                        {{ event().endDateTime | date : 'mediumDate' }}</span
+                    >
+                </div>
+                <div class="log-item">
+                    <i class="pi pi-map-marker"></i>
+                    <span>{{ event().location.venueName }}</span>
+                </div>
+                <div class="log-item">
+                    <i class="pi pi-tag"></i>
+                    <span>{{ event().categoryName }}</span>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-badge">
+                    <i class="pi pi-users"></i>
+                    <span>{{ event().maxCapacity }} Capacity</span>
+                </div>
+                <div class="stat-badge">
+                    <i class="pi pi-user-plus"></i>
+                    <span>{{ event().confirmedCount }} Registered</span>
+                </div>
+                <div class="stat-badge">
+                    <i class="pi pi-list"></i>
+                    <span>12 Waitlisted</span>
+                </div>
+                <div class="stat-badge">
+                    <i class="pi pi-check-circle"></i>
+                    <span>{{ event().maxCapacity - event().confirmedCount }} Available</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-sidebar">
+            <button
+                pButton
+                label="Edit Event"
+                icon="pi pi-pencil"
+                class="p-button-outlined p-button-secondary edit-btn"
+                aria-label="Edit this event"
+                [routerLink]="['../../edit', event().eventId]"
+            ></button>
+        </div>
+    </div>
+</div>

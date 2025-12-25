@@ -1,0 +1,79 @@
+<p-menu #menu [model]="userMenuItems" [popup]="true"></p-menu>
+
+<header class="main-header">
+    <div class="header-container">
+        <div class="header-left">
+            <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <div class="logo-group" routerLink="/">
+                <i class="logo-box pi pi-calendar"></i>
+                <span class="brand-name">EventHub</span>
+            </div>
+
+            <nav class="desktop-nav">
+                @if(isAdmin()){
+                <a routerLink="/event-management" routerLinkActive="active" class="nav-item"
+                    >Event Management</a
+                >
+                <a routerLink="/analytics" routerLinkActive="active" class="nav-item">Analytics</a>
+                }@else {
+                <a routerLink="/home" routerLinkActive="active" class="nav-item">Home</a>
+                <a routerLink="/events" routerLinkActive="active" class="nav-item">Browse Events</a>
+                }
+            </nav>
+        </div>
+
+        <div class="header-right">
+            @if (currentUser()) {
+            <button routerLink="/notifications" routerLinkActive="active" class="icon-btn">
+                <i class="pi pi-bell"></i>
+            </button>
+
+            <div class="user-profile" (click)="menu.toggle($event)">
+                <div class="user-avatar">
+                    <i class="pi pi-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name"
+                        >{{ currentUser()?.firstName }} {{ currentUser()?.lastName }}</span
+                    >
+                    <span class="user-role">{{ currentUser()?.role }}</span>
+                </div>
+                <i class="pi pi-chevron-down profile-arrow"></i>
+            </div>
+            } @else {
+            <button
+                pButton
+                label="Login"
+                routerLink="/auth/login"
+                class="p-button-text login-link"
+            ></button>
+            }
+        </div>
+    </div>
+
+    <div class="mobile-overlay" [class.open]="isMenuOpen()">
+        <nav class="mobile-nav">
+            <a
+                routerLink="/home"
+                routerLinkActive="active"
+                (click)="closeMenu()"
+                class="mobile-nav-item"
+            >
+                <i class="pi pi-home"></i> Home
+            </a>
+            <a
+                routerLink="/events"
+                routerLinkActive="active"
+                (click)="closeMenu()"
+                class="mobile-nav-item"
+            >
+                <i class="pi pi-search"></i> Browse Events
+            </a>
+        </nav>
+    </div>
+</header>

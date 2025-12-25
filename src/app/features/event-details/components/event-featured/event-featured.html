@@ -1,0 +1,20 @@
+<section class="organizer-brief-card" role="region" aria-label="Event organizer contact">
+    <h3 class="sidebar-sub-title">Event Organizer</h3>
+
+    <div class="organizer-profile">
+        <div class="avatar-container">
+            <img [src]="organizer().avatar" alt="Organizer portrait" class="organizer-img" />
+        </div>
+
+        <div class="organizer-info">
+            <p class="name">{{ organizer().name }}</p>
+            <p class="role">{{ organizer().role }}</p>
+            <p class="department">{{ organizer().department }}</p>
+        </div>
+    </div>
+
+    <button class="contact-btn" type="button" aria-label="Contact the organizer via email">
+        <i class="pi pi-envelope" aria-hidden="true"></i>
+        <span>Contact Organizer</span>
+    </button>
+</section>

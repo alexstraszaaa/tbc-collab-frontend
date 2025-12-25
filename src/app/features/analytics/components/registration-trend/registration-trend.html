@@ -1,0 +1,22 @@
+<div class="trend-card">
+    <div class="card-header">
+        <div class="header-text">
+            <h3>Registration Trend</h3>
+            <p>Visualizing user growth over time</p>
+        </div>
+
+        <p-selectButton
+            [options]="timeRangeOptions()"
+            [(ngModel)]="selectedRange"
+            optionLabel="label"
+            optionValue="value"
+            styleClass="custom-toggle"
+        >
+        </p-selectButton>
+    </div>
+
+    <div class="chart-container">
+        <p-chart type="bar" [data]="chartData()" [options]="chartOptions()" height="300px">
+        </p-chart>
+    </div>
+</div>

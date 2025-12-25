@@ -1,0 +1,51 @@
+<div class="events-page-container">
+    <header class="search-section">
+        <h2 class="sidebar-title">Categories</h2>
+        <app-event-search (searchChange)="onSearch($event)"></app-event-search>
+    </header>
+
+    <div class="results-toolbar">
+        <div class="count-info">
+            Showing <strong>{{ filteredEvents().length }}</strong> events
+        </div>
+        <div class="sort-actions">
+            <span class="label">Sort by:</span>
+            <p-select
+                [options]="sortOptions"
+                [ngModel]="selectedSort()"
+                (onChange)="onSortChange($event.value)"
+                placeholder="Date"
+            >
+            </p-select>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <aside class="filters-sidebar">
+            <app-event-filters (filterChange)="onFilter($event)"></app-event-filters>
+        </aside>
+
+<main class="events-grid-container">
+    @if (isLoading()) {
+        <div class="loading-spinner">...</div>
+    } @else {
+        <div class="events-grid">
+            @for (event of pagedEvents(); track event.id) {
+                <app-event-item [eventUser]="event"></app-event-item>
+            } @empty {
+                <div class="no-results">No events found matching your criteria.</div>
+            }
+        </div>
+
+        <p-paginator 
+            [first]="first()" 
+            [rows]="rows()" 
+            [totalRecords]="filteredEvents().length" 
+            [rowsPerPageOptions]="[12, 24, 48]"
+            (onPageChange)="onPageChange($event)"
+            styleClass="custom-paginator"
+        ></p-paginator>
+    }
+</main>
+    </div>
+</div>

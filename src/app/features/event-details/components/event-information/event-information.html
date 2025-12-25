@@ -1,0 +1,67 @@
+<section class="registration-card" role="region" aria-label="Registration details">
+    <div class="reg-header">
+        <span class="label">Registration Status</span>
+        <span class="status-badge" [class.open]="!event().isFull" [class.closed]="event().isFull">
+            {{ event().isFull ? 'Waitlist' : 'Open' }}
+        </span>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="reg-stats" role="list">
+        <div class="stat-item" role="listitem">
+            <span class="stat-label">Available Spots</span>
+            <span class="stat-value">
+                {{ event().maxCapacity - event().confirmedCount }} / {{ event().maxCapacity }}
+            </span>
+        </div>
+
+        <div class="stat-item" role="listitem">
+            <span class="stat-label">Current Waitlist</span>
+            <span class="stat-value">{{ event().waitlistedCount }} people</span>
+        </div>
+
+        <div class="stat-item" role="listitem">
+            <span class="stat-label">Registration Closes</span>
+            <span class="stat-value">{{ event().startDateTime | date : 'MMM dd, h:mm a' }}</span>
+        </div>
+
+        <div class="stat-item no-border" role="listitem">
+            <span class="stat-label">Your Status</span>
+            <span class="status-badge neutral">
+                {{ event().myRegistrationStatus || 'Not Registered' }}
+            </span>
+        </div>
+    </div>
+
+    <div class="reg-actions">
+        @if (!event().myRegistrationStatus) {
+        <p-button
+            label="Register for This Event"
+            icon="pi pi-calendar-plus"
+            styleClass="w-full register-btn"
+            (onClick)="onRegister()"
+        >
+        </p-button>
+        } @else {
+        <p-button
+            label="Cancel Registration"
+            icon="pi pi-times"
+            styleClass="w-full cancel-btn p-button-outlined p-button-danger"
+            (onClick)="onCancelRegistration()"
+        >
+        </p-button>
+        <p class="status-info-text">
+            You are currently: <strong>{{ event().myRegistrationStatus }}</strong>
+        </p>
+        }
+
+        <div class="terms-box">
+            <i class="pi pi-info-circle" aria-hidden="true"></i>
+            <p class="terms-text">
+                By registering, you agree to attend the full event. Cancellations must be made 48
+                hours in advance.
+            </p>
+        </div>
+    </div>
+</section>

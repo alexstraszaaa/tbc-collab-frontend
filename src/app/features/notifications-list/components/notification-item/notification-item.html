@@ -1,0 +1,41 @@
+<div class="notification-card" [class.unread]="!notification().isRead">
+    <div class="icon-box">
+        <i class="pi pi-info-circle"></i>
+    </div>
+
+    <div class="content-container">
+        <div class="header-row">
+            <div class="title-group">
+                <h3 class="title">{{ notification().title }}</h3>
+                @if (!notification().isRead) { <span class="unread-dot"></span> }
+            </div>
+            <span class="timestamp">{{ notification().createdAt | date : 'shortTime' }}</span>
+        </div>
+
+        <p class="message">{{ notification().message }}</p>
+
+        <div class="meta-row">
+            <div class="meta-item">
+                <i class="pi pi-calendar"></i>
+                <span>{{ notification().createdAt | date : 'mediumDate' }}</span>
+            </div>
+            <div class="meta-item">
+                <i class="pi pi-tag"></i>
+                <span>{{ notification().eventTitle }}</span>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <div class="primary-btns">
+                <button class="btn-dark" [routerLink]="['../events', notification().eventId]" (click)="viewDetails.emit(notification().eventId)">
+                    View Event Details
+                </button>
+            </div>
+            @if (!notification().isRead) {
+            <button class="mark-read-btn" (click)="onMarkRead($event)">
+                <i class="pi pi-eye"></i> Mark as Read
+            </button>
+            }
+        </div>
+    </div>
+</div>

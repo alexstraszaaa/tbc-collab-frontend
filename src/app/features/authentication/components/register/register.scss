@@ -1,0 +1,180 @@
+@use '../../../../shared/ui/styles/variables/palette' as *;
+
+.auth-title {
+    font-size: $font-size-xl;
+    font-weight: 400;
+    color: $primary-dark;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.registration-error-alert {
+    background-color: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: 8px;
+    padding: 0.75rem;
+    color: #b91c1c;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+
+    .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .field {
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+            font-size: $font-size-sm;
+            color: $text-main;
+        }
+
+        .password-hint {
+            font-size: 12px;
+            color: $text-muted;
+            line-height: 1.4;
+        }
+    }
+}
+
+.phone-input-group {
+    display: flex;
+    gap: 0.5rem;
+
+    .phone-field {
+        flex: 1;
+    }
+}
+
+.otp-verification-box {
+    background: $bg-light;
+    border: 1px solid $border-light;
+    border-radius: $radius-md;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+
+    .otp-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: $font-size-sm;
+        color: $text-main;
+    }
+
+    .otp-inputs {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+
+        .otp-box {
+            width: $otp-box-size;
+            height: $otp-box-size;
+            text-align: center;
+            font-size: 1.25rem;
+        }
+    }
+
+    .otp-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: $font-size-sm;
+
+        .timer {
+            color: $text-secondary;
+        }
+    }
+}
+
+.terms-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    line-height: 1.4;
+}
+
+.auth-submit-btn {
+    width: 100% !important;
+    display: block !important;
+}
+
+::ng-deep {
+    .p-button {
+        display: flex;
+        width: 100% !important;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+
+    }
+
+    .otp-send-btn .p-button {
+        background: $bg-button-gray;
+        color: $text-main;
+        border: 1px solid $border-default;
+    }
+
+    .resend-btn .p-button {
+        padding: 0;
+        color: $primary-dark;
+        font-weight: 500;
+        background: none;
+        border: none;
+        width: auto !important;
+    }
+
+    .p-inputtext,
+    .auth-password,
+    .auth-input,
+    .auth-dropdown {
+        width: 100%;
+    }
+
+    .p-inputtext.ng-invalid.ng-touched,
+    .auth-password.ng-invalid.ng-touched .p-inputtext {
+        border-color: #ef4444 !important;
+        &:focus {
+            box-shadow: 0 0 0 1px #ef4444 !important;
+        }
+    }
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: $font-size-xs;
+    margin-top: 0.25rem;
+}
+
+.footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+
+    a {
+        margin-left: 0.5rem;
+        color: $primary-dark;
+        text-decoration: none;
+        font-weight: 500;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
