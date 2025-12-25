@@ -9,7 +9,8 @@ import { EventFilters } from './components/event-filters/event-filters';
 import { Event } from '../../core/services/event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PaginatorModule } from 'primeng/paginator';
-import { tap } from 'rxjs';
+import { filter, tap } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
     selector: 'app-events-list',
@@ -29,6 +30,8 @@ import { tap } from 'rxjs';
 export class EventsList implements OnInit {
     private eventService = inject(Event);
     private destroyRef = inject(DestroyRef);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
 
     private allEvents = signal<IEvent[]>([]);
 
@@ -36,6 +39,8 @@ export class EventsList implements OnInit {
     public selectedCategories = signal<string[]>([]);
     public selectedSort = signal('date');
     public isLoading = this.eventService.loading;
+    public fromDate = signal<Date | null>(null);
+    public toDate = signal<Date | null>(null);
 
     public first = signal(0);
     public rows = signal(5);
@@ -49,6 +54,8 @@ export class EventsList implements OnInit {
         let list = [...this.allEvents()];
         const search = this.searchQuery().toLowerCase();
         const cats = this.selectedCategories();
+        const from = this.fromDate();
+        const to = this.toDate();
 
         if (search) {
             list = list.filter(
@@ -59,7 +66,16 @@ export class EventsList implements OnInit {
         }
 
         if (cats.length > 0) {
-            list = list.filter((e) => cats.includes(e.eventTypeName));
+            list = list.filter((e) => cats.includes(e.categoryName));
+        }
+
+        if (from || to) {
+            list = list.filter((e) => {
+                const eventDate = new Date(e.startDateTime);
+                const isAfterFrom = from ? eventDate >= new Date(from) : true;
+                const isBeforeTo = to ? eventDate <= new Date(to) : true;
+                return isAfterFrom && isBeforeTo;
+            });
         }
 
         list.sort((a, b) => {
@@ -78,6 +94,12 @@ export class EventsList implements OnInit {
     });
 
     ngOnInit(): void {
+        const params = this.route.snapshot.queryParams;
+
+        if (params['search']) this.searchQuery.set(params['search']);
+        if (params['cats']) this.selectedCategories.set(params['cats'].split(','));
+        if (params['from']) this.fromDate.set(new Date(params['from']));
+        if (params['to']) this.toDate.set(new Date(params['to']));
         this.fetchAllEvents();
     }
 
@@ -96,11 +118,15 @@ export class EventsList implements OnInit {
     onSearch(query: string) {
         this.searchQuery.set(query);
         this.first.set(0);
+        this.updateUrl();
     }
 
     onFilter(filterData: any) {
         this.selectedCategories.set(filterData.categories || []);
+        this.fromDate.set(filterData.fromDate);
+        this.toDate.set(filterData.toDate);
         this.first.set(0);
+        this.updateUrl();
     }
 
     onPageChange(event: any) {
@@ -110,5 +136,18 @@ export class EventsList implements OnInit {
 
     onSortChange(value: string) {
         this.selectedSort.set(value);
+    }
+
+    private updateUrl() {
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: {
+                search: this.searchQuery() || null,
+                cats: this.selectedCategories().length ? this.selectedCategories().join(',') : null,
+                from: this.fromDate()?.toISOString().split('T')[0] || null,
+                to: this.toDate()?.toISOString().split('T')[0] || null,
+            },
+            queryParamsHandling: 'merge',
+        });
     }
 }
