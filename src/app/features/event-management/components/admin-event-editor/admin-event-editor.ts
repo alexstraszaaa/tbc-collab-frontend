@@ -14,7 +14,7 @@ import { Fluid } from 'primeng/fluid';
 import { ButtonModule } from 'primeng/button';
 import { Event } from '../../../../core/services/event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize, tap } from 'rxjs';
+import { catchError, EMPTY, finalize, tap } from 'rxjs';
 import { dateRangeValidator } from '../../../../shared/validators/date.validator';
 import { combineDateAndTime, getControlError } from '../../../../shared/utils/control-getter.util';
 import { ImageBackend } from '../../../../shared/services/image';
@@ -309,11 +309,13 @@ export class AdminEventEditor implements OnInit {
         request$
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
-                tap(() => this.router.navigate(['/event-management/list']))
+                tap(() => this.router.navigate(['/event-management/list'])),
+                catchError((err) => {
+                    console.error('Failed to save event!', err);
+                    return EMPTY;
+                })
             )
-            .subscribe({
-                error: (err) => console.error('Failed to save event', err),
-            });
+            .subscribe();
     }
 
     public onImageSelect(event: any): void {

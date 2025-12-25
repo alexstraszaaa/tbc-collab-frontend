@@ -3,7 +3,7 @@
 
     <div class="action-bar" role="toolbar" aria-label="Table actions">
         <div class="right-actions">
-            <span class="count-text" aria-live="polite">Total Events: {{ totalItems() }}</span>
+            <span class="count-text" aria-live="polite">Total Events: {{ filteredEvents().length }}</span>
             <div class="divider" aria-hidden="true"></div>
             <button
                 pButton

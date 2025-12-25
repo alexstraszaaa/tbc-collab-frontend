@@ -127,7 +127,7 @@ export class AdminEventsList implements OnInit {
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
                 tap(() => {
-                    this.allEvents.update((prev: IEvent[]) => prev.filter((e) => e.eventId !== id));
+                    this.allEvents.update((prev: IEvent[]) => prev.filter((e) => e.id !== id));
                 })
             )
             .subscribe();
@@ -154,9 +154,9 @@ export class AdminEventsList implements OnInit {
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
                 tap(() => {
-                    const deletedIds = selected.map((s) => s.eventId);
+                    const deletedIds = selected.map((s) => s.id);
                     this.allEvents.update((prev: IEvent[]) =>
-                        prev.filter((e) => !deletedIds.includes(e.eventId))
+                        prev.filter((e) => !deletedIds.includes(e.id))
                     );
                     this.selectedEvents.set([]);
                 })

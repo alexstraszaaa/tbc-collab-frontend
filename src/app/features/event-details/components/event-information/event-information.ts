@@ -18,10 +18,6 @@ export class EventInformation {
     public event = input.required<IEvent>();
     public registered = output<void>();
 
-    ngOnInit() {
-        console.log(this.event());
-    }
-
     public onRegister(): void {
         const eventId = this.event()?.id;
 
