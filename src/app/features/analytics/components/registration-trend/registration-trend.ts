@@ -1,4 +1,4 @@
-import { Component, signal, computed, effect, input } from '@angular/core';
+import { Component, signal, computed, effect, input, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ChartModule } from 'primeng/chart';
@@ -20,7 +20,7 @@ export class RegistrationTrend {
         { label: 'Year', value: 'year' },
     ]);
 
-    selectedRange = signal('month');
+    selectedRange = model('month');
     readonly chartOptions = signal({
         maintainAspectRatio: false,
         aspectRatio: 0.6,
