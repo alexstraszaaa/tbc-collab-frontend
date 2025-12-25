@@ -1,10 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { INotification } from '../../../../core/models/notification.model';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-notification-item',
-    imports: [CommonModule],
+    imports: [CommonModule,RouterLink],
     templateUrl: './notification-item.html',
     styleUrl: './notification-item.scss',
 })

@@ -14,8 +14,8 @@ export class UpcomingEventItem {
     public userEvent = input.required<IEvent>();
 
     ngOnInit(){
-        console.log(this.userEvent(), `__________________`)
-        console.log(`_______________`)
+        // console.log(this.userEvent(), `__________________`)
+        // console.log(`_______________`)
     }
 
     navigateToDetails(): void {

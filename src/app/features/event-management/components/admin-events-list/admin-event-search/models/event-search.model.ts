@@ -1,5 +1,5 @@
 export interface IEventSearchParams {
-    query?: string;
+    searchKeyword?: string;
     status?: string | null;
     category?: string | null;
     sort?: string | null;

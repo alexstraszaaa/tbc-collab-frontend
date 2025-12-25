@@ -70,10 +70,26 @@
 }
 
 .reg-actions {
-    margin-top: 30px;
     display: flex;
+    align-items: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 1rem;
+    padding-top: 1rem;
+
+    .cancel-btn {
+        margin-bottom: 0.5rem;
+    }
+
+    .status-info-text {
+        font-size: 0.875rem;
+        color: #666;
+        text-align: center;
+        margin: 0;
+
+        strong {
+            color: var(--primary-color);
+        }
+    }
 }
 
 :host ::ng-deep .register-btn {

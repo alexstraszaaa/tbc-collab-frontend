@@ -13,34 +13,16 @@
                     <p-checkbox
                         [inputId]="'cat-' + cat.name"
                         [value]="cat.name"
-                        [(ngModel)]="selectedCats"
+                        [ngModel]="selectedCats()"
+                        (ngModelChange)="selectedCats.set($event)"
                         name="category"
                     >
                     </p-checkbox>
                     <label [for]="'cat-' + cat.name">{{ cat.name }}</label>
                 </div>
+                @if (cat.count) {
                 <span class="count">{{ cat.count }}</span>
-            </div>
-            }
-        </div>
-    </div>
-
-    <div class="filter-group">
-        <h3 class="group-title">Location</h3>
-        <div class="options-list">
-            @for (loc of locations(); track loc.name) {
-            <div class="option-item">
-                <div class="checkbox-wrapper">
-                    <p-checkbox
-                        [inputId]="'loc-' + loc.name"
-                        [value]="loc.name"
-                        [(ngModel)]="selectedLocs"
-                        name="location"
-                    >
-                    </p-checkbox>
-                    <label [for]="'loc-' + loc.name">{{ loc.name }}</label>
-                </div>
-                <span class="count">{{ loc.count }}</span>
+                }
             </div>
             }
         </div>
@@ -53,23 +35,23 @@
                 <label for="from-date">From</label>
                 <p-datePicker
                     inputId="from-date"
-                    [(ngModel)]="fromDate"
-                    placeholder="2025-01-15"
+                    [ngModel]="fromDate()"
+                    (ngModelChange)="fromDate.set($event)"
+                    placeholder="YYYY-MM-DD"
                     dateFormat="yy-mm-dd"
                     appendTo="body"
-                >
-                </p-datePicker>
+                ></p-datePicker>
             </div>
             <div class="input-field">
                 <label for="to-date">To</label>
                 <p-datePicker
                     inputId="to-date"
-                    [(ngModel)]="toDate"
-                    placeholder="2025-02-28"
+                    [ngModel]="toDate()"
+                    (ngModelChange)="toDate.set($event)"
+                    placeholder="YYYY-MM-DD"
                     dateFormat="yy-mm-dd"
                     appendTo="body"
-                >
-                </p-datePicker>
+                ></p-datePicker>
             </div>
         </div>
     </div>

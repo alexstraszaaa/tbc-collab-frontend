@@ -37,4 +37,21 @@ export class EventInformation {
             )
             .subscribe();
     }
+
+    onCancelRegistration() {
+        const registrationId = this.event().myRegistrationId;
+
+        if (!registrationId) {
+            console.error('User is not registered or ID not present');
+            return;
+        }
+
+        this.registrationService
+            .deleteRegistration(registrationId)
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap(() => this.registered.emit())
+            )
+            .subscribe();
+    }
 }

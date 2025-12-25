@@ -39,7 +39,7 @@
             <p-button
                 label="Send OTP"
                 (onClick)="sendOTP()"
-                [disabled]="!registerForm.get('phone')?.valid"
+                [disabled]="!canResend"
                 styleClass="otp-send-btn"
             ></p-button>
         </div>
@@ -116,12 +116,14 @@
 
     <div class="field">
         <label for="department">Department</label>
-        <select pInputText id="department" formControlName="department" class="auth-select">
-            <option value="" disabled selected>Select Department</option>
-            @for (dept of departments; track dept.value) {
-            <option [value]="dept.value">{{ dept.label }}</option>
-            }
-        </select>
+        <p-select
+            formControlName="department"
+            [options]="departments()"
+            optionLabel="name"
+            optionValue="id"
+            placeholder="Select Department"
+            class="w-full"
+        ></p-select>
         @if (getErrorMessage('department')) {
         <small class="error-text">{{ getErrorMessage('department') }}</small>
         }

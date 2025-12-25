@@ -35,16 +35,26 @@
     </div>
 
     <div class="reg-actions">
+        @if (!event().myRegistrationStatus) {
         <p-button
-            [label]="
-                event().myRegistrationStatus ? 'Already Registered' : 'Register for This Event'
-            "
-            [icon]="event().myRegistrationStatus ? 'pi pi-check' : 'pi pi-calendar-plus'"
+            label="Register for This Event"
+            icon="pi pi-calendar-plus"
             styleClass="w-full register-btn"
-            [disabled]="!!event().myRegistrationStatus"
             (onClick)="onRegister()"
         >
         </p-button>
+        } @else {
+        <p-button
+            label="Cancel Registration"
+            icon="pi pi-times"
+            styleClass="w-full cancel-btn p-button-outlined p-button-danger"
+            (onClick)="onCancelRegistration()"
+        >
+        </p-button>
+        <p class="status-info-text">
+            You are currently: <strong>{{ event().myRegistrationStatus }}</strong>
+        </p>
+        }
 
         <div class="terms-box">
             <i class="pi pi-info-circle" aria-hidden="true"></i>

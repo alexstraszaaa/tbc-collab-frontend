@@ -28,7 +28,7 @@ export class TrendingEvents {
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
                 tap((data) => {
-                    console.log(data);
+                    // console.log(data);
                     this.trendingEvents.set(data);
                 })
             )

@@ -27,7 +27,7 @@
 
         <div class="footer-actions">
             <div class="primary-btns">
-                <button class="btn-dark" (click)="viewDetails.emit(notification().eventId)">
+                <button class="btn-dark" [routerLink]="['../events', notification().eventId]" (click)="viewDetails.emit(notification().eventId)">
                     View Event Details
                 </button>
             </div>

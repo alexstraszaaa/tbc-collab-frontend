@@ -1,16 +1,18 @@
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { CheckboxModule } from 'primeng/checkbox';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { IDepartment } from '../../models/departments.model';
 import { passwordMatchValidator } from '../../../../shared/validators/password.validator';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../../core/services/auth';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY, finalize, tap } from 'rxjs';
+import { SelectModule } from 'primeng/select';
+import { DepartmentsBackend } from '../../../../shared/services/departments';
+import { IDepartment } from '../../../../shared/models/department.model';
 @Component({
     selector: 'app-register',
     imports: [
@@ -21,11 +23,12 @@ import { catchError, EMPTY, finalize, tap } from 'rxjs';
         PasswordModule,
         CheckboxModule,
         RouterLink,
+        SelectModule,
     ],
     templateUrl: './register.html',
     styleUrl: './register.scss',
 })
-export class RegisterUser {
+export class RegisterUser implements OnInit {
     private readonly authService = inject(Auth);
     private destroy$ = inject(DestroyRef);
     private router = inject(Router);
@@ -38,6 +41,9 @@ export class RegisterUser {
     public timerValue = signal(this.INITIAL_TIMER);
     private intervalId: any = null;
 
+    private departmentsService = inject(DepartmentsBackend);
+    public departments = signal<IDepartment[]>([]);
+
     public formattedTime = computed(() => {
         const totalSeconds = this.timerValue();
         const minutes = Math.floor(totalSeconds / 60);
@@ -46,12 +52,6 @@ export class RegisterUser {
     });
 
     public canResend = computed(() => this.timerValue() === 0);
-
-    public departments: IDepartment[] = [
-        { label: 'IT', value: 'IT' },
-        { label: 'HR', value: 'HR' },
-        { label: 'Marketing', value: 'MARKETING' },
-    ];
 
     registerForm = new FormGroup(
         {
@@ -109,6 +109,18 @@ export class RegisterUser {
                 this.stopTimer();
             }
         }, 1000);
+    }
+
+    ngOnInit(): void {
+        this.departmentsService
+            .getDepartments()
+            .pipe(
+                takeUntilDestroyed(this.destroy$),
+                tap((data) => {
+                    this.departments.set(data);
+                })
+            )
+            .subscribe();
     }
 
     private stopTimer() {

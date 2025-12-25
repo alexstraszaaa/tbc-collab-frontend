@@ -56,7 +56,7 @@ export class Registration {
     public deleteRegistration(id: number): Observable<IRegistration> {
         return this.http.delete<IRegistration>(`${this.baseUrl}/${id}`);
     }
-
+    
     public promoteUser(id: number): Observable<IRegistration> {
         return this.http.post<IRegistration>(`${this.baseUrl}/${id}/promote`, {});
     }

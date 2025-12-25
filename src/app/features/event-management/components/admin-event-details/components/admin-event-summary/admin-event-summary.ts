@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-admin-event-summary',
-    imports: [CommonModule, TagModule, ButtonModule,RouterLink],
+    imports: [CommonModule, TagModule, ButtonModule, RouterLink],
     templateUrl: './admin-event-summary.html',
     styleUrl: './admin-event-summary.scss',
 })

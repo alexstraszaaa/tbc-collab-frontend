@@ -38,7 +38,7 @@
                 </div>
                 <span class="going-text">{{ event().confirmedCount }} going</span>
             </div>
-            <button class="register-btn" aria-label="Register for event">Register</button>
+            <button class="register-btn" aria-label="Register for event" [routerLink]="['/events', event().id]">Register</button>
         </div>
     </ng-template>
 </p-card>

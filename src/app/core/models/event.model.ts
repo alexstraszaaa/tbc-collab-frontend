@@ -22,6 +22,7 @@ export interface IEvent {
     speakers: ISpeaker[];
     myRegistrationStatus?: string;
     categoryId: string;
+    myRegistrationId?: number;
 }
 
 export interface IEventQueryParams {

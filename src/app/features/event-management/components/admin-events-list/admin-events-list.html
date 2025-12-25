@@ -28,12 +28,11 @@
     <div class="table-container">
         <p-table
             #dt
-            [value]="events()"
+            [value]="filteredEvents()"
             [selection]="selectedEvents()"
             (selectionChange)="selectedEvents.set($event)"
             dataKey="id"
-            [lazy]="true"
-            (onLazyLoad)="onPageChange($event)"
+            [lazy]="false"
             [paginator]="true"
             [rows]="pageSize()"
             [totalRecords]="totalItems()"
@@ -84,7 +83,7 @@
                     <td>{{ event.location?.venueName }}</td>
                     <td>
                         <p-tag
-                            [value]="event.eventTypeName"
+                            [value]="event.categoryName"
                             severity="secondary"
                             class="category-tag"
                         />
