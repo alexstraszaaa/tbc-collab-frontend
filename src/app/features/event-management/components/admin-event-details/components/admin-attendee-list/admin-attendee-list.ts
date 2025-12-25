@@ -8,11 +8,9 @@ import { TagModule } from 'primeng/tag';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { SelectButtonModule } from 'primeng/selectbutton';
-import { IParticipant } from '../../../../../../shared/models/participant.model';
-import { Event } from '../../../../../../core/services/event';
 import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { Registration } from '../../../../../../core/services/registration';
 
 @Component({
@@ -59,7 +57,6 @@ export class AdminAttendeeList implements OnInit {
         const size = event?.rows ?? 10;
 
         const status = this.filterStatus();
-        console.log(status);
 
         this.registrationService
             .getEventParticipants(this.eventId, status, page, size)
@@ -68,6 +65,7 @@ export class AdminAttendeeList implements OnInit {
                 tap((res) => {
                     this.participants.set(res.items);
                     this.totalRecords.set(res.total);
+                    console.log(res.items);
                 })
             )
             .subscribe();

@@ -19,5 +19,5 @@ export interface RegisterRequest {
     firstName: string;
     lastName: string;
     phoneNumber: string;
-    department: string;
+    departmentId: string | number;
 }
