@@ -37,4 +37,8 @@ export class EventInformation {
             )
             .subscribe();
     }
+
+    onCancelRegistration() {
+        console.log('Registration cancelled');
+    }
 }

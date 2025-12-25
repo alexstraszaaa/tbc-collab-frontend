@@ -27,7 +27,7 @@
         />
 
         <p-select
-            [options]="categoryOptions"
+            [options]="categoryOptions()"
             [(ngModel)]="selectedCategory"
             (onChange)="emitSearch()"
             optionLabel="label"

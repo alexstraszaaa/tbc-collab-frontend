@@ -1,5 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, effect, inject, OnInit, signal, ViewChild } from '@angular/core';
+import {
+    Component,
+    computed,
+    DestroyRef,
+    effect,
+    inject,
+    OnInit,
+    signal,
+    ViewChild,
+} from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TagModule } from 'primeng/tag';
@@ -31,79 +40,85 @@ export class AdminEventsList implements OnInit {
     private eventService = inject(Event);
     private destroyRef = inject(DestroyRef);
 
-    public events = signal<IEvent[]>([]);
+    private allEvents = signal<IEvent[]>([]);
+
+    public currentFilters = signal<IEventSearchParams>({});
+    public isLoading = this.eventService.loading;
+    public selectedEvents = signal<IEvent[]>([]);
+
     public totalItems = signal(0);
     public pageSize = signal(10);
     public currentPage = signal(1);
 
-    public selectedEvents = signal<IEvent[]>([]);
-    public isLoading = this.eventService.loading;
+    public filteredEvents = computed(() => {
+        let list = [...this.allEvents()];
+        const filters = this.currentFilters();
+        const search = (filters.searchKeyword || '').toLowerCase();
 
-    public currentSearchParams = signal<IEventSearchParams>({});
-    public currentFilters = signal<IEventSearchParams>({});
+        if (search) {
+            list = list.filter(
+                (e) =>
+                    e.title.toLowerCase().includes(search) ||
+                    e.description?.toLowerCase().includes(search) ||
+                    e.location?.venueName?.toLowerCase().includes(search)
+            );
+        }
 
-    // constructor() {
-    //     effect(() => {
-    //         console.log(this.events());
-    //     });
-    // }
+        if (filters.status) {
+            const now = new Date();
+            if (filters.status === 'upcoming') {
+                list = list.filter((e) => new Date(e.startDateTime) > now);
+            } else if (filters.status === 'past') {
+                list = list.filter((e) => new Date(e.startDateTime) < now);
+            }
+        }
+
+        if (filters.category) {
+            list = list.filter(
+                (e) => e.categoryName?.toLowerCase() === filters.category?.toLowerCase()
+            );
+        }
+
+        if (filters.sort) {
+            list.sort((a, b) => {
+                const dateA = new Date(a.startDateTime).getTime();
+                const dateB = new Date(b.startDateTime).getTime();
+                if (filters.sort === 'date_desc') return dateB - dateA;
+                if (filters.sort === 'date_asc') return dateA - dateB;
+                if (filters.sort === 'title_asc') return a.title.localeCompare(b.title);
+                return 0;
+            });
+        }
+
+        return list;
+    });
 
     ngOnInit(): void {
-        this.loadEvents(this.currentPage(), this.pageSize());
+        this.fetchAllEvents();
     }
 
-    private loadEvents(
-        page: number,
-        size: number,
-        params: IEventSearchParams = this.currentFilters()
-    ): void {
+    private fetchAllEvents(): void {
         this.eventService
-            .getAdminPagedEvents(page, size, params)
+            .getAdminPagedEvents(1, 1000, {})
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
-                tap((response) => {
-                    this.events.set(response.events);
-                    this.totalItems.set(response.totalItems);
+                tap((res) => {
+                    this.allEvents.set(res.events || []);
                 })
             )
             .subscribe();
     }
-    public onPageChange(event: any): void {
-        const page = event.first / event.rows + 1;
-        this.pageSize.set(event.rows);
-        this.currentPage.set(page);
-
-        this.loadEvents(page, event.rows, this.currentFilters());
-    }
 
     public exportCSV() {
         if (!this.dt) return;
-
-        this.dt.columns = [
-            { field: 'title', header: 'Event Title' },
-            { field: 'startDateTime', header: 'Start Date' },
-            { field: 'location.venueName', header: 'Location' },
-            { field: 'eventTypeName', header: 'Category' },
-        ];
-
-        const selected = this.selectedEvents();
-
-        if (selected && selected.length > 0) {
-            this.dt.exportCSV({ selectionOnly: true });
-        } else {
-            this.dt.exportCSV();
-        }
+        this.dt.exportCSV({ selectionOnly: this.selectedEvents().length > 0 });
     }
 
     public getCapacityValue(event: IEvent): number {
         const max = event.capacitySettings?.maxCapacity ?? event.maxCapacity ?? 0;
         const confirmed = event.confirmedCount;
-
         if (!max || max === 0) return 0;
-
-        const percentage = Math.round((confirmed / max) * 100);
-
-        return percentage > 100 ? 100 : percentage;
+        return Math.min(Math.round((confirmed / max) * 100), 100);
     }
 
     public deleteEvent(id: number) {
@@ -112,8 +127,7 @@ export class AdminEventsList implements OnInit {
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
                 tap(() => {
-                    this.events.update((prev) => prev.filter((e) => e.eventId !== id));
-                    this.totalItems.update((val) => val - 1);
+                    this.allEvents.update((prev: IEvent[]) => prev.filter((e) => e.eventId !== id));
                 })
             )
             .subscribe();
@@ -121,18 +135,16 @@ export class AdminEventsList implements OnInit {
 
     public onSearchChanged(params: IEventSearchParams) {
         this.currentFilters.set(params);
-        this.currentPage.set(1);
-
         if (this.dt) {
             this.dt.first = 0;
         }
-
-        this.loadEvents(1, this.pageSize(), params);
     }
 
     public deleteSelectedEvents(): void {
         const selected = this.selectedEvents();
-        if (selected.length === 0) return;
+        if (selected.length === 0) {
+            return;
+        }
 
         const deleteRequests = selected.map((event) =>
             this.eventService.deleteEventById(event.eventId)
@@ -143,13 +155,9 @@ export class AdminEventsList implements OnInit {
                 takeUntilDestroyed(this.destroyRef),
                 tap(() => {
                     const deletedIds = selected.map((s) => s.eventId);
-
-                    this.events.update((prev) =>
+                    this.allEvents.update((prev: IEvent[]) =>
                         prev.filter((e) => !deletedIds.includes(e.eventId))
                     );
-
-                    this.totalItems.update((val) => val - deletedIds.length);
-
                     this.selectedEvents.set([]);
                 })
             )

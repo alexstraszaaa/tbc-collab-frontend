@@ -1,7 +1,6 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Select } from 'primeng/select';
 import { ButtonModule } from 'primeng/button';
 import { KpiCard } from './components/kpi-card/kpi-card';
 import { RegistrationTrend } from './components/registration-trend/registration-trend';
@@ -23,7 +22,6 @@ import {
     imports: [
         CommonModule,
         FormsModule,
-        Select,
         ButtonModule,
         KpiCard,
         RegistrationTrend,
