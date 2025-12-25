@@ -1,29 +1,13 @@
 stages:
-  - docker_build_push
   - e2e_test
+  - docker_build_push
+
 
 
 
 variables:
   IMAGE_NAME: jaffarra/angular-frontend
  
-
-
-docker_build_push:
-  stage: docker_build_push
-  tags:
-    - tbc-collab
-
-  before_script:
-
-    # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
-  script:
-    - docker build -t jaffarra/angular-frontend:latest .
-    - docker push jaffarra/angular-frontend:latest
-
-  only:
-    - dev
-
 
 e2e_test:
   stage: e2e_test
@@ -53,6 +37,23 @@ e2e_test:
 
   only:
     - dev
+
+docker_build_push:
+  stage: docker_build_push
+  tags:
+    - tbc-collab
+
+  before_script:
+
+    # - echo $DOCKERHUB_PASSWORD | docker login -u jaffarra -p $DOCKERHUB_PASSWORD --password-stdin
+  script:
+    - docker build -t jaffarra/angular-frontend:latest .
+    - docker push jaffarra/angular-frontend:latest
+
+  only:
+    - dev
+
+
 
 # --------------------
 # Deploy to TEST
