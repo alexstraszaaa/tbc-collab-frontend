@@ -13,9 +13,6 @@ export class EventItem {
     private router = inject(Router);
     public eventUser = input.required<IEvent>();
 
-    ngOnInit() {
-        console.log(this.eventUser());
-    }
 
     navigateToDetails() {
         console.log(this.eventUser());
