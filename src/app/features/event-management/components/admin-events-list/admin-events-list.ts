@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TagModule } from 'primeng/tag';
@@ -7,10 +7,11 @@ import { Table, TableModule } from 'primeng/table';
 import { IEvent } from '../../../../core/models/event.model';
 import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Event } from '../../../../core/services/event';
-import { forkJoin, tap } from 'rxjs';
+import { finalize, forkJoin, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ImageBackend } from '../../../../shared/services/image';
 @Component({
     selector: 'app-admin-events-list',
     imports: [
@@ -41,6 +42,13 @@ export class AdminEventsList implements OnInit {
 
     public currentSearchParams = signal<IEventSearchParams>({});
     public currentFilters = signal<IEventSearchParams>({});
+
+
+    // constructor() {
+    //     effect(() => {
+    //         console.log(this.events());
+    //     });
+    // }
 
     ngOnInit(): void {
         this.loadEvents(this.currentPage(), this.pageSize());
@@ -90,7 +98,7 @@ export class AdminEventsList implements OnInit {
     }
 
     public getCapacityValue(event: IEvent): number {
-        const max = event.maxCapacity;
+        const max = event.capacitySettings?.maxCapacity ?? event.maxCapacity ?? 0;
         const confirmed = event.confirmedCount;
 
         if (!max || max === 0) return 0;
@@ -149,4 +157,5 @@ export class AdminEventsList implements OnInit {
             )
             .subscribe();
     }
+
 }

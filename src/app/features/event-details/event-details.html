@@ -7,9 +7,7 @@
 
             @if (e.activities && e.activities.length > 0) {
             <app-event-agenda [agenda]="e.activities"></app-event-agenda>
-            } 
-            
-            @if (e.speakers && e.speakers.length > 0) {
+            } @if (e.speakers && e.speakers.length > 0) {
             <app-event-organizer [speakers]="e.speakers"></app-event-organizer>
             }
 
@@ -17,7 +15,8 @@
         </div>
 
         <aside class="sidebar-column">
-            <app-event-information [event]="e"></app-event-information>
+            <app-event-information [event]="e" (registered)="onRegistrationUpdate()">
+            </app-event-information>
 
             <app-event-featured
                 [organizer]="{

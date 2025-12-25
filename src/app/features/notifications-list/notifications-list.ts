@@ -1,71 +1,9 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { NotificationFilters } from './components/notification-filters/notification-filters';
 import { NotificationItem } from './components/notification-item/notification-item';
-import { INotification } from './models/notification.model';
-
-export const MOCK_NOTIFICATIONS: INotification[] = [
-    {
-        id: 'n1',
-        type: 'registration',
-        title: 'Registration Confirmed',
-        message:
-            'You have successfully registered for the Annual Team Building Summit scheduled for January 18, 2025 at 09:00 AM.',
-        timestamp: '2 hours ago',
-        eventDate: 'Jan 18, 2025',
-        eventTime: '09:00 AM',
-        location: 'Grand Conference Hall',
-        isRead: false,
-    },
-    {
-        id: 'n2',
-        type: 'reminder',
-        title: 'Event Reminder',
-        message:
-            'The Q1 Product Strategy Sync starts in 30 minutes. Please ensure your microphone is working.',
-        timestamp: '4 hours ago',
-        eventDate: 'Feb 05, 2025',
-        eventTime: '10:30 AM',
-        location: 'Microsoft Teams',
-        isRead: false,
-    },
-    {
-        id: 'n3',
-        type: 'update',
-        title: 'Event Update',
-        message: 'The location for AI in Enterprise Conference has been moved to Tech Lab 1.',
-        timestamp: '1 day ago',
-        eventDate: 'Mar 12, 2025',
-        eventTime: '08:00 AM',
-        location: 'Silicon Valley Tech Hub',
-        isRead: false,
-    },
-    ...Array.from({ length: 12 }).map((_, i): INotification => {
-        const id = i + 4;
-        const types: ('registration' | 'reminder' | 'update')[] = [
-            'registration',
-            'reminder',
-            'update',
-        ];
-        const currentType = types[i % 3];
-
-        return {
-            id: `n${id}`,
-            type: currentType,
-            title:
-                currentType === 'registration'
-                    ? 'Registration Confirmed'
-                    : currentType === 'reminder'
-                    ? 'Upcoming Event'
-                    : 'Schedule Change',
-            message: `This is a mock ${currentType} notification for testing the notifications list layout and filtering logic.`,
-            timestamp: `${id} hours ago`,
-            eventDate: 'Jan 25, 2025',
-            eventTime: '06:00 PM',
-            location: 'The Sky Lounge',
-            isRead: true,
-        };
-    }),
-];
+import { INotification } from '../../core/models/notification.model';
+import { Notification } from '../../core/services/notification';
+import { finalize, tap } from 'rxjs';
 
 @Component({
     selector: 'app-notifications-list',
@@ -73,35 +11,95 @@ export const MOCK_NOTIFICATIONS: INotification[] = [
     templateUrl: './notifications-list.html',
     styleUrl: './notifications-list.scss',
 })
-export class NotificationsList {
-    private allNotifications = signal<INotification[]>(MOCK_NOTIFICATIONS);
+export class NotificationsList implements OnInit {
+    private notificationService = inject(Notification);
 
-    public visibleCount = signal(5);
-    public step = 5;
+    private allNotifications = signal<INotification[]>([]);
+    public activeFilter = signal('all');
+    public activeSort = signal('date');
+    public isLoading = signal(false);
+
+    public visibleCount = signal(10);
+    private readonly pageSize = 10;
+
+    ngOnInit() {
+        this.loadNotifications();
+    }
+
+    loadNotifications() {
+        this.isLoading.set(true);
+        this.notificationService
+            .getNotifications(1, 100)
+            .pipe(
+                finalize(() => this.isLoading.set(false)),
+                tap((res) => this.allNotifications.set(res.notifications))
+            )
+            .subscribe();
+    }
+
+    public filteredNotifications = computed(() => {
+        let list = [...this.allNotifications()];
+        const filter = this.activeFilter();
+        const sort = this.activeSort();
+
+        if (filter === 'unread') {
+            list = list.filter((n) => !n.isRead);
+        } else if (filter !== 'all') {
+            list = list.filter((n) => n.type === filter);
+        }
+
+        list.sort((a, b) => {
+            if (sort === 'date' || sort === 'recent') {
+                return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+            } else {
+                return a.title.localeCompare(b.title);
+            }
+        });
+
+        return list;
+    });
 
     public groupedNotifications = computed(() => {
-        const visible = this.allNotifications().slice(0, this.visibleCount());
-
-        const groups: { [key: string]: INotification[] } = {};
+        const visible = this.filteredNotifications().slice(0, this.visibleCount());
+        const groups: Record<string, INotification[]> = {};
 
         visible.forEach((noti) => {
-            const dateKey = noti.id === 'n1' || noti.id === 'n2' ? 'Today' : 'Earlier this week';
-            if (!groups[dateKey]) groups[dateKey] = [];
-            groups[dateKey].push(noti);
+            const date = new Date(noti.createdAt);
+            const today = new Date();
+            let key = 'Earlier';
+
+            if (date.toDateString() === today.toDateString()) key = 'Today';
+            else if (date > new Date(today.setDate(today.getDate() - 7))) key = 'Recent';
+
+            if (!groups[key]) groups[key] = [];
+            groups[key].push(noti);
         });
 
         return Object.entries(groups);
     });
 
-    public hasMore = computed(() => this.visibleCount() < this.allNotifications().length);
+    handleMarkRead(id: number) {
+        this.notificationService.markAsRead(id).subscribe(() => {
+            this.allNotifications.update((list) =>
+                list.map((n) => (n.id === id ? { ...n, isRead: true } : n))
+            );
+        });
+    }
+
+    public hasMore = computed(() => this.visibleCount() < this.filteredNotifications().length);
 
     public loadMore() {
-        this.visibleCount.update((count) => count + this.step);
+        this.visibleCount.update((prev) => prev + this.pageSize);
     }
 
-    public handleMarkRead(id: string) {
-        this.allNotifications.update((list) =>
-            list.map((n) => (n.id === id ? { ...n, isRead: true } : n))
-        );
-    }
+    public notificationStats = computed(() => {
+        const all = this.allNotifications();
+        return {
+            all: all.length,
+            unread: all.filter((n) => !n.isRead).length,
+            Registration: all.filter((n) => n.type === 'Registration').length,
+            Waitlisted: all.filter((n) => n.type === 'Waitlisted').length,
+            Cancelled: all.filter((n) => n.type === 'Cancelled').length,
+        };
+    });
 }

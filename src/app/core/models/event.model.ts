@@ -16,10 +16,12 @@ export interface IEvent {
     isFull: boolean;
     tags: string[];
     createdBy: string;
-    category: number;
+    category?:number;
+    categoryName: string;
     activities: IActivity[];
     speakers: ISpeaker[];
     myRegistrationStatus?: string;
+    categoryId: string;
 }
 
 export interface IEventQueryParams {

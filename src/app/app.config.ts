@@ -10,6 +10,7 @@ import { MyCustomPreset } from './shared/ui/styles/my-theme-preset';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './core/interceptors/auth-interceptor';
+import { loadingInterceptor } from './core/interceptors/loading-interceptor';
 export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
@@ -24,6 +25,6 @@ export const appConfig: ApplicationConfig = {
                 },
             },
         }),
-        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClient(withInterceptors([authInterceptor,loadingInterceptor])),
     ],
 };

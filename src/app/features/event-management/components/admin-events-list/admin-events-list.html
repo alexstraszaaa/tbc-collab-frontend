@@ -92,15 +92,24 @@
                     <td>
                         <div class="reg-cell">
                             <span>
-                                {{ event.confirmedCount ?? 0 }} / {{ event.maxCapacity ?? 0 }}
+                                {{ event.confirmedCount ?? 0 }} /
+                                {{ event.capacitySettings?.maxCapacity ?? event.maxCapacity ?? 0 }}
                             </span>
                             <p-progressBar [value]="getCapacityValue(event)" [showValue]="false" />
                         </div>
                     </td>
                     <td>
                         <div class="capacity-cell">
-                            <span>{{ getCapacityValue(event) }}%</span>
-                            <small>{{ event.maxCapacity - event.confirmedCount }} spots left</small>
+                            <span class="percentage-text">{{ getCapacityValue(event) }}%</span>
+                            <small class="spots-text">
+                                {{
+                                    (event.capacitySettings?.maxCapacity ??
+                                        event.maxCapacity ??
+                                        0) -
+                                        (event.confirmedCount ?? 0)
+                                }}
+                                spots left
+                            </small>
                         </div>
                     </td>
                     <td>

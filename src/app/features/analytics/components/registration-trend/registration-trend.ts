@@ -1,8 +1,9 @@
-import { Component, signal, computed, effect } from '@angular/core';
+import { Component, signal, computed, effect, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ChartModule } from 'primeng/chart';
 import { SelectButtonModule } from 'primeng/selectbutton';
+import { IRegistrationTimeline } from '../../../../core/models/analytics.model';
 
 @Component({
     selector: 'app-registration-trend',
@@ -11,6 +12,8 @@ import { SelectButtonModule } from 'primeng/selectbutton';
     styleUrl: './registration-trend.scss',
 })
 export class RegistrationTrend {
+    data = input.required<IRegistrationTimeline[]>();
+
     readonly timeRangeOptions = signal([
         { label: 'Week', value: 'week' },
         { label: 'Month', value: 'month' },
@@ -24,8 +27,6 @@ export class RegistrationTrend {
         plugins: {
             legend: { display: false },
             tooltip: {
-                mode: 'index',
-                intersect: false,
                 backgroundColor: '#171717',
                 padding: 12,
                 cornerRadius: 8,
@@ -34,60 +35,37 @@ export class RegistrationTrend {
         scales: {
             x: {
                 grid: { display: false },
-                ticks: { color: '#737373', font: { size: 12 } },
+                ticks: { color: '#737373', font: { size: 11 } },
             },
             y: {
+                beginAtZero: true,
                 border: { display: false },
                 grid: { color: '#f5f5f5' },
-                ticks: { color: '#737373', stepSize: 20 },
+                ticks: { color: '#737373', font: { size: 11 } },
             },
         },
     });
 
     readonly chartData = computed(() => {
-        const range = this.selectedRange();
-
-        const datasets = {
-            week: {
-                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                data: [45, 52, 38, 65, 48, 23, 15],
-            },
-            month: {
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                data: [120, 150, 135, 180],
-            },
-            year: {
-                labels: [
-                    'Jan',
-                    'Feb',
-                    'Mar',
-                    'Apr',
-                    'May',
-                    'Jun',
-                    'Jul',
-                    'Aug',
-                    'Sep',
-                    'Oct',
-                    'Nov',
-                    'Dec',
-                ],
-                data: [450, 520, 600, 580, 720, 850, 910, 880, 950, 1100, 1050, 1200],
-            },
-        }[range as 'week' | 'month' | 'year'];
+        const timeline = this.data();
 
         return {
-            labels: datasets.labels,
+            labels: timeline.map((item) => {
+                const date = new Date(item.date);
+                return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            }),
             datasets: [
                 {
-                    label: 'Registrations',
-                    data: datasets.data,
+                    label: 'Cumulative Registrations',
+                    data: timeline.map((item) => item.cumulativeRegistrations),
                     fill: true,
                     borderColor: '#171717',
-                    borderWidth: 3,
+                    backgroundColor: 'rgba(23, 23, 23, 0.05)',
                     tension: 0.4,
-                    pointRadius: 0,
-                    pointHoverRadius: 6,
-                    backgroundColor: 'rgba(23, 23, 23, 0.03)',
+                    pointRadius: 4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#171717',
+                    pointBorderWidth: 2,
                 },
             ],
         };

@@ -1,14 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { ICategory } from './interfaces/browse-category.interface';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { CategoryItem } from './category-item/category-item';
-
-const MOCK_CATEGORIES: ICategory[] = [
-    { id: 'c1', name: 'Team Building', count: 12, icon: 'pi pi-users' },
-    { id: 'c2', name: 'Workshops', count: 8, icon: 'pi pi-ticket' },
-    { id: 'c3', name: 'Conferences', count: 5, icon: 'pi pi-megaphone' },
-    { id: 'c4', name: 'Networking', count: 15, icon: 'pi pi-comments' },
-    { id: 'c5', name: 'Training', count: 6, icon: 'pi pi-book' },
-];
+import { ICategory } from '../../../../shared/models/category.model';
+import { Event } from '../../../../core/services/event';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, EMPTY, tap } from 'rxjs';
 
 @Component({
     selector: 'app-browse-category',
@@ -16,6 +11,28 @@ const MOCK_CATEGORIES: ICategory[] = [
     templateUrl: './browse-category.html',
     styleUrl: './browse-category.scss',
 })
-export class BrowseCategory {
-    public categories = signal<ICategory[]>(MOCK_CATEGORIES);
+export class BrowseCategory implements OnInit {
+    private eventService = inject(Event);
+    private destroyRef = inject(DestroyRef);
+    public categories = signal<ICategory[]>([]);
+
+    ngOnInit(): void {
+        this.fetchCategories();
+    }
+
+    private fetchCategories(): void {
+        this.eventService
+            .getCategories()
+            .pipe(
+                takeUntilDestroyed(this.destroyRef),
+                tap((data) => {
+                    this.categories.set(data);
+                }),
+                catchError((err) => {
+                    console.error('There was error', err);
+                    return EMPTY;
+                })
+            )
+            .subscribe();
+    }
 }

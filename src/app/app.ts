@@ -1,16 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SliderModule } from 'primeng/slider';
-
+import { Loading } from './core/services/loading';
+import { ProgressSpinner } from 'primeng/progressspinner';
 @Component({
     selector: 'app-root',
-    imports: [RouterOutlet, SliderModule, FormsModule],
+    imports: [RouterOutlet, ProgressSpinner],
     templateUrl: './app.html',
     styleUrl: './app.scss',
 })
 export class App {
-    value!: string;
-    isLoggedIn: boolean = localStorage.getItem('currentUser') ? true : false;
     protected readonly title = signal('event-management');
+    protected loadingService = inject(Loading);
 }
