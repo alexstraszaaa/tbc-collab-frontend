@@ -2,92 +2,113 @@ import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angula
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SelectModule } from 'primeng/select';
-import { IEvent, IEventQueryParams } from '../../core/models/event.model';
+import { IEvent } from '../../core/models/event.model';
 import { EventSearch } from './components/event-search/event-search';
 import { EventItem } from './components/event-item/event-item';
 import { EventFilters } from './components/event-filters/event-filters';
-import { ActivatedRoute, Router } from '@angular/router';
 import { Event } from '../../core/services/event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { PaginatorModule } from 'primeng/paginator';
 import { tap } from 'rxjs';
 
 @Component({
     selector: 'app-events-list',
     standalone: true,
-    imports: [CommonModule, EventSearch, EventItem, EventFilters, FormsModule, SelectModule],
+    imports: [
+        CommonModule,
+        EventSearch,
+        EventItem,
+        EventFilters,
+        FormsModule,
+        SelectModule,
+        PaginatorModule,
+    ],
     templateUrl: './events-list.html',
     styleUrl: './events-list.scss',
 })
 export class EventsList implements OnInit {
     private eventService = inject(Event);
-    private route = inject(ActivatedRoute);
-    private router = inject(Router);
     private destroyRef = inject(DestroyRef);
 
-    public events = signal<IEvent[]>([]);
-    public isLoading = this.eventService.loading;
+    private allEvents = signal<IEvent[]>([]);
 
     public searchQuery = signal('');
+    public selectedCategories = signal<string[]>([]);
     public selectedSort = signal('date');
+    public isLoading = this.eventService.loading;
 
-    public sortOptions = [
-        { label: 'Date', value: 'startDateTime' },
-        { label: 'Title', value: 'title' },
+    public first = signal(0);
+    public rows = signal(5);
+
+    public readonly sortOptions = [
+        { label: 'Date', value: 'date' },
+        { label: 'Name (A-Z)', value: 'title' },
     ];
 
+    public filteredEvents = computed(() => {
+        let list = [...this.allEvents()];
+        const search = this.searchQuery().toLowerCase();
+        const cats = this.selectedCategories();
+
+        if (search) {
+            list = list.filter(
+                (e) =>
+                    e.title.toLowerCase().includes(search) ||
+                    e.description?.toLowerCase().includes(search)
+            );
+        }
+
+        if (cats.length > 0) {
+            list = list.filter((e) => cats.includes(e.eventTypeName));
+        }
+
+        list.sort((a, b) => {
+            if (this.selectedSort() === 'date') {
+                return new Date(b.startDateTime).getTime() - new Date(a.startDateTime).getTime();
+            }
+            return a.title.localeCompare(b.title);
+        });
+
+        return list;
+    });
+
+    public pagedEvents = computed(() => {
+        const start = this.first();
+        return this.filteredEvents().slice(start, start + this.rows());
+    });
+
     ngOnInit(): void {
-        this.route.queryParams
+        this.fetchAllEvents();
+    }
+
+    private fetchAllEvents(): void {
+        this.eventService
+            .getEvents({ pageNumber: 1, pageSize: 1000 })
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
-                tap((params) => {
-                    this.searchQuery.set(params['search'] || '');
-                    this.fetchEventsFromBackend(params);
+                tap((data) => {
+                    this.allEvents.set(data || []);
                 })
             )
             .subscribe();
     }
 
-    private fetchEventsFromBackend(params: any): void {
-        const queryParams: IEventQueryParams = {
-            searchKeyword: params['search'] || undefined,
-            eventTypeId: params['cats'] ? Number(params['cats'].split(',')[0]) : undefined,
-            location: params['locs'] || undefined,
-            pageNumber: params['page'] ? Number(params['page']) : 1,
-            pageSize: 10,
-        };
-
-        this.eventService
-            .getEvents(queryParams)
-            .pipe(tap((data) => this.events.set(data)))
-            .subscribe();
-    }
-
     onSearch(query: string) {
-        this.updateUrl({ search: query || null, page: 1 });
+        this.searchQuery.set(query);
+        this.first.set(0);
     }
 
     onFilter(filterData: any) {
-        this.updateUrl({
-            cats: filterData.categories?.length ? filterData.categories.join(',') : null,
-            locs: filterData.locations?.length ? filterData.locations.join(',') : null,
-            page: 1,
-        });
+        this.selectedCategories.set(filterData.categories || []);
+        this.first.set(0);
     }
 
-    private updateUrl(params: any) {
-        this.router.navigate([], {
-            relativeTo: this.route,
-            queryParams: params,
-            queryParamsHandling: 'merge',
-        });
+    onPageChange(event: any) {
+        this.first.set(event.first);
+        this.rows.set(event.rows);
     }
 
     onSortChange(value: string) {
         this.selectedSort.set(value);
-        this.router.navigate([], {
-            relativeTo: this.route,
-            queryParams: { sort: value },
-            queryParamsHandling: 'merge',
-        });
     }
 }

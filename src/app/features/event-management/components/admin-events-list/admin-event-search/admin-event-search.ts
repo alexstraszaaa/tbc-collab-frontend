@@ -64,7 +64,7 @@ export class AdminEventSearch {
 
     emitSearch() {
         this.searchChange.emit({
-            query: this.query(),
+            searchKeyword: this.query(),
             status: this.selectedStatus(),
             category: this.selectedCategory(),
             sort: this.selectedSort(),

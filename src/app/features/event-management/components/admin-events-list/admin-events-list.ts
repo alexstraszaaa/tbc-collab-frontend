@@ -9,9 +9,8 @@ import { AdminEventSearch } from './admin-event-search/admin-event-search';
 import { IEventSearchParams } from './admin-event-search/models/event-search.model';
 import { RouterLink } from '@angular/router';
 import { Event } from '../../../../core/services/event';
-import { finalize, forkJoin, tap } from 'rxjs';
+import { forkJoin, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ImageBackend } from '../../../../shared/services/image';
 @Component({
     selector: 'app-admin-events-list',
     imports: [
@@ -42,7 +41,6 @@ export class AdminEventsList implements OnInit {
 
     public currentSearchParams = signal<IEventSearchParams>({});
     public currentFilters = signal<IEventSearchParams>({});
-
 
     // constructor() {
     //     effect(() => {
@@ -157,5 +155,4 @@ export class AdminEventsList implements OnInit {
             )
             .subscribe();
     }
-
 }

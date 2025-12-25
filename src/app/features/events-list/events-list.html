@@ -6,7 +6,7 @@
 
     <div class="results-toolbar">
         <div class="count-info">
-            Showing <strong>{{ events().length }}</strong> events
+            Showing <strong>{{ filteredEvents().length }}</strong> events
         </div>
         <div class="sort-actions">
             <span class="label">Sort by:</span>
@@ -25,24 +25,27 @@
             <app-event-filters (filterChange)="onFilter($event)"></app-event-filters>
         </aside>
 
-        <main class="events-grid-container">
-            @if (isLoading()) {
-            <div class="loading-spinner">
-                <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
-                <p>Fetching events...</p>
-            </div>
-            } @else {
-            <div class="events-grid">
-                @for (event of events(); track event.id) { @if (event) {
+<main class="events-grid-container">
+    @if (isLoading()) {
+        <div class="loading-spinner">...</div>
+    } @else {
+        <div class="events-grid">
+            @for (event of pagedEvents(); track event.id) {
                 <app-event-item [eventUser]="event"></app-event-item>
-                } } @empty {
-                <div class="no-results">
-                    <i class="pi pi-search"></i>
-                    <p>No events found matching your criteria.</p>
-                </div>
-                }
-            </div>
+            } @empty {
+                <div class="no-results">No events found matching your criteria.</div>
             }
-        </main>
+        </div>
+
+        <p-paginator 
+            [first]="first()" 
+            [rows]="rows()" 
+            [totalRecords]="filteredEvents().length" 
+            [rowsPerPageOptions]="[12, 24, 48]"
+            (onPageChange)="onPageChange($event)"
+            styleClass="custom-paginator"
+        ></p-paginator>
+    }
+</main>
     </div>
 </div>
