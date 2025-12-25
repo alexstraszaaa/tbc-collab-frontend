@@ -11,6 +11,7 @@ variables:
 
 
 
+
 e2e_test:
   stage: e2e_test
   tags:
