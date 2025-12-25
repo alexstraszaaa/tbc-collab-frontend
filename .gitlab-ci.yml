@@ -9,6 +9,7 @@ variables:
   IMAGE_NAME: jaffarra/angular-frontend
  
 
+
 e2e_test:
   stage: e2e_test
   tags:
