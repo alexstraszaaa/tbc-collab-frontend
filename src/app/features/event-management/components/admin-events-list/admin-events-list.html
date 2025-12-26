@@ -34,10 +34,12 @@
             [columns]="cols"
             dataKey="id"
             [lazy]="false"
-            [paginator]="false"
+            [paginator]="true"
             [rows]="pageSize()"
             [totalRecords]="totalItems()"
             [loading]="isLoading()"
+            [showCurrentPageReport]="true"
+            [rowsPerPageOptions]="[10, 25, 50]"
             class="p-datatable-sm custom-admin-table"
             aria-label="Events management table"
         >
