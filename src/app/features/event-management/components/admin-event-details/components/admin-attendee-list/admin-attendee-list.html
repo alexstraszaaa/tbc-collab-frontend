@@ -26,15 +26,14 @@
     </div>
 
     <p-table
-        [value]="participants()"
+        [value]="filteredParticipants()"
         [paginator]="true"
-        [lazy]="true"
-        [totalRecords]="totalRecords()"
-        (onLazyLoad)="loadParticipants($event)"
+        [lazy]="false"
         [rows]="10"
         class="p-datatable-sm custom-attendee-table"
         [tableStyle]="{ 'min-width': '50rem' }"
         aria-label="Event participants list"
+        [rowsPerPageOptions]="[10, 20, 50]"
     >
         <ng-template pTemplate="header">
             <tr>

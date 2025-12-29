@@ -1,18 +1,16 @@
 import { Component, signal, computed, inject, OnInit, DestroyRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TableLazyLoadEvent, TableModule } from 'primeng/table';
+import { TableModule } from 'primeng/table';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { SelectButtonModule } from 'primeng/selectbutton';
-import { IParticipant } from '../../../../../../shared/models/participant.model';
-import { Event } from '../../../../../../core/services/event';
 import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { Registration } from '../../../../../../core/services/registration';
 
 @Component({
@@ -36,42 +34,54 @@ export class AdminAttendeeList implements OnInit {
     private route = inject(ActivatedRoute);
     private destroyRef = inject(DestroyRef);
 
+    public eventId!: number;
+
     public participants = signal<any[]>([]);
-    public totalRecords = signal(0);
-    public loading = signal(false);
+    public searchQuery = signal('');
 
     public filterStatus = signal('confirmed');
-    public searchQuery = signal('');
-    private eventId!: number;
-
     public filterOptions = [
+        { label: 'All', value: 'all' },
         { label: 'Confirmed', value: 'confirmed' },
         { label: 'Waitlisted', value: 'waitlisted' },
         { label: 'Cancelled', value: 'cancelled' },
     ];
 
+    public filteredParticipants = computed(() => {
+        const all = this.participants();
+        const query = this.searchQuery().toLowerCase();
+
+        if (!query) return all;
+
+        return all.filter(
+            (p) =>
+                p.userEmail?.toLowerCase().includes(query) ||
+                p.firstName?.toLowerCase().includes(query) ||
+                p.lastName?.toLowerCase().includes(query)
+        );
+    });
+
     ngOnInit(): void {
         this.eventId = Number(this.route.snapshot.paramMap.get('id'));
+        this.loadParticipants();
     }
 
-    public loadParticipants(event?: TableLazyLoadEvent) {
-        const page = event ? Math.floor((event.first ?? 0) / (event.rows ?? 10)) + 1 : 1;
-        const size = event?.rows ?? 10;
+    public onFilterChange() {
+        this.loadParticipants();
+    }
 
+    public loadParticipants() {
         const status = this.filterStatus();
-        console.log(status);
 
         this.registrationService
-            .getEventParticipants(this.eventId, status, page, size)
+            .getEventParticipants(this.eventId, this.filterStatus(), 1, 300)
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
-                tap((res) => {
-                    this.participants.set(res.items);
-                    this.totalRecords.set(res.total);
-                })
+                tap((res) => this.participants.set(res.items))
             )
             .subscribe();
     }
+
     public deleteParticipant(registrationId: number) {
         this.registrationService
             .deleteRegistration(registrationId)
@@ -81,13 +91,8 @@ export class AdminAttendeeList implements OnInit {
                     this.participants.update((prev) =>
                         prev.filter((p) => p.registrationId !== registrationId)
                     );
-                    this.totalRecords.update((total) => total - 1);
                 })
             )
             .subscribe();
-    }
-
-    public onFilterChange() {
-        this.loadParticipants();
     }
 }

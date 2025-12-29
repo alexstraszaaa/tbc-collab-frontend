@@ -50,6 +50,15 @@ export class AdminEventsList implements OnInit {
     public pageSize = signal(10);
     public currentPage = signal(1);
 
+    public cols = [
+        { field: 'title', header: 'Event Title' },
+        { field: 'category', header: 'Category' },
+        { field: 'startDate', header: 'Start Date' },
+        { field: 'venue', header: 'Venue' },
+        { field: 'confirmedCount', header: 'Confirmed' },
+        { field: 'maxCapacity', header: 'Max Capacity' },
+    ];
+
     public filteredEvents = computed(() => {
         let list = [...this.allEvents()];
         const filters = this.currentFilters();
@@ -111,7 +120,20 @@ export class AdminEventsList implements OnInit {
 
     public exportCSV() {
         if (!this.dt) return;
-        this.dt.exportCSV({ selectionOnly: this.selectedEvents().length > 0 });
+
+        const dataToExport = this.filteredEvents().map((event) => ({
+            ...event,
+
+            venue: event.location?.venueName || 'N/A',
+            startDate: new Date(event.startDateTime).toLocaleDateString(),
+        }));
+
+        const originalValue = this.dt.value;
+        this.dt.value = dataToExport;
+
+        this.dt.exportCSV();
+
+        this.dt.value = originalValue;
     }
 
     public getCapacityValue(event: IEvent): number {
@@ -127,7 +149,7 @@ export class AdminEventsList implements OnInit {
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
                 tap(() => {
-                    this.allEvents.update((prev: IEvent[]) => prev.filter((e) => e.eventId !== id));
+                    this.allEvents.update((prev: IEvent[]) => prev.filter((e) => e.id !== id));
                 })
             )
             .subscribe();
@@ -154,9 +176,9 @@ export class AdminEventsList implements OnInit {
             .pipe(
                 takeUntilDestroyed(this.destroyRef),
                 tap(() => {
-                    const deletedIds = selected.map((s) => s.eventId);
+                    const deletedIds = selected.map((s) => s.id);
                     this.allEvents.update((prev: IEvent[]) =>
-                        prev.filter((e) => !deletedIds.includes(e.eventId))
+                        prev.filter((e) => !deletedIds.includes(e.id))
                     );
                     this.selectedEvents.set([]);
                 })

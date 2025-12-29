@@ -13,6 +13,7 @@ import { catchError, EMPTY, finalize, tap } from 'rxjs';
 import { SelectModule } from 'primeng/select';
 import { DepartmentsBackend } from '../../../../shared/services/departments';
 import { IDepartment } from '../../../../shared/models/department.model';
+import { preventEmojis } from '../../../../shared/utils/sanitizer.util';
 @Component({
     selector: 'app-register',
     imports: [
@@ -163,7 +164,7 @@ export class RegisterUser implements OnInit {
             firstName: formData.firstName!,
             lastName: formData.lastName!,
             phoneNumber: formData.phone!,
-            department: formData.department!,
+            departmentId: formData.department!
         };
 
         this.authService
@@ -184,5 +185,9 @@ export class RegisterUser implements OnInit {
                 finalize(() => this.loading.set(false))
             )
             .subscribe();
+    }
+
+    public handleEmojiInput(event: Event): void {
+        preventEmojis(event, this.registerForm);
     }
 }

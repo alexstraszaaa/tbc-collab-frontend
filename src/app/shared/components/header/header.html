@@ -58,6 +58,12 @@
 
     <div class="mobile-overlay" [class.open]="isMenuOpen()">
         <nav class="mobile-nav">
+            @if(isAdmin()){
+            <a routerLink="/event-management" routerLinkActive="active" class="nav-item"
+                >Event Management</a
+            >
+            <a routerLink="/analytics" routerLinkActive="active" class="nav-item">Analytics</a>
+            }@else{
             <a
                 routerLink="/home"
                 routerLinkActive="active"
@@ -74,6 +80,7 @@
             >
                 <i class="pi pi-search"></i> Browse Events
             </a>
+            }
         </nav>
     </div>
 </header>
